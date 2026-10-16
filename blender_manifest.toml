@@ -1,0 +1,26 @@
+schema_version = "1.0.0"
+
+id = "relay"
+version = "1.0.0"
+name = "Relay"
+tagline = "A modifier & data-first modeling toolkit"
+maintainer = "Huge Menace <hello@hugemenace.co>"
+type = "add-on"
+
+website = "https://docs.relay.hugemenace.co/"
+
+tags = ["3D View", "Lighting", "Material", "Modeling", "Mesh", "Object", "Scene", "UV"]
+
+blender_version_min = "4.5.0"
+
+license = [
+  "SPDX:GPL-3.0-or-later",
+]
+
+copyright = [
+  "2026 Tristan S. & Ian J.",
+  "2026 Huge Menace",
+]
+
+[permissions]
+files = "Import built-in and custom assets"
