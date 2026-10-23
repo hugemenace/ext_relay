@@ -201,6 +201,12 @@ box, other = two()
 scene.drive("object.relay_boolean_standard", [scene.CANCEL])
 results["boolean cancelled"] = [len(box.modifiers), other.display_type, other.hide_render]
 
+# A whole-number setting shows its value, steps and limits without decimals, and any other setting with two.
+box = one()
+text = scene.outcome(scene.drive("object.relay_edge_bevel", [scene.CANCEL]))["text"][0]
+results["bevel text"] = [line for line in text if line.startswith(("Segments", "Amount"))]
+results["bevel hints"] = [text[text.index(line) + 1] for line in results["bevel text"]]
+
 box = one()
 scene.drive("object.relay_lattice", [scene.FINISH])
 lattice = modifier(box, "LATTICE").object
@@ -248,6 +254,8 @@ def test_keys_and_the_mouse_change_the_settings_they_should(blender: Session, tm
         "bevel dragged, double sensitivity": 0.3,
         "boolean": ["DIFFERENCE", "Other", "WIRE", True],
         "boolean cancelled": [0, "TEXTURED", False],
+        "bevel text": ["Amount: 0.10m", "Segments: 1"],
+        "bevel hints": ["(Steps: ±0.10m / ±0.05m, Limit: 0.00m to ∞)", "(Steps: ±2 / ±1, Limit: 1 to ∞)"],
         "lattice": ["LATTICE", True],
         "edge length": 3.0,
         "navigation": [0.1, True, True],

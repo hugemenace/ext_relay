@@ -31,7 +31,7 @@ class Numeric(Property):
         input_scale: float = 1.0,
         unit: Optional[str] = None,
         description: Optional[str] = None,
-        ui_formatter: Formatter = format_numeric(),
+        ui_formatter: Optional[Formatter] = None,
         step_hook: StepHook = step_hook_numeric,
         visible_when: Optional[VisibleWhen] = None,
         stage: Stages = None,
@@ -52,6 +52,9 @@ class Numeric(Property):
 
         if integer and not mouse_stepped:
             raise ValueError("Integer Numeric must use mouse_stepped=True")
+
+        if ui_formatter is None:
+            ui_formatter = format_numeric(precision=0) if integer else format_numeric()
 
         super().__init__(
             name, default, description=description, ui_formatter=ui_formatter,
