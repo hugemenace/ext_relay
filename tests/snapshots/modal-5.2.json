@@ -1,0 +1,4319 @@
+{
+  "mesh.relay_mesh_attribute": {
+    "active": "Box",
+    "data": {
+      "collections": [
+        "Collection"
+      ],
+      "curves": [],
+      "lattices": [],
+      "lights": [],
+      "materials": [],
+      "meshes": [
+        "Box"
+      ],
+      "node_groups": [
+        "Relay.CircularArray",
+        "Relay.LinearArray",
+        "Relay.PathExtrude",
+        "Relay.PathSmooth",
+        "Relay.Revolve",
+        "Relay.SmoothByAngle",
+        "Relay.Sweep",
+        "_Relay.CircularArray.OffsetModeMenu",
+        "_Relay.ConvertToCurve",
+        "_Relay.LinearArray.DistanceTypeMenu",
+        "_Relay.VectorAxisMenu",
+        "_Relay.VectorAxisMenu.001",
+        "_Relay.VectorAxisMenu.002"
+      ]
+    },
+    "mode": "EDIT_MESH",
+    "objects": {
+      "Box": {
+        "data": "Box",
+        "display": [
+          "TEXTURED",
+          false,
+          false,
+          true
+        ],
+        "materials": [],
+        "matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "mesh": {
+          "attributes": [
+            [
+              "Relay_FaceAttribute",
+              "FACE",
+              [
+                1,
+                2,
+                1,
+                1,
+                1,
+                1
+              ]
+            ]
+          ],
+          "counts": [
+            8,
+            12,
+            6
+          ],
+          "vertex groups": [],
+          "vertices": [
+            [
+              -1.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              -1.0,
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        "modifiers": [],
+        "parent": null,
+        "selected": true,
+        "type": "MESH"
+      }
+    }
+  },
+  "mesh.relay_set_edge_length": {
+    "active": "Box",
+    "data": {
+      "collections": [
+        "Collection"
+      ],
+      "curves": [],
+      "lattices": [],
+      "lights": [],
+      "materials": [],
+      "meshes": [
+        "Box"
+      ],
+      "node_groups": [
+        "Relay.CircularArray",
+        "Relay.LinearArray",
+        "Relay.PathExtrude",
+        "Relay.PathSmooth",
+        "Relay.Revolve",
+        "Relay.SmoothByAngle",
+        "Relay.Sweep",
+        "_Relay.CircularArray.OffsetModeMenu",
+        "_Relay.ConvertToCurve",
+        "_Relay.LinearArray.DistanceTypeMenu",
+        "_Relay.VectorAxisMenu",
+        "_Relay.VectorAxisMenu.001",
+        "_Relay.VectorAxisMenu.002"
+      ]
+    },
+    "mode": "EDIT_MESH",
+    "objects": {
+      "Box": {
+        "data": "Box",
+        "display": [
+          "TEXTURED",
+          false,
+          false,
+          true
+        ],
+        "materials": [],
+        "matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "mesh": {
+          "attributes": [],
+          "counts": [
+            8,
+            12,
+            6
+          ],
+          "vertex groups": [],
+          "vertices": [
+            [
+              -1.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              -1.0,
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        "modifiers": [],
+        "parent": null,
+        "selected": true,
+        "type": "MESH"
+      }
+    }
+  },
+  "mesh.relay_set_quad_size": {
+    "active": "Box",
+    "data": {
+      "collections": [
+        "Collection"
+      ],
+      "curves": [],
+      "lattices": [],
+      "lights": [],
+      "materials": [],
+      "meshes": [
+        "Box"
+      ],
+      "node_groups": [
+        "Relay.CircularArray",
+        "Relay.LinearArray",
+        "Relay.PathExtrude",
+        "Relay.PathSmooth",
+        "Relay.Revolve",
+        "Relay.SmoothByAngle",
+        "Relay.Sweep",
+        "_Relay.CircularArray.OffsetModeMenu",
+        "_Relay.ConvertToCurve",
+        "_Relay.LinearArray.DistanceTypeMenu",
+        "_Relay.VectorAxisMenu",
+        "_Relay.VectorAxisMenu.001",
+        "_Relay.VectorAxisMenu.002"
+      ]
+    },
+    "mode": "EDIT_MESH",
+    "objects": {
+      "Box": {
+        "data": "Box",
+        "display": [
+          "TEXTURED",
+          false,
+          false,
+          true
+        ],
+        "materials": [],
+        "matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "mesh": {
+          "attributes": [],
+          "counts": [
+            8,
+            12,
+            6
+          ],
+          "vertex groups": [],
+          "vertices": [
+            [
+              -1.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              -1.0,
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        "modifiers": [],
+        "parent": null,
+        "selected": true,
+        "type": "MESH"
+      }
+    }
+  },
+  "mesh.relay_set_vertex_distance": {
+    "active": "Box",
+    "data": {
+      "collections": [
+        "Collection"
+      ],
+      "curves": [],
+      "lattices": [],
+      "lights": [],
+      "materials": [],
+      "meshes": [
+        "Box"
+      ],
+      "node_groups": [
+        "Relay.CircularArray",
+        "Relay.LinearArray",
+        "Relay.PathExtrude",
+        "Relay.PathSmooth",
+        "Relay.Revolve",
+        "Relay.SmoothByAngle",
+        "Relay.Sweep",
+        "_Relay.CircularArray.OffsetModeMenu",
+        "_Relay.ConvertToCurve",
+        "_Relay.LinearArray.DistanceTypeMenu",
+        "_Relay.VectorAxisMenu",
+        "_Relay.VectorAxisMenu.001",
+        "_Relay.VectorAxisMenu.002"
+      ]
+    },
+    "mode": "EDIT_MESH",
+    "objects": {
+      "Box": {
+        "data": "Box",
+        "display": [
+          "TEXTURED",
+          false,
+          false,
+          true
+        ],
+        "materials": [],
+        "matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "mesh": {
+          "attributes": [],
+          "counts": [
+            8,
+            12,
+            6
+          ],
+          "vertex groups": [],
+          "vertices": [
+            [
+              -1.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              -1.0,
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        "modifiers": [],
+        "parent": null,
+        "selected": true,
+        "type": "MESH"
+      }
+    }
+  },
+  "mesh.relay_vertex_group": {
+    "active": "Box",
+    "data": {
+      "collections": [
+        "Collection"
+      ],
+      "curves": [],
+      "lattices": [],
+      "lights": [],
+      "materials": [],
+      "meshes": [
+        "Box"
+      ],
+      "node_groups": [
+        "Relay.CircularArray",
+        "Relay.LinearArray",
+        "Relay.PathExtrude",
+        "Relay.PathSmooth",
+        "Relay.Revolve",
+        "Relay.SmoothByAngle",
+        "Relay.Sweep",
+        "_Relay.CircularArray.OffsetModeMenu",
+        "_Relay.ConvertToCurve",
+        "_Relay.LinearArray.DistanceTypeMenu",
+        "_Relay.VectorAxisMenu",
+        "_Relay.VectorAxisMenu.001",
+        "_Relay.VectorAxisMenu.002"
+      ]
+    },
+    "mode": "EDIT_MESH",
+    "objects": {
+      "Box": {
+        "data": "Box",
+        "display": [
+          "TEXTURED",
+          false,
+          false,
+          true
+        ],
+        "materials": [],
+        "matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "mesh": {
+          "attributes": [],
+          "counts": [
+            8,
+            12,
+            6
+          ],
+          "vertex groups": [
+            "Relay_VertexGroup"
+          ],
+          "vertices": [
+            [
+              -1.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              -1.0,
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        "modifiers": [],
+        "parent": null,
+        "selected": true,
+        "type": "MESH"
+      }
+    }
+  },
+  "object.relay_boolean_standard": {
+    "active": "Box",
+    "data": {
+      "collections": [
+        "Collection"
+      ],
+      "curves": [],
+      "lattices": [],
+      "lights": [],
+      "materials": [],
+      "meshes": [
+        "Box",
+        "Other"
+      ],
+      "node_groups": [
+        "Relay.CircularArray",
+        "Relay.LinearArray",
+        "Relay.PathExtrude",
+        "Relay.PathSmooth",
+        "Relay.Revolve",
+        "Relay.SmoothByAngle",
+        "_Relay.CircularArray.OffsetModeMenu",
+        "_Relay.LinearArray.DistanceTypeMenu",
+        "_Relay.VectorAxisMenu",
+        "_Relay.VectorAxisMenu.001",
+        "_Relay.VectorAxisMenu.002"
+      ]
+    },
+    "mode": "OBJECT",
+    "objects": {
+      "Box": {
+        "data": "Box",
+        "display": [
+          "TEXTURED",
+          false,
+          false,
+          true
+        ],
+        "materials": [],
+        "matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "mesh": {
+          "attributes": [
+            [
+              "position",
+              "POINT",
+              [
+                [
+                  -1.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  1.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  -1.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  -1.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  -1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ]
+            ],
+            [
+              "sharp_face",
+              "FACE",
+              [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+              ]
+            ]
+          ],
+          "counts": [
+            8,
+            12,
+            6
+          ],
+          "vertex groups": [],
+          "vertices": [
+            [
+              -1.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              -1.0,
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        "modifiers": [
+          {
+            "fields": {
+              "collection": null,
+              "double_threshold": 0.0,
+              "is_active": true,
+              "material_mode": "TRANSFER",
+              "object": "Other",
+              "operand_type": "OBJECT",
+              "operation": "UNION",
+              "show_expanded": true,
+              "show_in_editmode": false,
+              "show_on_cage": false,
+              "show_render": true,
+              "show_viewport": true,
+              "solver": "EXACT",
+              "use_apply_on_spline": false,
+              "use_hole_tolerant": false,
+              "use_pin_to_last": false,
+              "use_self": false
+            },
+            "name": "Boolean",
+            "type": "BOOLEAN"
+          }
+        ],
+        "parent": null,
+        "selected": true,
+        "type": "MESH"
+      },
+      "Other": {
+        "data": "Other",
+        "display": [
+          "WIRE",
+          true,
+          false,
+          false
+        ],
+        "materials": [],
+        "matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            3.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "mesh": {
+          "attributes": [
+            [
+              "position",
+              "POINT",
+              [
+                [
+                  -0.25,
+                  -0.25,
+                  -0.25
+                ],
+                [
+                  0.25,
+                  -0.25,
+                  -0.25
+                ],
+                [
+                  -0.25,
+                  0.25,
+                  -0.25
+                ],
+                [
+                  0.25,
+                  0.25,
+                  -0.25
+                ],
+                [
+                  -0.25,
+                  -0.25,
+                  0.25
+                ],
+                [
+                  0.25,
+                  -0.25,
+                  0.25
+                ],
+                [
+                  -0.25,
+                  0.25,
+                  0.25
+                ],
+                [
+                  0.25,
+                  0.25,
+                  0.25
+                ]
+              ]
+            ],
+            [
+              "sharp_face",
+              "FACE",
+              [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+              ]
+            ]
+          ],
+          "counts": [
+            8,
+            12,
+            6
+          ],
+          "vertex groups": [],
+          "vertices": [
+            [
+              -0.25,
+              -0.25,
+              -0.25
+            ],
+            [
+              0.25,
+              -0.25,
+              -0.25
+            ],
+            [
+              -0.25,
+              0.25,
+              -0.25
+            ],
+            [
+              0.25,
+              0.25,
+              -0.25
+            ],
+            [
+              -0.25,
+              -0.25,
+              0.25
+            ],
+            [
+              0.25,
+              -0.25,
+              0.25
+            ],
+            [
+              -0.25,
+              0.25,
+              0.25
+            ],
+            [
+              0.25,
+              0.25,
+              0.25
+            ]
+          ]
+        },
+        "modifiers": [],
+        "parent": "Box",
+        "selected": true,
+        "type": "MESH"
+      }
+    }
+  },
+  "object.relay_circular_array": {
+    "active": "Box",
+    "data": {
+      "collections": [
+        "Collection"
+      ],
+      "curves": [],
+      "lattices": [],
+      "lights": [],
+      "materials": [],
+      "meshes": [
+        "Box"
+      ],
+      "node_groups": [
+        "Relay.CircularArray",
+        "_Relay.CircularArray.OffsetModeMenu"
+      ]
+    },
+    "mode": "OBJECT",
+    "objects": {
+      "Box": {
+        "data": "Box",
+        "display": [
+          "TEXTURED",
+          false,
+          false,
+          true
+        ],
+        "materials": [],
+        "matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "mesh": {
+          "attributes": [
+            [
+              "position",
+              "POINT",
+              [
+                [
+                  -1.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  1.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  -1.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  -1.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  -1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ]
+            ],
+            [
+              "sharp_face",
+              "FACE",
+              [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+              ]
+            ]
+          ],
+          "counts": [
+            8,
+            12,
+            6
+          ],
+          "vertex groups": [],
+          "vertices": [
+            [
+              -1.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              -1.0,
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        "modifiers": [
+          {
+            "fields": {
+              "bake_directory": "",
+              "bake_target": "PACKED",
+              "inputs": {
+                "Socket_2": 0,
+                "Socket_3": 9,
+                "Socket_4": 1.3,
+                "Socket_5": false,
+                "Socket_6": null,
+                "Socket_7": 0.7854
+              },
+              "is_active": true,
+              "node_group": "Relay.CircularArray",
+              "open_bake_data_blocks_panel": false,
+              "open_bake_panel": false,
+              "open_manage_panel": false,
+              "open_named_attributes_panel": false,
+              "open_output_attributes_panel": false,
+              "open_warnings_panel": true,
+              "properties": "GeometryNodesModifierInterface",
+              "show_expanded": true,
+              "show_group_selector": false,
+              "show_in_editmode": true,
+              "show_manage_panel": false,
+              "show_on_cage": false,
+              "show_render": true,
+              "show_viewport": true,
+              "use_apply_on_spline": false,
+              "use_pin_to_last": false
+            },
+            "name": "CircularArray",
+            "type": "NODES"
+          }
+        ],
+        "parent": null,
+        "selected": true,
+        "type": "MESH"
+      }
+    }
+  },
+  "object.relay_edge_bevel": {
+    "active": "Box",
+    "data": {
+      "collections": [
+        "Collection"
+      ],
+      "curves": [],
+      "lattices": [],
+      "lights": [],
+      "materials": [],
+      "meshes": [
+        "Box"
+      ],
+      "node_groups": []
+    },
+    "mode": "OBJECT",
+    "objects": {
+      "Box": {
+        "data": "Box",
+        "display": [
+          "TEXTURED",
+          false,
+          false,
+          true
+        ],
+        "materials": [],
+        "matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "mesh": {
+          "attributes": [
+            [
+              "position",
+              "POINT",
+              [
+                [
+                  -1.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  1.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  -1.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  -1.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  -1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ]
+            ],
+            [
+              "sharp_face",
+              "FACE",
+              [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+              ]
+            ]
+          ],
+          "counts": [
+            8,
+            12,
+            6
+          ],
+          "vertex groups": [],
+          "vertices": [
+            [
+              -1.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              -1.0,
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        "modifiers": [
+          {
+            "fields": {
+              "affect": "EDGES",
+              "angle_limit": 0.7854,
+              "custom_profile": "CurveProfile",
+              "edge_weight": "",
+              "face_strength_mode": "FSTR_AFFECTED",
+              "harden_normals": false,
+              "invert_vertex_group": false,
+              "is_active": true,
+              "limit_method": "ANGLE",
+              "loop_slide": false,
+              "mark_seam": false,
+              "mark_sharp": false,
+              "material": -1,
+              "miter_inner": "MITER_SHARP",
+              "miter_outer": "MITER_SHARP",
+              "offset_type": "WIDTH",
+              "profile": 0.6,
+              "profile_type": "SUPERELLIPSE",
+              "segments": 4,
+              "show_expanded": true,
+              "show_in_editmode": true,
+              "show_on_cage": false,
+              "show_render": true,
+              "show_viewport": true,
+              "spread": 0.1,
+              "use_apply_on_spline": false,
+              "use_clamp_overlap": false,
+              "use_pin_to_last": false,
+              "vertex_group": "",
+              "vertex_weight": "bevel_weight_vert",
+              "vmesh_method": "ADJ",
+              "width": 0.3,
+              "width_pct": 0.3
+            },
+            "name": "Bevel",
+            "type": "BEVEL"
+          }
+        ],
+        "parent": null,
+        "selected": true,
+        "type": "MESH"
+      }
+    }
+  },
+  "object.relay_lattice": {
+    "active": "Box",
+    "data": {
+      "collections": [
+        "Collection"
+      ],
+      "curves": [],
+      "lattices": [
+        "Lattice"
+      ],
+      "lights": [],
+      "materials": [],
+      "meshes": [
+        "Box"
+      ],
+      "node_groups": []
+    },
+    "mode": "OBJECT",
+    "objects": {
+      "Box": {
+        "data": "Box",
+        "display": [
+          "TEXTURED",
+          false,
+          false,
+          true
+        ],
+        "materials": [],
+        "matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "mesh": {
+          "attributes": [
+            [
+              "position",
+              "POINT",
+              [
+                [
+                  -1.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  1.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  -1.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  -1.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  -1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ]
+            ],
+            [
+              "sharp_face",
+              "FACE",
+              [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+              ]
+            ]
+          ],
+          "counts": [
+            8,
+            12,
+            6
+          ],
+          "vertex groups": [],
+          "vertices": [
+            [
+              -1.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              -1.0,
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        "modifiers": [
+          {
+            "fields": {
+              "invert_vertex_group": false,
+              "is_active": true,
+              "object": "Lattice",
+              "show_expanded": true,
+              "show_in_editmode": false,
+              "show_on_cage": false,
+              "show_render": true,
+              "show_viewport": true,
+              "strength": 1.0,
+              "use_apply_on_spline": false,
+              "use_pin_to_last": false,
+              "vertex_group": ""
+            },
+            "name": "Lattice",
+            "type": "LATTICE"
+          }
+        ],
+        "parent": null,
+        "selected": true,
+        "type": "MESH"
+      },
+      "Lattice": {
+        "data": "Lattice",
+        "display": [
+          "WIRE",
+          true,
+          false,
+          false
+        ],
+        "lattice": [
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            "KEY_CATMULL_ROM",
+            "KEY_CATMULL_ROM",
+            "KEY_CATMULL_ROM"
+          ],
+          false
+        ],
+        "materials": [],
+        "matrix": [
+          [
+            2.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            2.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            2.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "modifiers": [],
+        "parent": "Box",
+        "selected": false,
+        "type": "LATTICE"
+      }
+    }
+  },
+  "object.relay_linear_array": {
+    "active": "Box",
+    "data": {
+      "collections": [
+        "Collection"
+      ],
+      "curves": [],
+      "lattices": [],
+      "lights": [],
+      "materials": [],
+      "meshes": [
+        "Box"
+      ],
+      "node_groups": [
+        "Relay.CircularArray",
+        "Relay.LinearArray",
+        "_Relay.CircularArray.OffsetModeMenu",
+        "_Relay.LinearArray.DistanceTypeMenu",
+        "_Relay.VectorAxisMenu"
+      ]
+    },
+    "mode": "OBJECT",
+    "objects": {
+      "Box": {
+        "data": "Box",
+        "display": [
+          "TEXTURED",
+          false,
+          false,
+          true
+        ],
+        "materials": [],
+        "matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "mesh": {
+          "attributes": [
+            [
+              "position",
+              "POINT",
+              [
+                [
+                  -1.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  1.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  -1.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  -1.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  -1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ]
+            ],
+            [
+              "sharp_face",
+              "FACE",
+              [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+              ]
+            ]
+          ],
+          "counts": [
+            8,
+            12,
+            6
+          ],
+          "vertex groups": [],
+          "vertices": [
+            [
+              -1.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              -1.0,
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        "modifiers": [
+          {
+            "fields": {
+              "bake_directory": "",
+              "bake_target": "PACKED",
+              "inputs": {
+                "Socket_2": false,
+                "Socket_3": 2,
+                "Socket_4": 1.3,
+                "Socket_5": 1,
+                "Socket_6": 5
+              },
+              "is_active": true,
+              "node_group": "Relay.LinearArray",
+              "open_bake_data_blocks_panel": false,
+              "open_bake_panel": false,
+              "open_manage_panel": false,
+              "open_named_attributes_panel": false,
+              "open_output_attributes_panel": false,
+              "open_warnings_panel": true,
+              "properties": "GeometryNodesModifierInterface",
+              "show_expanded": true,
+              "show_group_selector": false,
+              "show_in_editmode": true,
+              "show_manage_panel": false,
+              "show_on_cage": false,
+              "show_render": true,
+              "show_viewport": true,
+              "use_apply_on_spline": false,
+              "use_pin_to_last": false
+            },
+            "name": "LinearArray",
+            "type": "NODES"
+          }
+        ],
+        "parent": null,
+        "selected": true,
+        "type": "MESH"
+      }
+    }
+  },
+  "object.relay_mirror": {
+    "active": "Box",
+    "data": {
+      "collections": [
+        "Collection"
+      ],
+      "curves": [],
+      "lattices": [],
+      "lights": [],
+      "materials": [],
+      "meshes": [
+        "Box"
+      ],
+      "node_groups": [
+        "Relay.CircularArray",
+        "Relay.LinearArray",
+        "_Relay.CircularArray.OffsetModeMenu",
+        "_Relay.LinearArray.DistanceTypeMenu",
+        "_Relay.VectorAxisMenu"
+      ]
+    },
+    "mode": "OBJECT",
+    "objects": {
+      "Box": {
+        "data": "Box",
+        "display": [
+          "TEXTURED",
+          false,
+          false,
+          true
+        ],
+        "materials": [],
+        "matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "mesh": {
+          "attributes": [
+            [
+              "position",
+              "POINT",
+              [
+                [
+                  -1.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  1.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  -1.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  -1.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  -1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ]
+            ],
+            [
+              "sharp_face",
+              "FACE",
+              [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+              ]
+            ]
+          ],
+          "counts": [
+            8,
+            12,
+            6
+          ],
+          "vertex groups": [],
+          "vertices": [
+            [
+              -1.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              -1.0,
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        "modifiers": [
+          {
+            "fields": {
+              "bisect_threshold": 0.001,
+              "is_active": true,
+              "merge_threshold": 0.001,
+              "mirror_object": null,
+              "mirror_offset_u": 0.0,
+              "mirror_offset_v": 0.0,
+              "offset_u": 0.0,
+              "offset_v": 0.0,
+              "show_expanded": true,
+              "show_in_editmode": true,
+              "show_on_cage": false,
+              "show_render": true,
+              "show_viewport": true,
+              "use_apply_on_spline": false,
+              "use_axis": [
+                true,
+                false,
+                false
+              ],
+              "use_bisect_axis": [
+                true,
+                false,
+                false
+              ],
+              "use_bisect_flip_axis": [
+                false,
+                false,
+                false
+              ],
+              "use_clip": true,
+              "use_mirror_merge": true,
+              "use_mirror_u": false,
+              "use_mirror_udim": false,
+              "use_mirror_v": false,
+              "use_mirror_vertex_groups": true,
+              "use_pin_to_last": false
+            },
+            "name": "Mirror",
+            "type": "MIRROR"
+          }
+        ],
+        "parent": null,
+        "selected": true,
+        "type": "MESH"
+      }
+    }
+  },
+  "object.relay_path_extrude": {
+    "active": "Box",
+    "data": {
+      "collections": [
+        "Collection"
+      ],
+      "curves": [],
+      "lattices": [],
+      "lights": [],
+      "materials": [],
+      "meshes": [
+        "Box"
+      ],
+      "node_groups": [
+        "Relay.CircularArray",
+        "Relay.LinearArray",
+        "Relay.PathExtrude",
+        "Relay.SmoothByAngle",
+        "_Relay.CircularArray.OffsetModeMenu",
+        "_Relay.LinearArray.DistanceTypeMenu",
+        "_Relay.VectorAxisMenu",
+        "_Relay.VectorAxisMenu.001"
+      ]
+    },
+    "mode": "OBJECT",
+    "objects": {
+      "Box": {
+        "data": "Box",
+        "display": [
+          "TEXTURED",
+          false,
+          false,
+          true
+        ],
+        "materials": [],
+        "matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "mesh": {
+          "attributes": [
+            [
+              "position",
+              "POINT",
+              [
+                [
+                  -1.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  1.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  -1.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  -1.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  -1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ]
+            ],
+            [
+              "sharp_face",
+              "FACE",
+              [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+              ]
+            ]
+          ],
+          "counts": [
+            8,
+            12,
+            6
+          ],
+          "vertex groups": [],
+          "vertices": [
+            [
+              -1.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              -1.0,
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        "modifiers": [
+          {
+            "fields": {
+              "bake_directory": "",
+              "bake_target": "PACKED",
+              "inputs": {
+                "Socket_11": 1.0,
+                "Socket_2": 1,
+                "Socket_4": false,
+                "Socket_5": 0.2,
+                "Socket_7": 4
+              },
+              "is_active": true,
+              "node_group": "Relay.PathExtrude",
+              "open_bake_data_blocks_panel": false,
+              "open_bake_panel": false,
+              "open_manage_panel": false,
+              "open_named_attributes_panel": false,
+              "open_output_attributes_panel": false,
+              "open_warnings_panel": true,
+              "properties": "GeometryNodesModifierInterface",
+              "show_expanded": true,
+              "show_group_selector": false,
+              "show_in_editmode": true,
+              "show_manage_panel": false,
+              "show_on_cage": false,
+              "show_render": true,
+              "show_viewport": true,
+              "use_apply_on_spline": false,
+              "use_pin_to_last": false
+            },
+            "name": "PathExtrude",
+            "type": "NODES"
+          }
+        ],
+        "parent": null,
+        "selected": true,
+        "type": "MESH"
+      }
+    }
+  },
+  "object.relay_path_smooth": {
+    "active": "Box",
+    "data": {
+      "collections": [
+        "Collection"
+      ],
+      "curves": [],
+      "lattices": [],
+      "lights": [],
+      "materials": [],
+      "meshes": [
+        "Box"
+      ],
+      "node_groups": [
+        "Relay.CircularArray",
+        "Relay.LinearArray",
+        "Relay.PathExtrude",
+        "Relay.PathSmooth",
+        "Relay.Revolve",
+        "Relay.SmoothByAngle",
+        "_Relay.CircularArray.OffsetModeMenu",
+        "_Relay.LinearArray.DistanceTypeMenu",
+        "_Relay.VectorAxisMenu",
+        "_Relay.VectorAxisMenu.001",
+        "_Relay.VectorAxisMenu.002"
+      ]
+    },
+    "mode": "OBJECT",
+    "objects": {
+      "Box": {
+        "data": "Box",
+        "display": [
+          "TEXTURED",
+          false,
+          false,
+          true
+        ],
+        "materials": [],
+        "matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "mesh": {
+          "attributes": [
+            [
+              "position",
+              "POINT",
+              [
+                [
+                  -1.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  1.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  -1.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  -1.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  -1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ]
+            ],
+            [
+              "sharp_face",
+              "FACE",
+              [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+              ]
+            ]
+          ],
+          "counts": [
+            8,
+            12,
+            6
+          ],
+          "vertex groups": [],
+          "vertices": [
+            [
+              -1.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              -1.0,
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        "modifiers": [
+          {
+            "fields": {
+              "bake_directory": "",
+              "bake_target": "PACKED",
+              "inputs": {
+                "Socket_2": 20,
+                "Socket_3": 7.0
+              },
+              "is_active": true,
+              "node_group": "Relay.PathSmooth",
+              "open_bake_data_blocks_panel": false,
+              "open_bake_panel": false,
+              "open_manage_panel": false,
+              "open_named_attributes_panel": false,
+              "open_output_attributes_panel": false,
+              "open_warnings_panel": true,
+              "properties": "GeometryNodesModifierInterface",
+              "show_expanded": true,
+              "show_group_selector": false,
+              "show_in_editmode": true,
+              "show_manage_panel": false,
+              "show_on_cage": false,
+              "show_render": true,
+              "show_viewport": true,
+              "use_apply_on_spline": false,
+              "use_pin_to_last": false
+            },
+            "name": "PathSmooth",
+            "type": "NODES"
+          }
+        ],
+        "parent": null,
+        "selected": true,
+        "type": "MESH"
+      }
+    }
+  },
+  "object.relay_planar_decimate": {
+    "active": "Box",
+    "data": {
+      "collections": [
+        "Collection"
+      ],
+      "curves": [],
+      "lattices": [],
+      "lights": [],
+      "materials": [],
+      "meshes": [
+        "Box"
+      ],
+      "node_groups": [
+        "Relay.CircularArray",
+        "Relay.LinearArray",
+        "Relay.SmoothByAngle",
+        "_Relay.CircularArray.OffsetModeMenu",
+        "_Relay.LinearArray.DistanceTypeMenu",
+        "_Relay.VectorAxisMenu"
+      ]
+    },
+    "mode": "OBJECT",
+    "objects": {
+      "Box": {
+        "data": "Box",
+        "display": [
+          "TEXTURED",
+          false,
+          false,
+          true
+        ],
+        "materials": [],
+        "matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "mesh": {
+          "attributes": [
+            [
+              "position",
+              "POINT",
+              [
+                [
+                  -1.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  1.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  -1.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  -1.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  -1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ]
+            ],
+            [
+              "sharp_face",
+              "FACE",
+              [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+              ]
+            ]
+          ],
+          "counts": [
+            8,
+            12,
+            6
+          ],
+          "vertex groups": [],
+          "vertices": [
+            [
+              -1.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              -1.0,
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        "modifiers": [
+          {
+            "fields": {
+              "angle_limit": 0.5411,
+              "decimate_type": "DISSOLVE",
+              "delimit": [
+                "SEAM",
+                "SHARP",
+                "UV"
+              ],
+              "face_count": 6,
+              "invert_vertex_group": false,
+              "is_active": true,
+              "iterations": 0,
+              "ratio": 1.0,
+              "show_expanded": true,
+              "show_in_editmode": false,
+              "show_on_cage": false,
+              "show_render": true,
+              "show_viewport": true,
+              "symmetry_axis": "X",
+              "use_apply_on_spline": false,
+              "use_collapse_triangulate": false,
+              "use_dissolve_boundaries": false,
+              "use_pin_to_last": false,
+              "use_symmetry": false,
+              "vertex_group": "",
+              "vertex_group_factor": 1.0
+            },
+            "name": "Decimate",
+            "type": "DECIMATE"
+          }
+        ],
+        "parent": null,
+        "selected": true,
+        "type": "MESH"
+      }
+    }
+  },
+  "object.relay_revolve": {
+    "active": "Box",
+    "data": {
+      "collections": [
+        "Collection"
+      ],
+      "curves": [],
+      "lattices": [],
+      "lights": [],
+      "materials": [],
+      "meshes": [
+        "Box"
+      ],
+      "node_groups": [
+        "Relay.CircularArray",
+        "Relay.LinearArray",
+        "Relay.PathExtrude",
+        "Relay.Revolve",
+        "Relay.SmoothByAngle",
+        "_Relay.CircularArray.OffsetModeMenu",
+        "_Relay.LinearArray.DistanceTypeMenu",
+        "_Relay.VectorAxisMenu",
+        "_Relay.VectorAxisMenu.001",
+        "_Relay.VectorAxisMenu.002"
+      ]
+    },
+    "mode": "OBJECT",
+    "objects": {
+      "Box": {
+        "data": "Box",
+        "display": [
+          "TEXTURED",
+          false,
+          false,
+          true
+        ],
+        "materials": [],
+        "matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "mesh": {
+          "attributes": [
+            [
+              "position",
+              "POINT",
+              [
+                [
+                  -1.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  1.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  -1.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  -1.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  -1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ]
+            ],
+            [
+              "sharp_face",
+              "FACE",
+              [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+              ]
+            ]
+          ],
+          "counts": [
+            8,
+            12,
+            6
+          ],
+          "vertex groups": [],
+          "vertices": [
+            [
+              -1.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              -1.0,
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        "modifiers": [
+          {
+            "fields": {
+              "bake_directory": "",
+              "bake_target": "PACKED",
+              "inputs": {
+                "Socket_11": false,
+                "Socket_12": true,
+                "Socket_13": 0.5236,
+                "Socket_3": 2,
+                "Socket_4": 1.2,
+                "Socket_5": 12,
+                "Socket_6": 0,
+                "Socket_7": 3.6652,
+                "Socket_8": false,
+                "Socket_9": 2
+              },
+              "is_active": true,
+              "node_group": "Relay.Revolve",
+              "open_bake_data_blocks_panel": false,
+              "open_bake_panel": false,
+              "open_manage_panel": false,
+              "open_named_attributes_panel": false,
+              "open_output_attributes_panel": false,
+              "open_warnings_panel": true,
+              "properties": "GeometryNodesModifierInterface",
+              "show_expanded": true,
+              "show_group_selector": false,
+              "show_in_editmode": true,
+              "show_manage_panel": false,
+              "show_on_cage": false,
+              "show_render": true,
+              "show_viewport": true,
+              "use_apply_on_spline": false,
+              "use_pin_to_last": false
+            },
+            "name": "Revolve",
+            "type": "NODES"
+          }
+        ],
+        "parent": null,
+        "selected": true,
+        "type": "MESH"
+      }
+    }
+  },
+  "object.relay_simple_deform": {
+    "active": "Box",
+    "data": {
+      "collections": [
+        "Collection"
+      ],
+      "curves": [],
+      "lattices": [],
+      "lights": [],
+      "materials": [],
+      "meshes": [
+        "Box"
+      ],
+      "node_groups": []
+    },
+    "mode": "OBJECT",
+    "objects": {
+      "Box": {
+        "data": "Box",
+        "display": [
+          "TEXTURED",
+          false,
+          false,
+          true
+        ],
+        "materials": [],
+        "matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "mesh": {
+          "attributes": [
+            [
+              "position",
+              "POINT",
+              [
+                [
+                  -1.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  1.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  -1.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  -1.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  -1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ]
+            ],
+            [
+              "sharp_face",
+              "FACE",
+              [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+              ]
+            ]
+          ],
+          "counts": [
+            8,
+            12,
+            6
+          ],
+          "vertex groups": [],
+          "vertices": [
+            [
+              -1.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              -1.0,
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        "modifiers": [
+          {
+            "fields": {
+              "angle": 0.7854,
+              "deform_axis": "Y",
+              "deform_method": "TWIST",
+              "factor": 0.7854,
+              "invert_vertex_group": false,
+              "is_active": true,
+              "limits": [
+                0.0,
+                1.0
+              ],
+              "lock_x": false,
+              "lock_y": false,
+              "lock_z": false,
+              "origin": null,
+              "show_expanded": true,
+              "show_in_editmode": true,
+              "show_on_cage": false,
+              "show_render": true,
+              "show_viewport": true,
+              "use_apply_on_spline": false,
+              "use_pin_to_last": false,
+              "vertex_group": ""
+            },
+            "name": "SimpleDeform",
+            "type": "SIMPLE_DEFORM"
+          }
+        ],
+        "parent": null,
+        "selected": true,
+        "type": "MESH"
+      }
+    }
+  },
+  "object.relay_smooth_by_angle": {
+    "active": "Box",
+    "data": {
+      "collections": [
+        "Collection"
+      ],
+      "curves": [],
+      "lattices": [],
+      "lights": [],
+      "materials": [],
+      "meshes": [
+        "Box"
+      ],
+      "node_groups": [
+        "Relay.CircularArray",
+        "Relay.LinearArray",
+        "Relay.SmoothByAngle",
+        "_Relay.CircularArray.OffsetModeMenu",
+        "_Relay.LinearArray.DistanceTypeMenu",
+        "_Relay.VectorAxisMenu"
+      ]
+    },
+    "mode": "OBJECT",
+    "objects": {
+      "Box": {
+        "data": "Box",
+        "display": [
+          "TEXTURED",
+          false,
+          false,
+          true
+        ],
+        "materials": [],
+        "matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "mesh": {
+          "attributes": [
+            [
+              "position",
+              "POINT",
+              [
+                [
+                  -1.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  1.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  -1.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  -1.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  -1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ]
+            ],
+            [
+              "sharp_face",
+              "FACE",
+              [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+              ]
+            ]
+          ],
+          "counts": [
+            8,
+            12,
+            6
+          ],
+          "vertex groups": [],
+          "vertices": [
+            [
+              -1.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              -1.0,
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        "modifiers": [
+          {
+            "fields": {
+              "bake_directory": "",
+              "bake_target": "PACKED",
+              "inputs": {
+                "Socket_2": 2.0944,
+                "Socket_3": true
+              },
+              "is_active": true,
+              "node_group": "Relay.SmoothByAngle",
+              "open_bake_data_blocks_panel": false,
+              "open_bake_panel": false,
+              "open_manage_panel": false,
+              "open_named_attributes_panel": false,
+              "open_output_attributes_panel": false,
+              "open_warnings_panel": true,
+              "properties": "GeometryNodesModifierInterface",
+              "show_expanded": true,
+              "show_group_selector": false,
+              "show_in_editmode": true,
+              "show_manage_panel": false,
+              "show_on_cage": false,
+              "show_render": true,
+              "show_viewport": true,
+              "use_apply_on_spline": false,
+              "use_pin_to_last": true
+            },
+            "name": "SmoothByAngle",
+            "type": "NODES"
+          }
+        ],
+        "parent": null,
+        "selected": true,
+        "type": "MESH"
+      }
+    }
+  },
+  "object.relay_solidify": {
+    "active": "Box",
+    "data": {
+      "collections": [
+        "Collection"
+      ],
+      "curves": [],
+      "lattices": [],
+      "lights": [],
+      "materials": [],
+      "meshes": [
+        "Box"
+      ],
+      "node_groups": []
+    },
+    "mode": "OBJECT",
+    "objects": {
+      "Box": {
+        "data": "Box",
+        "display": [
+          "TEXTURED",
+          false,
+          false,
+          true
+        ],
+        "materials": [],
+        "matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "mesh": {
+          "attributes": [
+            [
+              "position",
+              "POINT",
+              [
+                [
+                  -1.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  1.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  -1.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  -1.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  -1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ]
+            ],
+            [
+              "sharp_face",
+              "FACE",
+              [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+              ]
+            ]
+          ],
+          "counts": [
+            8,
+            12,
+            6
+          ],
+          "vertex groups": [],
+          "vertices": [
+            [
+              -1.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              -1.0,
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        "modifiers": [
+          {
+            "fields": {
+              "bevel_convex": 0.0,
+              "edge_crease_inner": 0.0,
+              "edge_crease_outer": 0.0,
+              "edge_crease_rim": 0.0,
+              "invert_vertex_group": false,
+              "is_active": true,
+              "material_offset": 0,
+              "material_offset_rim": 0,
+              "nonmanifold_boundary_mode": "NONE",
+              "nonmanifold_merge_threshold": 0.0001,
+              "nonmanifold_thickness_mode": "CONSTRAINTS",
+              "offset": 1.0,
+              "rim_vertex_group": "",
+              "shell_vertex_group": "",
+              "show_expanded": true,
+              "show_in_editmode": true,
+              "show_on_cage": false,
+              "show_render": true,
+              "show_viewport": true,
+              "solidify_mode": "EXTRUDE",
+              "thickness": 0.4,
+              "thickness_clamp": 0.0,
+              "thickness_vertex_group": 0.0,
+              "use_apply_on_spline": false,
+              "use_even_offset": false,
+              "use_flat_faces": false,
+              "use_flip_normals": false,
+              "use_pin_to_last": false,
+              "use_quality_normals": false,
+              "use_rim": true,
+              "use_rim_only": false,
+              "use_thickness_angle_clamp": false,
+              "vertex_group": ""
+            },
+            "name": "Solidify",
+            "type": "SOLIDIFY"
+          }
+        ],
+        "parent": null,
+        "selected": true,
+        "type": "MESH"
+      }
+    }
+  },
+  "object.relay_sweep": {
+    "active": "Box",
+    "data": {
+      "collections": [
+        "Collection"
+      ],
+      "curves": [],
+      "lattices": [],
+      "lights": [],
+      "materials": [],
+      "meshes": [
+        "Box",
+        "Other"
+      ],
+      "node_groups": [
+        "Relay.CircularArray",
+        "Relay.LinearArray",
+        "Relay.PathExtrude",
+        "Relay.PathSmooth",
+        "Relay.Revolve",
+        "Relay.SmoothByAngle",
+        "Relay.Sweep",
+        "_Relay.CircularArray.OffsetModeMenu",
+        "_Relay.ConvertToCurve",
+        "_Relay.LinearArray.DistanceTypeMenu",
+        "_Relay.VectorAxisMenu",
+        "_Relay.VectorAxisMenu.001",
+        "_Relay.VectorAxisMenu.002"
+      ]
+    },
+    "mode": "OBJECT",
+    "objects": {
+      "Box": {
+        "data": "Box",
+        "display": [
+          "TEXTURED",
+          false,
+          false,
+          true
+        ],
+        "materials": [],
+        "matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "mesh": {
+          "attributes": [
+            [
+              "position",
+              "POINT",
+              [
+                [
+                  -1.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  1.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  -1.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  -1.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  -1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ]
+            ],
+            [
+              "sharp_face",
+              "FACE",
+              [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+              ]
+            ]
+          ],
+          "counts": [
+            8,
+            12,
+            6
+          ],
+          "vertex groups": [],
+          "vertices": [
+            [
+              -1.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              -1.0,
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        "modifiers": [
+          {
+            "fields": {
+              "bake_directory": "",
+              "bake_target": "PACKED",
+              "inputs": {
+                "Socket_2": "Other",
+                "Socket_3": false,
+                "Socket_4": 34,
+                "Socket_5": false,
+                "Socket_6": true,
+                "Socket_8": 0.5236,
+                "Socket_9": 0.5236
+              },
+              "is_active": true,
+              "node_group": "Relay.Sweep",
+              "open_bake_data_blocks_panel": false,
+              "open_bake_panel": false,
+              "open_manage_panel": false,
+              "open_named_attributes_panel": false,
+              "open_output_attributes_panel": false,
+              "open_warnings_panel": true,
+              "properties": "GeometryNodesModifierInterface",
+              "show_expanded": true,
+              "show_group_selector": false,
+              "show_in_editmode": true,
+              "show_manage_panel": false,
+              "show_on_cage": false,
+              "show_render": true,
+              "show_viewport": true,
+              "use_apply_on_spline": false,
+              "use_pin_to_last": false
+            },
+            "name": "Sweep",
+            "type": "NODES"
+          }
+        ],
+        "parent": null,
+        "selected": true,
+        "type": "MESH"
+      },
+      "Other": {
+        "data": "Other",
+        "display": [
+          "WIRE",
+          true,
+          false,
+          false
+        ],
+        "materials": [],
+        "matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            3.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "mesh": {
+          "attributes": [
+            [
+              "position",
+              "POINT",
+              [
+                [
+                  -0.25,
+                  -0.25,
+                  -0.25
+                ],
+                [
+                  0.25,
+                  -0.25,
+                  -0.25
+                ],
+                [
+                  -0.25,
+                  0.25,
+                  -0.25
+                ],
+                [
+                  0.25,
+                  0.25,
+                  -0.25
+                ],
+                [
+                  -0.25,
+                  -0.25,
+                  0.25
+                ],
+                [
+                  0.25,
+                  -0.25,
+                  0.25
+                ],
+                [
+                  -0.25,
+                  0.25,
+                  0.25
+                ],
+                [
+                  0.25,
+                  0.25,
+                  0.25
+                ]
+              ]
+            ],
+            [
+              "sharp_face",
+              "FACE",
+              [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+              ]
+            ]
+          ],
+          "counts": [
+            8,
+            12,
+            6
+          ],
+          "vertex groups": [],
+          "vertices": [
+            [
+              -0.25,
+              -0.25,
+              -0.25
+            ],
+            [
+              0.25,
+              -0.25,
+              -0.25
+            ],
+            [
+              -0.25,
+              0.25,
+              -0.25
+            ],
+            [
+              0.25,
+              0.25,
+              -0.25
+            ],
+            [
+              -0.25,
+              -0.25,
+              0.25
+            ],
+            [
+              0.25,
+              -0.25,
+              0.25
+            ],
+            [
+              -0.25,
+              0.25,
+              0.25
+            ],
+            [
+              0.25,
+              0.25,
+              0.25
+            ]
+          ]
+        },
+        "modifiers": [],
+        "parent": "Box",
+        "selected": true,
+        "type": "MESH"
+      }
+    }
+  },
+  "object.relay_vertex_bevel": {
+    "active": "Box",
+    "data": {
+      "collections": [
+        "Collection"
+      ],
+      "curves": [],
+      "lattices": [],
+      "lights": [],
+      "materials": [],
+      "meshes": [
+        "Box"
+      ],
+      "node_groups": []
+    },
+    "mode": "OBJECT",
+    "objects": {
+      "Box": {
+        "data": "Box",
+        "display": [
+          "TEXTURED",
+          false,
+          false,
+          true
+        ],
+        "materials": [],
+        "matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "mesh": {
+          "attributes": [
+            [
+              "position",
+              "POINT",
+              [
+                [
+                  -1.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  1.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  -1.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  -1.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  -1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ]
+            ],
+            [
+              "sharp_face",
+              "FACE",
+              [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+              ]
+            ]
+          ],
+          "counts": [
+            8,
+            12,
+            6
+          ],
+          "vertex groups": [],
+          "vertices": [
+            [
+              -1.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              -1.0,
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        "modifiers": [
+          {
+            "fields": {
+              "affect": "VERTICES",
+              "angle_limit": 0.5236,
+              "custom_profile": "CurveProfile",
+              "edge_weight": "bevel_weight_edge",
+              "face_strength_mode": "FSTR_AFFECTED",
+              "harden_normals": false,
+              "invert_vertex_group": false,
+              "is_active": true,
+              "limit_method": "ANGLE",
+              "loop_slide": true,
+              "mark_seam": false,
+              "mark_sharp": false,
+              "material": -1,
+              "miter_inner": "MITER_SHARP",
+              "miter_outer": "MITER_SHARP",
+              "offset_type": "OFFSET",
+              "profile": 0.7,
+              "profile_type": "SUPERELLIPSE",
+              "segments": 4,
+              "show_expanded": true,
+              "show_in_editmode": true,
+              "show_on_cage": false,
+              "show_render": true,
+              "show_viewport": true,
+              "spread": 0.1,
+              "use_apply_on_spline": false,
+              "use_clamp_overlap": false,
+              "use_pin_to_last": false,
+              "vertex_group": "",
+              "vertex_weight": "",
+              "vmesh_method": "ADJ",
+              "width": 0.2,
+              "width_pct": 0.2
+            },
+            "name": "Bevel",
+            "type": "BEVEL"
+          }
+        ],
+        "parent": null,
+        "selected": true,
+        "type": "MESH"
+      }
+    }
+  },
+  "object.relay_weld": {
+    "active": "Box",
+    "data": {
+      "collections": [
+        "Collection"
+      ],
+      "curves": [],
+      "lattices": [],
+      "lights": [],
+      "materials": [],
+      "meshes": [
+        "Box"
+      ],
+      "node_groups": [
+        "Relay.CircularArray",
+        "Relay.LinearArray",
+        "Relay.SmoothByAngle",
+        "_Relay.CircularArray.OffsetModeMenu",
+        "_Relay.LinearArray.DistanceTypeMenu",
+        "_Relay.VectorAxisMenu"
+      ]
+    },
+    "mode": "OBJECT",
+    "objects": {
+      "Box": {
+        "data": "Box",
+        "display": [
+          "TEXTURED",
+          false,
+          false,
+          true
+        ],
+        "materials": [],
+        "matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "mesh": {
+          "attributes": [
+            [
+              "position",
+              "POINT",
+              [
+                [
+                  -1.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  1.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  -1.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  -1.0
+                ],
+                [
+                  -1.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  -1.0,
+                  1.0
+                ],
+                [
+                  -1.0,
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ]
+            ],
+            [
+              "sharp_face",
+              "FACE",
+              [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+              ]
+            ]
+          ],
+          "counts": [
+            8,
+            12,
+            6
+          ],
+          "vertex groups": [],
+          "vertices": [
+            [
+              -1.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              -1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              1.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              1.0,
+              -1.0,
+              1.0
+            ],
+            [
+              -1.0,
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        "modifiers": [
+          {
+            "fields": {
+              "invert_vertex_group": false,
+              "is_active": true,
+              "loose_edges": false,
+              "merge_threshold": 0.5,
+              "mode": "ALL",
+              "show_expanded": true,
+              "show_in_editmode": true,
+              "show_on_cage": false,
+              "show_render": true,
+              "show_viewport": true,
+              "use_apply_on_spline": false,
+              "use_pin_to_last": false,
+              "vertex_group": ""
+            },
+            "name": "Weld",
+            "type": "WELD"
+          }
+        ],
+        "parent": null,
+        "selected": true,
+        "type": "MESH"
+      }
+    }
+  }
+}

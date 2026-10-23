@@ -26,6 +26,7 @@ ext_relay/
 │   ├── adjust/ … stack/      feature groups, one family of operators each
 │   ├── ui/                   the Create, Modify and Scene menus and their submenus
 │   └── postload/             the keymap
+├── tests/                    pytest, the Blender tests
 ├── common/                   ← ext_common (submodule)
 └── tooling/                  ← ext_tooling (submodule, never shipped)
 ```
@@ -46,10 +47,16 @@ The feature groups are `adjust`, `bevel`, `boolean`, `data`, `deform`, `extrude`
 
 ## Testing
 
-- **There is no pytest suite.** Almost everything runs inside Blender's UI, so `check.py` runs the static checks and the smoke test.
+- **The Blender tests** (`tests/test_blender_*.py`) install the working tree into a throwaway profile on each of `BLENDER_MIN` and `BLENDER_LATEST`, and run each test's script in a background Blender, through `ext_tooling`'s harness (see the conventions). They skip if neither variable is set. Relay's own helpers are in `tests/relay_scenes.py`: the test meshes, `fingerprint`, which records everything a tool can change in the scene, and `drive`, which sends a tool its events in the 3D Viewport.
+- **What they cover:**
+  - what Relay registers, every poll message in each tested state, and every menu and preferences tab drawn in each mode;
+  - every one-shot operator, on scenes built for it;
+  - every interactive tool, driven through its events with its drawing recorded. Each setting is stepped, then the tool is finished, and again cancelled, which must leave the scene's fingerprint as it was. The picking tools pick real elements, and each modifier is recalled through its Modify menu entry;
+  - typed input, stepping, resetting, Ctrl dragging and navigation, and what each preference changes.
+- **Snapshots.** `tests/snapshots/registration.json` holds everything Relay registers, and `polls.json` every poll message. `modal-<version>.json` holds what each interactive tool leaves once its settings are stepped, one file per Blender minor version, because a Geometry Nodes modifier's own fields differ between versions. If a change is intended, rewrite them with `EXT_UPDATE_SNAPSHOTS=1` and check the diff.
 - **The smoke test** installs the zip into a throwaway profile on `BLENDER_MIN` and `BLENDER_LATEST`. It checks that Relay registers and unregisters cleanly, and that every preference survives a restart.
 - **Geometry and maths** can be checked headlessly, as the conventions describe. Most of it lives in `common` and is tested there.
-- **Interactive tools are checked by hand** in a running Blender: the overlay, picking, viewport drawing, navigation, typed input, recall and cancel. After changing a modal operator, run it, adjust every setting, then cancel it and check that the scene is back as it was. Recall it from the Modify menu and check that every value reads back.
+- **Checked by hand** in a running Blender: how the overlay, the viewport indicators and the highlights look, and picking with a real mouse.
 
 
 ## How the Modules Fit Together

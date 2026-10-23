@@ -1,0 +1,1651 @@
+{
+  "classes": {
+    "MESH_OT_relay_clear_edge_marks": {
+      "bl_description": "Clear the sharp, seam, crease and bevel weight marks from every edge",
+      "bl_idname": "mesh.relay_clear_edge_marks",
+      "bl_label": "Clear All Edge Marks",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {}
+    },
+    "MESH_OT_relay_delete_all_attributes": {
+      "bl_description": "Delete every attribute on the mesh",
+      "bl_idname": "mesh.relay_delete_all_attributes",
+      "bl_label": "Delete All Attributes",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "domain": {
+          "default": "ALL",
+          "items": [
+            "ALL",
+            "POINT",
+            "EDGE",
+            "FACE"
+          ],
+          "name": "Domain",
+          "type": "ENUM"
+        }
+      }
+    },
+    "MESH_OT_relay_delete_all_vertex_groups": {
+      "bl_description": "Delete every vertex group on the object",
+      "bl_idname": "mesh.relay_delete_all_vertex_groups",
+      "bl_label": "Delete Vertex Groups",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {}
+    },
+    "MESH_OT_relay_delete_attribute": {
+      "bl_description": "Delete an attribute on the mesh",
+      "bl_idname": "mesh.relay_delete_attribute",
+      "bl_label": "Delete Attribute",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "attribute_name": {
+          "default": "",
+          "name": "attribute_name",
+          "type": "STRING"
+        }
+      }
+    },
+    "MESH_OT_relay_mark_sharp_and_seam": {
+      "bl_description": "Mark every selected edge as sharp and as a UV seam",
+      "bl_idname": "mesh.relay_mark_sharp_and_seam",
+      "bl_label": "Mark Sharp & Seam",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {}
+    },
+    "MESH_OT_relay_mesh_attribute": {
+      "bl_description": "Create an attribute on the selected mesh elements",
+      "bl_idname": "mesh.relay_mesh_attribute",
+      "bl_label": "Mesh Attribute",
+      "bl_options": [
+        "BLOCKING",
+        "GRAB_CURSOR",
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "attribute_name": {
+          "default": "",
+          "name": "Attribute Name",
+          "type": "STRING"
+        },
+        "modifier_name": {
+          "default": "",
+          "name": "Modifier Name",
+          "type": "STRING"
+        },
+        "recall_mode": {
+          "default": false,
+          "name": "Recall Mode",
+          "type": "BOOLEAN"
+        },
+        "vertex_group_name": {
+          "default": "",
+          "name": "Vertex Group Name",
+          "type": "STRING"
+        }
+      }
+    },
+    "MESH_OT_relay_set_edge_length": {
+      "bl_description": "Set the length of each of the selected edges",
+      "bl_idname": "mesh.relay_set_edge_length",
+      "bl_label": "Set Edge Length",
+      "bl_options": [
+        "BLOCKING",
+        "GRAB_CURSOR",
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "attribute_name": {
+          "default": "",
+          "name": "Attribute Name",
+          "type": "STRING"
+        },
+        "modifier_name": {
+          "default": "",
+          "name": "Modifier Name",
+          "type": "STRING"
+        },
+        "recall_mode": {
+          "default": false,
+          "name": "Recall Mode",
+          "type": "BOOLEAN"
+        },
+        "vertex_group_name": {
+          "default": "",
+          "name": "Vertex Group Name",
+          "type": "STRING"
+        }
+      }
+    },
+    "MESH_OT_relay_set_quad_size": {
+      "bl_description": "Set the size of each of the selected quads from one of its corners or its center",
+      "bl_idname": "mesh.relay_set_quad_size",
+      "bl_label": "Set Quad Size",
+      "bl_options": [
+        "BLOCKING",
+        "GRAB_CURSOR",
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "attribute_name": {
+          "default": "",
+          "name": "Attribute Name",
+          "type": "STRING"
+        },
+        "modifier_name": {
+          "default": "",
+          "name": "Modifier Name",
+          "type": "STRING"
+        },
+        "recall_mode": {
+          "default": false,
+          "name": "Recall Mode",
+          "type": "BOOLEAN"
+        },
+        "vertex_group_name": {
+          "default": "",
+          "name": "Vertex Group Name",
+          "type": "STRING"
+        }
+      }
+    },
+    "MESH_OT_relay_set_vertex_distance": {
+      "bl_description": "Set the distance between the two selected vertices",
+      "bl_idname": "mesh.relay_set_vertex_distance",
+      "bl_label": "Set Vertex Distance",
+      "bl_options": [
+        "BLOCKING",
+        "GRAB_CURSOR",
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "attribute_name": {
+          "default": "",
+          "name": "Attribute Name",
+          "type": "STRING"
+        },
+        "modifier_name": {
+          "default": "",
+          "name": "Modifier Name",
+          "type": "STRING"
+        },
+        "recall_mode": {
+          "default": false,
+          "name": "Recall Mode",
+          "type": "BOOLEAN"
+        },
+        "vertex_group_name": {
+          "default": "",
+          "name": "Vertex Group Name",
+          "type": "STRING"
+        }
+      }
+    },
+    "MESH_OT_relay_vertex_group": {
+      "bl_description": "Create a vertex group from the selected vertices",
+      "bl_idname": "mesh.relay_vertex_group",
+      "bl_label": "Vertex Group",
+      "bl_options": [
+        "BLOCKING",
+        "GRAB_CURSOR",
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "attribute_name": {
+          "default": "",
+          "name": "Attribute Name",
+          "type": "STRING"
+        },
+        "modifier_name": {
+          "default": "",
+          "name": "Modifier Name",
+          "type": "STRING"
+        },
+        "recall_mode": {
+          "default": false,
+          "name": "Recall Mode",
+          "type": "BOOLEAN"
+        },
+        "vertex_group_name": {
+          "default": "",
+          "name": "Vertex Group Name",
+          "type": "STRING"
+        }
+      }
+    },
+    "OBJECT_OT_relay_apply_all_modifiers": {
+      "bl_description": "Apply all modifiers except SubD, Smoothing, or Weighted Normals\nShift \u2014 Apply all modifiers with no exceptions",
+      "bl_idname": "object.relay_apply_all_modifiers",
+      "bl_label": "Apply All Modifiers",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "hard_apply": {
+          "default": false,
+          "name": "hard_apply",
+          "type": "BOOLEAN"
+        }
+      }
+    },
+    "OBJECT_OT_relay_assign_id_material": {
+      "bl_description": "Assign a flat ID material to the selection",
+      "bl_idname": "object.relay_assign_id_material",
+      "bl_label": "Assign ID Material",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "color": {
+          "default": "RED",
+          "items": [
+            "RED",
+            "GREEN",
+            "YELLOW",
+            "BLUE",
+            "ORANGE",
+            "PURPLE",
+            "CYAN",
+            "MAGENTA",
+            "LIME",
+            "PINK",
+            "TEAL",
+            "LAVENDER",
+            "BROWN",
+            "BEIGE",
+            "MAROON",
+            "MINT",
+            "OLIVE",
+            "APRICOT",
+            "NAVY",
+            "GREY",
+            "WHITE",
+            "BLACK"
+          ],
+          "name": "Color",
+          "type": "ENUM"
+        }
+      }
+    },
+    "OBJECT_OT_relay_boolean_standard": {
+      "bl_description": "Combine 2+ objects with an intersect, union, or difference boolean",
+      "bl_idname": "object.relay_boolean_standard",
+      "bl_label": "Boolean",
+      "bl_options": [
+        "BLOCKING",
+        "GRAB_CURSOR",
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "attribute_name": {
+          "default": "",
+          "name": "Attribute Name",
+          "type": "STRING"
+        },
+        "modifier_name": {
+          "default": "",
+          "name": "Modifier Name",
+          "type": "STRING"
+        },
+        "operation": {
+          "default": "NONE",
+          "items": [
+            "NONE",
+            "INTERSECT",
+            "UNION",
+            "DIFFERENCE"
+          ],
+          "name": "Operation",
+          "type": "ENUM"
+        },
+        "recall_mode": {
+          "default": false,
+          "name": "Recall Mode",
+          "type": "BOOLEAN"
+        },
+        "vertex_group_name": {
+          "default": "",
+          "name": "Vertex Group Name",
+          "type": "STRING"
+        }
+      }
+    },
+    "OBJECT_OT_relay_capture_utils": {
+      "bl_description": "Reveal and select every util object in the view layer, deselecting everything else",
+      "bl_idname": "object.relay_capture_utils",
+      "bl_label": "Capture Utils",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {}
+    },
+    "OBJECT_OT_relay_center_align": {
+      "bl_description": "Align the selected object to an element on the active object",
+      "bl_idname": "object.relay_center_align",
+      "bl_label": "Center Align",
+      "bl_options": [
+        "BLOCKING",
+        "GRAB_CURSOR",
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "attribute_name": {
+          "default": "",
+          "name": "Attribute Name",
+          "type": "STRING"
+        },
+        "modifier_name": {
+          "default": "",
+          "name": "Modifier Name",
+          "type": "STRING"
+        },
+        "recall_mode": {
+          "default": false,
+          "name": "Recall Mode",
+          "type": "BOOLEAN"
+        },
+        "vertex_group_name": {
+          "default": "",
+          "name": "Vertex Group Name",
+          "type": "STRING"
+        }
+      }
+    },
+    "OBJECT_OT_relay_circular_array": {
+      "bl_description": "Add a circular array modifier to the selected object",
+      "bl_idname": "object.relay_circular_array",
+      "bl_label": "Circular Array",
+      "bl_options": [
+        "BLOCKING",
+        "GRAB_CURSOR",
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "attribute_name": {
+          "default": "",
+          "name": "Attribute Name",
+          "type": "STRING"
+        },
+        "modifier_name": {
+          "default": "",
+          "name": "Modifier Name",
+          "type": "STRING"
+        },
+        "recall_mode": {
+          "default": false,
+          "name": "Recall Mode",
+          "type": "BOOLEAN"
+        },
+        "vertex_group_name": {
+          "default": "",
+          "name": "Vertex Group Name",
+          "type": "STRING"
+        }
+      }
+    },
+    "OBJECT_OT_relay_clear_all_materials": {
+      "bl_description": "Remove every material slot from the selected objects",
+      "bl_idname": "object.relay_clear_all_materials",
+      "bl_label": "Clear All Materials",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {}
+    },
+    "OBJECT_OT_relay_create_cube": {
+      "bl_description": "Create a cube at the 3D cursor, aligned to the view\nAlt \u2014 Align to the 3D cursor rotation instead of the view",
+      "bl_idname": "object.relay_create_cube",
+      "bl_label": "Create Cube",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {}
+    },
+    "OBJECT_OT_relay_create_light_rig": {
+      "bl_description": "Build a three-point light rig around the selected objects",
+      "bl_idname": "object.relay_create_light_rig",
+      "bl_label": "Lighting Rig",
+      "bl_options": [
+        "BLOCKING",
+        "GRAB_CURSOR",
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "attribute_name": {
+          "default": "",
+          "name": "Attribute Name",
+          "type": "STRING"
+        },
+        "modifier_name": {
+          "default": "",
+          "name": "Modifier Name",
+          "type": "STRING"
+        },
+        "recall_mode": {
+          "default": false,
+          "name": "Recall Mode",
+          "type": "BOOLEAN"
+        },
+        "vertex_group_name": {
+          "default": "",
+          "name": "Vertex Group Name",
+          "type": "STRING"
+        }
+      }
+    },
+    "OBJECT_OT_relay_create_plane": {
+      "bl_description": "Create a plane at the 3D cursor, aligned to the view\nAlt \u2014 Align to the 3D cursor rotation instead of the view",
+      "bl_idname": "object.relay_create_plane",
+      "bl_label": "Create Plane",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {}
+    },
+    "OBJECT_OT_relay_create_vertex": {
+      "bl_description": "Create a single vertex object at the 3D cursor, aligned to the view\nAlt \u2014 Align to the 3D cursor rotation instead of the view",
+      "bl_idname": "object.relay_create_vertex",
+      "bl_label": "Create Vertex",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {}
+    },
+    "OBJECT_OT_relay_delete_all_modifiers": {
+      "bl_description": "Delete every modifier on the selected objects",
+      "bl_idname": "object.relay_delete_all_modifiers",
+      "bl_label": "Delete All Modifiers",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {}
+    },
+    "OBJECT_OT_relay_delete_modifier": {
+      "bl_description": "Delete a modifier on the selected object",
+      "bl_idname": "object.relay_delete_modifier",
+      "bl_label": "Delete Modifier",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "modifier_name": {
+          "default": "",
+          "name": "modifier_name",
+          "type": "STRING"
+        }
+      }
+    },
+    "OBJECT_OT_relay_disconnect_boolean_utility": {
+      "bl_description": "Detach each selected util from its booleans and restore it as a solid object\nShift \u2014 Disconnect duplicates, leaving the originals connected",
+      "bl_idname": "object.relay_disconnect_boolean_utility",
+      "bl_label": "Disconnect Boolean Utility",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "duplicate": {
+          "default": false,
+          "name": "Duplicate",
+          "type": "BOOLEAN"
+        }
+      }
+    },
+    "OBJECT_OT_relay_draw_shape": {
+      "bl_description": "Draw a shape on a grid at the 3D cursor, optionally calibrated to a selected mesh",
+      "bl_idname": "object.relay_draw_shape",
+      "bl_label": "Draw Shape",
+      "bl_options": [
+        "BLOCKING",
+        "GRAB_CURSOR",
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "attribute_name": {
+          "default": "",
+          "name": "Attribute Name",
+          "type": "STRING"
+        },
+        "modifier_name": {
+          "default": "",
+          "name": "Modifier Name",
+          "type": "STRING"
+        },
+        "recall_mode": {
+          "default": false,
+          "name": "Recall Mode",
+          "type": "BOOLEAN"
+        },
+        "vertex_group_name": {
+          "default": "",
+          "name": "Vertex Group Name",
+          "type": "STRING"
+        }
+      }
+    },
+    "OBJECT_OT_relay_duplicate_boolean_utility": {
+      "bl_description": "Duplicate each selected util and add it as a new boolean on every object it affects",
+      "bl_idname": "object.relay_duplicate_boolean_utility",
+      "bl_label": "Duplicate Boolean Utility",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {}
+    },
+    "OBJECT_OT_relay_edge_bevel": {
+      "bl_description": "Add an edge bevel to the selected object",
+      "bl_idname": "object.relay_edge_bevel",
+      "bl_label": "Edge Bevel",
+      "bl_options": [
+        "BLOCKING",
+        "GRAB_CURSOR",
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "attribute_name": {
+          "default": "",
+          "name": "Attribute Name",
+          "type": "STRING"
+        },
+        "modifier_name": {
+          "default": "",
+          "name": "Modifier Name",
+          "type": "STRING"
+        },
+        "recall_mode": {
+          "default": false,
+          "name": "Recall Mode",
+          "type": "BOOLEAN"
+        },
+        "vertex_group_name": {
+          "default": "",
+          "name": "Vertex Group Name",
+          "type": "STRING"
+        }
+      }
+    },
+    "OBJECT_OT_relay_geometry_lift": {
+      "bl_description": "Copy geometry picked from the active mesh into a new object",
+      "bl_idname": "object.relay_geometry_lift",
+      "bl_label": "Geometry Lift",
+      "bl_options": [
+        "BLOCKING",
+        "GRAB_CURSOR",
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "attribute_name": {
+          "default": "",
+          "name": "Attribute Name",
+          "type": "STRING"
+        },
+        "modifier_name": {
+          "default": "",
+          "name": "Modifier Name",
+          "type": "STRING"
+        },
+        "recall_mode": {
+          "default": false,
+          "name": "Recall Mode",
+          "type": "BOOLEAN"
+        },
+        "vertex_group_name": {
+          "default": "",
+          "name": "Vertex Group Name",
+          "type": "STRING"
+        }
+      }
+    },
+    "OBJECT_OT_relay_lattice": {
+      "bl_description": "Wrap the selected object in a lattice and deform it",
+      "bl_idname": "object.relay_lattice",
+      "bl_label": "Lattice",
+      "bl_options": [
+        "BLOCKING",
+        "GRAB_CURSOR",
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "attribute_name": {
+          "default": "",
+          "name": "Attribute Name",
+          "type": "STRING"
+        },
+        "modifier_name": {
+          "default": "",
+          "name": "Modifier Name",
+          "type": "STRING"
+        },
+        "recall_mode": {
+          "default": false,
+          "name": "Recall Mode",
+          "type": "BOOLEAN"
+        },
+        "vertex_group_name": {
+          "default": "",
+          "name": "Vertex Group Name",
+          "type": "STRING"
+        }
+      }
+    },
+    "OBJECT_OT_relay_linear_array": {
+      "bl_description": "Add a linear array modifier to the selected object",
+      "bl_idname": "object.relay_linear_array",
+      "bl_label": "Linear Array",
+      "bl_options": [
+        "BLOCKING",
+        "GRAB_CURSOR",
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "attribute_name": {
+          "default": "",
+          "name": "Attribute Name",
+          "type": "STRING"
+        },
+        "modifier_name": {
+          "default": "",
+          "name": "Modifier Name",
+          "type": "STRING"
+        },
+        "recall_mode": {
+          "default": false,
+          "name": "Recall Mode",
+          "type": "BOOLEAN"
+        },
+        "vertex_group_name": {
+          "default": "",
+          "name": "Vertex Group Name",
+          "type": "STRING"
+        }
+      }
+    },
+    "OBJECT_OT_relay_mirror": {
+      "bl_description": "Add a mirror modifier to the selected object",
+      "bl_idname": "object.relay_mirror",
+      "bl_label": "Mirror",
+      "bl_options": [
+        "BLOCKING",
+        "GRAB_CURSOR",
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "attribute_name": {
+          "default": "",
+          "name": "Attribute Name",
+          "type": "STRING"
+        },
+        "modifier_name": {
+          "default": "",
+          "name": "Modifier Name",
+          "type": "STRING"
+        },
+        "recall_mode": {
+          "default": false,
+          "name": "Recall Mode",
+          "type": "BOOLEAN"
+        },
+        "vertex_group_name": {
+          "default": "",
+          "name": "Vertex Group Name",
+          "type": "STRING"
+        }
+      }
+    },
+    "OBJECT_OT_relay_name_sync": {
+      "bl_description": "Rename the data block of every selected object to match the object itself",
+      "bl_idname": "object.relay_name_sync",
+      "bl_label": "Name Sync",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {}
+    },
+    "OBJECT_OT_relay_path_extrude": {
+      "bl_description": "Add a path extrude modifier to the selected object",
+      "bl_idname": "object.relay_path_extrude",
+      "bl_label": "Path Extrude",
+      "bl_options": [
+        "BLOCKING",
+        "GRAB_CURSOR",
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "attribute_name": {
+          "default": "",
+          "name": "Attribute Name",
+          "type": "STRING"
+        },
+        "modifier_name": {
+          "default": "",
+          "name": "Modifier Name",
+          "type": "STRING"
+        },
+        "recall_mode": {
+          "default": false,
+          "name": "Recall Mode",
+          "type": "BOOLEAN"
+        },
+        "vertex_group_name": {
+          "default": "",
+          "name": "Vertex Group Name",
+          "type": "STRING"
+        }
+      }
+    },
+    "OBJECT_OT_relay_path_smooth": {
+      "bl_description": "Add a path smooth modifier to the selected object",
+      "bl_idname": "object.relay_path_smooth",
+      "bl_label": "Path Smooth",
+      "bl_options": [
+        "BLOCKING",
+        "GRAB_CURSOR",
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "attribute_name": {
+          "default": "",
+          "name": "Attribute Name",
+          "type": "STRING"
+        },
+        "modifier_name": {
+          "default": "",
+          "name": "Modifier Name",
+          "type": "STRING"
+        },
+        "recall_mode": {
+          "default": false,
+          "name": "Recall Mode",
+          "type": "BOOLEAN"
+        },
+        "vertex_group_name": {
+          "default": "",
+          "name": "Vertex Group Name",
+          "type": "STRING"
+        }
+      }
+    },
+    "OBJECT_OT_relay_planar_decimate": {
+      "bl_description": "Add a planar decimate modifier to the selected object",
+      "bl_idname": "object.relay_planar_decimate",
+      "bl_label": "Planar Decimate",
+      "bl_options": [
+        "BLOCKING",
+        "GRAB_CURSOR",
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "attribute_name": {
+          "default": "",
+          "name": "Attribute Name",
+          "type": "STRING"
+        },
+        "modifier_name": {
+          "default": "",
+          "name": "Modifier Name",
+          "type": "STRING"
+        },
+        "recall_mode": {
+          "default": false,
+          "name": "Recall Mode",
+          "type": "BOOLEAN"
+        },
+        "vertex_group_name": {
+          "default": "",
+          "name": "Vertex Group Name",
+          "type": "STRING"
+        }
+      }
+    },
+    "OBJECT_OT_relay_remesh_stack": {
+      "bl_description": "Add a subdivision, remesh and corrective smooth stack to every selected object",
+      "bl_idname": "object.relay_remesh_stack",
+      "bl_label": "Remesh Stack",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {}
+    },
+    "OBJECT_OT_relay_remove_boolean_utility": {
+      "bl_description": "Delete each selected util along with every boolean modifier it drives",
+      "bl_idname": "object.relay_remove_boolean_utility",
+      "bl_label": "Remove Boolean Utility",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {}
+    },
+    "OBJECT_OT_relay_remove_isolated_utils": {
+      "bl_description": "Remove every unused util in the current scene",
+      "bl_idname": "object.relay_remove_isolated_utils",
+      "bl_label": "Remove Isolated Utils",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {}
+    },
+    "OBJECT_OT_relay_revolve": {
+      "bl_description": "Add a revolve modifier to the selected object",
+      "bl_idname": "object.relay_revolve",
+      "bl_label": "Revolve",
+      "bl_options": [
+        "BLOCKING",
+        "GRAB_CURSOR",
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "attribute_name": {
+          "default": "",
+          "name": "Attribute Name",
+          "type": "STRING"
+        },
+        "modifier_name": {
+          "default": "",
+          "name": "Modifier Name",
+          "type": "STRING"
+        },
+        "recall_mode": {
+          "default": false,
+          "name": "Recall Mode",
+          "type": "BOOLEAN"
+        },
+        "vertex_group_name": {
+          "default": "",
+          "name": "Vertex Group Name",
+          "type": "STRING"
+        }
+      }
+    },
+    "OBJECT_OT_relay_set_lod_suffix": {
+      "bl_description": "Suffix every selected object with the chosen level of detail",
+      "bl_idname": "object.relay_set_lod_suffix",
+      "bl_label": "Set LOD Suffix",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "lod": {
+          "default": "HIGH",
+          "items": [
+            "HIGH",
+            "LOW"
+          ],
+          "name": "Level of Detail",
+          "type": "ENUM"
+        }
+      }
+    },
+    "OBJECT_OT_relay_set_origin": {
+      "bl_description": "Set the origin of each selected object to its bounding box center\nAlt \u2014 Set the origin to the 3D cursor instead",
+      "bl_idname": "object.relay_set_origin",
+      "bl_label": "Set Origin",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {}
+    },
+    "OBJECT_OT_relay_simple_deform": {
+      "bl_description": "Add a simple deform modifier to the selected object",
+      "bl_idname": "object.relay_simple_deform",
+      "bl_label": "Simple Deform",
+      "bl_options": [
+        "BLOCKING",
+        "GRAB_CURSOR",
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "attribute_name": {
+          "default": "",
+          "name": "Attribute Name",
+          "type": "STRING"
+        },
+        "modifier_name": {
+          "default": "",
+          "name": "Modifier Name",
+          "type": "STRING"
+        },
+        "recall_mode": {
+          "default": false,
+          "name": "Recall Mode",
+          "type": "BOOLEAN"
+        },
+        "vertex_group_name": {
+          "default": "",
+          "name": "Vertex Group Name",
+          "type": "STRING"
+        }
+      }
+    },
+    "OBJECT_OT_relay_smooth_by_angle": {
+      "bl_description": "Add a smooth by angle modifier to the selected object",
+      "bl_idname": "object.relay_smooth_by_angle",
+      "bl_label": "Smooth By Angle",
+      "bl_options": [
+        "BLOCKING",
+        "GRAB_CURSOR",
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "attribute_name": {
+          "default": "",
+          "name": "Attribute Name",
+          "type": "STRING"
+        },
+        "modifier_name": {
+          "default": "",
+          "name": "Modifier Name",
+          "type": "STRING"
+        },
+        "recall_mode": {
+          "default": false,
+          "name": "Recall Mode",
+          "type": "BOOLEAN"
+        },
+        "vertex_group_name": {
+          "default": "",
+          "name": "Vertex Group Name",
+          "type": "STRING"
+        }
+      }
+    },
+    "OBJECT_OT_relay_solidify": {
+      "bl_description": "Add a solidify modifier to the selected object",
+      "bl_idname": "object.relay_solidify",
+      "bl_label": "Solidify",
+      "bl_options": [
+        "BLOCKING",
+        "GRAB_CURSOR",
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "attribute_name": {
+          "default": "",
+          "name": "Attribute Name",
+          "type": "STRING"
+        },
+        "modifier_name": {
+          "default": "",
+          "name": "Modifier Name",
+          "type": "STRING"
+        },
+        "recall_mode": {
+          "default": false,
+          "name": "Recall Mode",
+          "type": "BOOLEAN"
+        },
+        "vertex_group_name": {
+          "default": "",
+          "name": "Vertex Group Name",
+          "type": "STRING"
+        }
+      }
+    },
+    "OBJECT_OT_relay_sweep": {
+      "bl_description": "Sweep the first selected object along the active object",
+      "bl_idname": "object.relay_sweep",
+      "bl_label": "Sweep",
+      "bl_options": [
+        "BLOCKING",
+        "GRAB_CURSOR",
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "attribute_name": {
+          "default": "",
+          "name": "Attribute Name",
+          "type": "STRING"
+        },
+        "modifier_name": {
+          "default": "",
+          "name": "Modifier Name",
+          "type": "STRING"
+        },
+        "recall_mode": {
+          "default": false,
+          "name": "Recall Mode",
+          "type": "BOOLEAN"
+        },
+        "vertex_group_name": {
+          "default": "",
+          "name": "Vertex Group Name",
+          "type": "STRING"
+        }
+      }
+    },
+    "OBJECT_OT_relay_three_point_align": {
+      "bl_description": "Align the selected object to a plane through three picked elements",
+      "bl_idname": "object.relay_three_point_align",
+      "bl_label": "Three Point Align",
+      "bl_options": [
+        "BLOCKING",
+        "GRAB_CURSOR",
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "attribute_name": {
+          "default": "",
+          "name": "Attribute Name",
+          "type": "STRING"
+        },
+        "modifier_name": {
+          "default": "",
+          "name": "Modifier Name",
+          "type": "STRING"
+        },
+        "recall_mode": {
+          "default": false,
+          "name": "Recall Mode",
+          "type": "BOOLEAN"
+        },
+        "vertex_group_name": {
+          "default": "",
+          "name": "Vertex Group Name",
+          "type": "STRING"
+        }
+      }
+    },
+    "OBJECT_OT_relay_toggle_utils": {
+      "bl_description": "Toggle the visibility of every util object in the view layer",
+      "bl_idname": "object.relay_toggle_utils",
+      "bl_label": "Toggle Utils",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {}
+    },
+    "OBJECT_OT_relay_toggle_viewport_visibility": {
+      "bl_description": "Toggle every modifier's viewport visibility on the selected objects",
+      "bl_idname": "object.relay_toggle_viewport_visibility",
+      "bl_label": "Toggle Viewport Visibility",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {}
+    },
+    "OBJECT_OT_relay_triangulate": {
+      "bl_description": "Add a triangulate modifier to every selected object",
+      "bl_idname": "object.relay_triangulate",
+      "bl_label": "Triangulate",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {}
+    },
+    "OBJECT_OT_relay_two_point_align": {
+      "bl_description": "Align the selected object along a line between two picked elements",
+      "bl_idname": "object.relay_two_point_align",
+      "bl_label": "Two Point Align",
+      "bl_options": [
+        "BLOCKING",
+        "GRAB_CURSOR",
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "attribute_name": {
+          "default": "",
+          "name": "Attribute Name",
+          "type": "STRING"
+        },
+        "modifier_name": {
+          "default": "",
+          "name": "Modifier Name",
+          "type": "STRING"
+        },
+        "recall_mode": {
+          "default": false,
+          "name": "Recall Mode",
+          "type": "BOOLEAN"
+        },
+        "vertex_group_name": {
+          "default": "",
+          "name": "Vertex Group Name",
+          "type": "STRING"
+        }
+      }
+    },
+    "OBJECT_OT_relay_vertex_bevel": {
+      "bl_description": "Add a vertex bevel to the selected object",
+      "bl_idname": "object.relay_vertex_bevel",
+      "bl_label": "Vertex Bevel",
+      "bl_options": [
+        "BLOCKING",
+        "GRAB_CURSOR",
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "attribute_name": {
+          "default": "",
+          "name": "Attribute Name",
+          "type": "STRING"
+        },
+        "modifier_name": {
+          "default": "",
+          "name": "Modifier Name",
+          "type": "STRING"
+        },
+        "recall_mode": {
+          "default": false,
+          "name": "Recall Mode",
+          "type": "BOOLEAN"
+        },
+        "vertex_group_name": {
+          "default": "",
+          "name": "Vertex Group Name",
+          "type": "STRING"
+        }
+      }
+    },
+    "OBJECT_OT_relay_weighted_normals": {
+      "bl_description": "Add a weighted normal modifier to the selected object",
+      "bl_idname": "object.relay_weighted_normals",
+      "bl_label": "Weighted Normals",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {}
+    },
+    "OBJECT_OT_relay_weld": {
+      "bl_description": "Add a weld modifier to the selected object",
+      "bl_idname": "object.relay_weld",
+      "bl_label": "Weld",
+      "bl_options": [
+        "BLOCKING",
+        "GRAB_CURSOR",
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "attribute_name": {
+          "default": "",
+          "name": "Attribute Name",
+          "type": "STRING"
+        },
+        "modifier_name": {
+          "default": "",
+          "name": "Modifier Name",
+          "type": "STRING"
+        },
+        "recall_mode": {
+          "default": false,
+          "name": "Recall Mode",
+          "type": "BOOLEAN"
+        },
+        "vertex_group_name": {
+          "default": "",
+          "name": "Vertex Group Name",
+          "type": "STRING"
+        }
+      }
+    },
+    "RELAY_MT_bevel": {
+      "bl_idname": "RELAY_MT_bevel",
+      "bl_label": "Bevel \u00b7 Relay v1.0.0",
+      "properties": {}
+    },
+    "RELAY_MT_boolean": {
+      "bl_idname": "RELAY_MT_boolean",
+      "bl_label": "Boolean \u00b7 Relay v1.0.0",
+      "properties": {}
+    },
+    "RELAY_MT_deform": {
+      "bl_idname": "RELAY_MT_deform",
+      "bl_label": "Deform \u00b7 Relay v1.0.0",
+      "properties": {}
+    },
+    "RELAY_MT_extrude": {
+      "bl_idname": "RELAY_MT_extrude",
+      "bl_label": "Extrude \u00b7 Relay v1.0.0",
+      "properties": {}
+    },
+    "RELAY_MT_id_material": {
+      "bl_idname": "RELAY_MT_id_material",
+      "bl_label": "Assign ID Material \u00b7 Relay v1.0.0",
+      "properties": {}
+    },
+    "RELAY_MT_main": {
+      "bl_idname": "RELAY_MT_main",
+      "bl_label": "Create \u00b7 Relay v1.0.0",
+      "properties": {}
+    },
+    "RELAY_MT_modify": {
+      "bl_idname": "RELAY_MT_modify",
+      "bl_label": "Modify \u00b7 Relay v1.0.0",
+      "properties": {}
+    },
+    "RELAY_MT_peripheral": {
+      "bl_idname": "RELAY_MT_peripheral",
+      "bl_label": "Peripheral \u00b7 Relay v1.0.0",
+      "properties": {}
+    },
+    "RELAY_MT_primitive": {
+      "bl_idname": "RELAY_MT_primitive",
+      "bl_label": "Primitive \u00b7 Relay v1.0.0",
+      "properties": {}
+    },
+    "RELAY_MT_replicate": {
+      "bl_idname": "RELAY_MT_replicate",
+      "bl_label": "Replicate \u00b7 Relay v1.0.0",
+      "properties": {}
+    },
+    "RELAY_MT_scene": {
+      "bl_idname": "RELAY_MT_scene",
+      "bl_label": "Scene \u00b7 Relay v1.0.0",
+      "properties": {}
+    },
+    "RELAY_MT_shade": {
+      "bl_idname": "RELAY_MT_shade",
+      "bl_label": "Shade \u00b7 Relay v1.0.0",
+      "properties": {}
+    },
+    "RELAY_MT_simplify": {
+      "bl_idname": "RELAY_MT_simplify",
+      "bl_label": "Simplify \u00b7 Relay v1.0.0",
+      "properties": {}
+    },
+    "RELAY_MT_sketch": {
+      "bl_idname": "RELAY_MT_sketch",
+      "bl_label": "Sketch \u00b7 Relay v1.0.0",
+      "properties": {}
+    },
+    "VIEW3D_OT_relay_sketch_surface": {
+      "bl_description": "Align the view and the 3D cursor to a surface picked from the active mesh",
+      "bl_idname": "view3d.relay_sketch_surface",
+      "bl_label": "Sketch Surface",
+      "bl_options": [
+        "BLOCKING",
+        "GRAB_CURSOR",
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "attribute_name": {
+          "default": "",
+          "name": "Attribute Name",
+          "type": "STRING"
+        },
+        "modifier_name": {
+          "default": "",
+          "name": "Modifier Name",
+          "type": "STRING"
+        },
+        "recall_mode": {
+          "default": false,
+          "name": "Recall Mode",
+          "type": "BOOLEAN"
+        },
+        "vertex_group_name": {
+          "default": "",
+          "name": "Vertex Group Name",
+          "type": "STRING"
+        },
+        "view_align": {
+          "default": true,
+          "name": "View Align",
+          "type": "BOOLEAN"
+        }
+      }
+    },
+    "VIEW3D_OT_relay_toggle_cavity": {
+      "bl_description": "Toggle the viewport's cavity shading",
+      "bl_idname": "view3d.relay_toggle_cavity",
+      "bl_label": "Toggle Cavity",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {}
+    },
+    "VIEW3D_OT_relay_toggle_face_orientation": {
+      "bl_description": "Toggle the viewport's face orientation overlay",
+      "bl_idname": "view3d.relay_toggle_face_orientation",
+      "bl_label": "Toggle Face Orientation",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {}
+    },
+    "VIEW3D_OT_relay_toggle_overlays": {
+      "bl_description": "Toggle the viewport's overlays",
+      "bl_idname": "view3d.relay_toggle_overlays",
+      "bl_label": "Toggle Overlays",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {}
+    },
+    "VIEW3D_OT_relay_toggle_silhouette": {
+      "bl_description": "Toggle flat black shading over the whole viewport to read the scene as a silhouette",
+      "bl_idname": "view3d.relay_toggle_silhouette",
+      "bl_label": "Toggle Silhouette",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {}
+    },
+    "VIEW3D_OT_relay_toggle_wireframes": {
+      "bl_description": "Toggle the viewport's wireframe overlay",
+      "bl_idname": "view3d.relay_toggle_wireframes",
+      "bl_label": "Toggle Wireframes",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {}
+    },
+    "VIEW3D_OT_relay_view_to_cursor": {
+      "bl_description": "Face the view at the 3D cursor and switch to orthographic",
+      "bl_idname": "view3d.relay_view_to_cursor",
+      "bl_label": "View to 3D Cursor",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {}
+    },
+    "WM_OT_relay_call_menu": {
+      "bl_description": "Open the named Relay menu",
+      "bl_idname": "wm.relay_call_menu",
+      "bl_label": "Open Relay Menu",
+      "bl_options": [
+        "INTERNAL"
+      ],
+      "properties": {
+        "name": {
+          "default": "",
+          "name": "Name",
+          "type": "STRING"
+        }
+      }
+    }
+  },
+  "handlers": {},
+  "keymap items": [
+    [
+      "Mesh",
+      "wm.relay_call_menu",
+      "RELAY_MT_main",
+      "F",
+      "PRESS",
+      0,
+      0
+    ],
+    [
+      "Mesh",
+      "wm.relay_call_menu",
+      "RELAY_MT_modify",
+      "F",
+      "PRESS",
+      1,
+      0
+    ],
+    [
+      "Object Mode",
+      "object.relay_capture_utils",
+      "",
+      "T",
+      "PRESS",
+      1,
+      1
+    ],
+    [
+      "Object Mode",
+      "object.relay_toggle_utils",
+      "",
+      "T",
+      "PRESS",
+      1,
+      0
+    ],
+    [
+      "Object Mode",
+      "wm.relay_call_menu",
+      "RELAY_MT_main",
+      "F",
+      "PRESS",
+      0,
+      0
+    ],
+    [
+      "Object Mode",
+      "wm.relay_call_menu",
+      "RELAY_MT_modify",
+      "F",
+      "PRESS",
+      1,
+      0
+    ],
+    [
+      "Object Mode",
+      "wm.relay_call_menu",
+      "RELAY_MT_scene",
+      "V",
+      "PRESS",
+      0,
+      1
+    ]
+  ],
+  "preferences": {
+    "modal_mouse_base_sensitivity": {
+      "default": 0.001,
+      "name": "Base Sensitivity",
+      "range": [
+        0.0001,
+        0.01
+      ],
+      "subtype": "NONE",
+      "type": "FLOAT"
+    },
+    "modal_mouse_fine_sensitivity_scalar": {
+      "default": 0.1,
+      "name": "Fine Sensitivity",
+      "range": [
+        0.01,
+        1.0
+      ],
+      "subtype": "FACTOR",
+      "type": "FLOAT"
+    },
+    "modal_mouse_step_distance": {
+      "default": 120.0,
+      "name": "Step Distance",
+      "range": [
+        10.0,
+        500.0
+      ],
+      "subtype": "PIXEL",
+      "type": "FLOAT"
+    },
+    "overlay_background_opacity": {
+      "default": 0.0,
+      "name": "Background Opacity",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "subtype": "FACTOR",
+      "type": "FLOAT"
+    },
+    "overlay_scale": {
+      "default": 1.0,
+      "name": "Draw Size",
+      "range": [
+        0.5,
+        3.0
+      ],
+      "subtype": "NONE",
+      "type": "FLOAT"
+    },
+    "tab": {
+      "default": "GENERAL",
+      "items": [
+        "GENERAL",
+        "KEYMAP",
+        "ABOUT"
+      ],
+      "name": "Tab",
+      "type": "ENUM"
+    },
+    "theme_accent": {
+      "default": [
+        0.945,
+        0.651,
+        0.447
+      ],
+      "name": "Accent",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "subtype": "COLOR",
+      "type": "FLOAT"
+    },
+    "theme_alert": {
+      "default": [
+        0.976,
+        0.616,
+        0.584
+      ],
+      "name": "Alert",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "subtype": "COLOR",
+      "type": "FLOAT"
+    },
+    "theme_backdrop": {
+      "default": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Backdrop",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "subtype": "COLOR",
+      "type": "FLOAT"
+    },
+    "theme_input": {
+      "default": [
+        0.502,
+        0.749,
+        1.0
+      ],
+      "name": "Input",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "subtype": "COLOR",
+      "type": "FLOAT"
+    },
+    "theme_live": {
+      "default": [
+        0.545,
+        0.804,
+        0.553
+      ],
+      "name": "Live",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "subtype": "COLOR",
+      "type": "FLOAT"
+    },
+    "theme_neutral": {
+      "default": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "name": "Neutral",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "subtype": "COLOR",
+      "type": "FLOAT"
+    },
+    "theme_static": {
+      "default": [
+        0.855,
+        0.635,
+        0.902
+      ],
+      "name": "Static",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "subtype": "COLOR",
+      "type": "FLOAT"
+    }
+  }
+}
