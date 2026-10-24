@@ -23,9 +23,9 @@ METADATA: Metadata = {
 HOST = Host(
     name="Relay",
     metadata=METADATA,
-    support_url="https://docs.relay.hugemenace.co/",
+    support_url="https://extensions.hugemenace.co/relay/docs/support",
     links=(
-        Link("Documentation", "HELP", "https://docs.relay.hugemenace.co/"),
+        Link("Documentation", "HELP", "https://extensions.hugemenace.co/relay/docs"),
         Link("Support Relay", "FUND", "https://www.patreon.com/hugemenace"),
         Link("Get in Touch", "URL", "mailto:hello@hugemenace.co"),
     ),
