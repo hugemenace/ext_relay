@@ -13,20 +13,21 @@ A modifier & data-first modeling toolkit
 This is the recommended way to install, because Blender then keeps Relay up to date.
 
 1. In Blender, open **Edit › Preferences › Get Extensions**.
-2. Open the **Repositories** menu at the top right, choose **+ › Add Remote Repository**, and enter:
+2. Open the **Repositories** menu, choose **+**, then **Add Remote Repository**.
+3. Enter this URL, turn on **Check for Updates on Startup**, and choose **Create**:
 
    ```
-   https://blender-repo.hugemenace.co/index.json
+   https://extensions.hugemenace.co/index.json
    ```
 
-3. Search for **Relay** and select **Install**.
+4. Search for **Relay** and choose **Install**.
 
-[extensions.hugemenace.co](https://extensions.hugemenace.co) has the same steps with screenshots, and lists every Huge Menace extension.
+[Relay's page](https://extensions.hugemenace.co/relay) has the same steps, and [extensions.hugemenace.co](https://extensions.hugemenace.co) lists every Huge Menace extension.
 
 ### Offline, from GitHub Releases
 
-1. Download `relay-<version>.zip` from the [latest release](https://github.com/hugemenace/ext_relay/releases/latest).
-2. In Blender, open **Edit › Preferences › Get Extensions**, open the menu at the top right, and choose **Install from Disk**.
+1. Download `relay-<version>.zip` from the [latest release](https://github.com/hugemenace/ext_relay/releases/latest), or from [Relay's page](https://extensions.hugemenace.co/relay).
+2. In Blender, open **Edit › Preferences › Get Extensions**, open the menu beside **Repositories**, and choose **Install from Disk**.
 3. Select the zip you downloaded.
 
 Blender doesn't update an extension installed from disk. Install the next release the same way, or switch to the extension repository.
@@ -34,6 +35,10 @@ Blender doesn't update an extension installed from disk. Install the next releas
 ### Your Settings
 
 Relay saves its preferences to `relay_preferences.json` in Blender's config folder, and restores them when it is installed again. Settings carry over when you reinstall, update, or move between the two install methods.
+
+## Using It
+
+The full documentation is at [extensions.hugemenace.co/relay/docs](https://extensions.hugemenace.co/relay/docs).
 
 ## Reporting Issues
 
