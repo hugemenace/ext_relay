@@ -1539,6 +1539,11 @@
       "subtype": "NONE",
       "type": "FLOAT"
     },
+    "send_usage_stats": {
+      "default": true,
+      "name": "Send anonymous usage stats",
+      "type": "BOOLEAN"
+    },
     "tab": {
       "default": "GENERAL",
       "items": [

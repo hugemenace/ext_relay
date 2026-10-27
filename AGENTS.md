@@ -53,6 +53,7 @@ The feature groups are `adjust`, `bevel`, `boolean`, `data`, `deform`, `extrude`
   - every one-shot operator, on scenes built for it;
   - every interactive tool, driven through its events with its drawing recorded. Each setting is stepped, then the tool is finished, and again cancelled, which must leave the scene's fingerprint as it was. The picking tools pick real elements, and each modifier is recalled through its Modify menu entry;
   - typed input, stepping, resetting, Ctrl dragging and navigation, and what each preference changes.
+  - that a finished operator and an opened menu are counted for the usage stats, and `wm.relay_call_menu` is not.
 - **Snapshots.** `tests/snapshots/registration.json` holds everything Relay registers, and `polls.json` every poll message. `modal-<version>.json` holds what each interactive tool leaves once its settings are stepped, one file per Blender minor version, because a Geometry Nodes modifier's own fields differ between versions. If a change is intended, rewrite them with `EXT_UPDATE_SNAPSHOTS=1` and check the diff.
 - **The smoke test** installs the zip into a throwaway profile on `BLENDER_MIN` and `BLENDER_LATEST`. It checks that Relay registers and unregisters cleanly, and that every preference survives a restart.
 - **Geometry and maths** can be checked headlessly, as the conventions describe. Most of it lives in `common` and is tested there.
@@ -87,6 +88,7 @@ A util is a helper object that a modifier uses: a boolean cutter, a lattice, a s
 - **`core.operator_registry.OPERATORS`** has one row for each menu entry, keyed by an ID. A row holds the operator's idname, label, icon and the properties the entry sets, so one operator can have several entries, such as one per boolean operation.
 - **Menus** in `ui` list row IDs and `Submenu`s. `by_mode` gives separate lists for object mode and edit mode, and `in_select_mode` shows entries only in the matching mesh select mode.
 - **The keymap** opens the Create, Modify and Scene menus through `wm.relay_call_menu`, and binds Toggle Utils and Capture Utils. The bindings are in `config.keymap`, and `postload` registers them.
+- **Usage stats.** `wm.relay_call_menu` opts out of being counted and counts the menu it opens with `common.usage_stats.count_menu`. `RelayPreferences` inherits `UsageStatsPreferences`, which adds the setting to the About tab.
 
 ### The Overlay
 

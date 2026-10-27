@@ -23,9 +23,10 @@ from ..config import modal as modal_config
 from ..config import theme as theme_config
 from ..config import overlay as overlay_config
 from ...common.preference_store import PreferenceStore
+from ...common.usage_stats import UsageStatsPreferences
 
 
-class RelayPreferences(bpy.types.AddonPreferences):
+class RelayPreferences(UsageStatsPreferences, bpy.types.AddonPreferences):
     bl_idname = package()
 
     tab: ui.tab_property(TABS)
