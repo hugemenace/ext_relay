@@ -13,7 +13,7 @@ The shared conventions in `tooling/agents/conventions.md` apply here too. Read t
 ext_relay/
 ├── __init__.py               METADATA and HOST, then the common.bootstrap call
 ├── blender_manifest.toml
-├── ext.toml                  banner, year and the files the zip includes
+├── ext.toml                  year and the files the zip includes
 ├── assets/
 │   ├── geometry_nodes.blend  the node groups behind the Geometry Nodes tools
 │   └── blender_assets.cats.txt
