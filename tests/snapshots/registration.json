@@ -1240,72 +1240,72 @@
     },
     "RELAY_MT_bevel": {
       "bl_idname": "RELAY_MT_bevel",
-      "bl_label": "Bevel \u00b7 Relay v<version>",
+      "bl_label": "Bevel \u00b7 Relay",
       "properties": {}
     },
     "RELAY_MT_boolean": {
       "bl_idname": "RELAY_MT_boolean",
-      "bl_label": "Boolean \u00b7 Relay v<version>",
+      "bl_label": "Boolean \u00b7 Relay",
       "properties": {}
     },
     "RELAY_MT_deform": {
       "bl_idname": "RELAY_MT_deform",
-      "bl_label": "Deform \u00b7 Relay v<version>",
+      "bl_label": "Deform \u00b7 Relay",
       "properties": {}
     },
     "RELAY_MT_extrude": {
       "bl_idname": "RELAY_MT_extrude",
-      "bl_label": "Extrude \u00b7 Relay v<version>",
+      "bl_label": "Extrude \u00b7 Relay",
       "properties": {}
     },
     "RELAY_MT_id_material": {
       "bl_idname": "RELAY_MT_id_material",
-      "bl_label": "Assign ID Material \u00b7 Relay v<version>",
+      "bl_label": "Assign ID Material \u00b7 Relay",
       "properties": {}
     },
     "RELAY_MT_main": {
       "bl_idname": "RELAY_MT_main",
-      "bl_label": "Create \u00b7 Relay v<version>",
+      "bl_label": "Create \u00b7 Relay",
       "properties": {}
     },
     "RELAY_MT_modify": {
       "bl_idname": "RELAY_MT_modify",
-      "bl_label": "Modify \u00b7 Relay v<version>",
+      "bl_label": "Modify \u00b7 Relay",
       "properties": {}
     },
     "RELAY_MT_peripheral": {
       "bl_idname": "RELAY_MT_peripheral",
-      "bl_label": "Peripheral \u00b7 Relay v<version>",
+      "bl_label": "Peripheral \u00b7 Relay",
       "properties": {}
     },
     "RELAY_MT_primitive": {
       "bl_idname": "RELAY_MT_primitive",
-      "bl_label": "Primitive \u00b7 Relay v<version>",
+      "bl_label": "Primitive \u00b7 Relay",
       "properties": {}
     },
     "RELAY_MT_replicate": {
       "bl_idname": "RELAY_MT_replicate",
-      "bl_label": "Replicate \u00b7 Relay v<version>",
+      "bl_label": "Replicate \u00b7 Relay",
       "properties": {}
     },
     "RELAY_MT_scene": {
       "bl_idname": "RELAY_MT_scene",
-      "bl_label": "Scene \u00b7 Relay v<version>",
+      "bl_label": "Scene \u00b7 Relay",
       "properties": {}
     },
     "RELAY_MT_shade": {
       "bl_idname": "RELAY_MT_shade",
-      "bl_label": "Shade \u00b7 Relay v<version>",
+      "bl_label": "Shade \u00b7 Relay",
       "properties": {}
     },
     "RELAY_MT_simplify": {
       "bl_idname": "RELAY_MT_simplify",
-      "bl_label": "Simplify \u00b7 Relay v<version>",
+      "bl_label": "Simplify \u00b7 Relay",
       "properties": {}
     },
     "RELAY_MT_sketch": {
       "bl_idname": "RELAY_MT_sketch",
-      "bl_label": "Sketch \u00b7 Relay v<version>",
+      "bl_label": "Sketch \u00b7 Relay",
       "properties": {}
     },
     "VIEW3D_OT_relay_sketch_surface": {

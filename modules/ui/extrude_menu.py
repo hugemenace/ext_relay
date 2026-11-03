@@ -23,7 +23,7 @@ from bpy.types import Context
 
 from ... import HOST
 from .shared import draw_items
-from ...common.bootstrap import versioned_title
+from ...common.ui import menu_title
 
 
 ITEMS = (
@@ -36,7 +36,7 @@ ITEMS = (
 
 class RELAY_MT_extrude(bpy.types.Menu):
     bl_idname = "RELAY_MT_extrude"
-    bl_label = versioned_title(HOST, "Extrude")
+    bl_label = menu_title(HOST, "Extrude")
 
     def draw(self, context: Context) -> None:
         assert self.layout is not None

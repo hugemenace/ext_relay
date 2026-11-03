@@ -22,7 +22,7 @@ import bpy
 from bpy.types import Context
 
 from ... import HOST
-from ...common.bootstrap import versioned_title
+from ...common.ui import menu_title
 from .shared import SEPARATOR, Submenu, draw_items
 
 
@@ -43,7 +43,7 @@ ITEMS = (
 
 class RELAY_MT_peripheral(bpy.types.Menu):
     bl_idname = "RELAY_MT_peripheral"
-    bl_label = versioned_title(HOST, "Peripheral")
+    bl_label = menu_title(HOST, "Peripheral")
 
     def draw(self, context: Context) -> None:
         assert self.layout is not None

@@ -23,8 +23,8 @@ from bpy.types import Attribute, Context, Object, VertexGroup
 
 from ... import HOST
 from .shared import draw_operator
+from ...common.ui import menu_title
 from ..core.recall import recall_entries_for
-from ...common.bootstrap import versioned_title
 from ..core.operator_registry import OperatorRow, operator_item
 from ...common.attributes import LAYER_TYPES, Domain, active_domain, domain_attributes, mesh_attributes
 from ...common.polling import (
@@ -66,7 +66,7 @@ def data_entry_rows(obj: Object, domain: Domain, attributes: list[Attribute]) ->
 
 class RELAY_MT_modify(bpy.types.Menu):
     bl_idname = "RELAY_MT_modify"
-    bl_label = versioned_title(HOST, "Modify")
+    bl_label = menu_title(HOST, "Modify")
 
     # Attributes belong to a domain, so the list follows the active select mode. Edge marks are not attributes and
     # can be edited in any select mode, so they are drawn outside the list, even if the domain has no attributes.

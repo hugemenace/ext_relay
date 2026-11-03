@@ -22,8 +22,8 @@ import bpy
 from bpy.types import Context
 
 from ... import HOST
+from ...common.ui import menu_title
 from .shared import SEPARATOR, draw_items
-from ...common.bootstrap import versioned_title
 
 
 ITEMS = (
@@ -44,7 +44,7 @@ ITEMS = (
 
 class RELAY_MT_sketch(bpy.types.Menu):
     bl_idname = "RELAY_MT_sketch"
-    bl_label = versioned_title(HOST, "Sketch")
+    bl_label = menu_title(HOST, "Sketch")
 
     def draw(self, context: Context) -> None:
         assert self.layout is not None
