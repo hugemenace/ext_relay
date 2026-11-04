@@ -19,7 +19,7 @@
 
 from . import modules
 from .common import bootstrap
-from .common.host import Host, Link, Metadata
+from .common.host import Host, Metadata
 
 
 METADATA: Metadata = {
@@ -33,11 +33,7 @@ HOST = Host(
     name="Relay",
     metadata=METADATA,
     support_url="https://extensions.hugemenace.co/relay/docs/support",
-    links=(
-        Link("Documentation", "HELP", "https://extensions.hugemenace.co/relay/docs"),
-        Link("Support Relay", "FUND", "https://www.patreon.com/hugemenace"),
-        Link("Get in Touch", "URL", "mailto:hello@hugemenace.co"),
-    ),
+    docs_url="https://extensions.hugemenace.co/relay/docs",
 )
 
 
