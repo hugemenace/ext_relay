@@ -23,7 +23,7 @@ from .common.host import Host, Metadata
 
 
 METADATA: Metadata = {
-    "version": (1, 0, 2),
+    "version": (1, 0, 3),
     "hash": None,
     "rev": None,
     "formal_release": False,

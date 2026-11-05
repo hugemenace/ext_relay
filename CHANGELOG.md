@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3 — 2026-11-05
+
+Maintenance release.
+
 ## 1.0.2 — 2026-11-03
 
 Maintenance release.
