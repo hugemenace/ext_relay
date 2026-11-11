@@ -17,7 +17,10 @@
 # ~~~
 
 
-TYPED_INPUT_CHARACTERS = set("0123456789.-")
+import string
+
+
+TYPED_INPUT_CHARACTERS = set("0123456789.-") | set(string.ascii_lowercase) | {"'", '"'}
 
 HALF_TYPED_COMPLETIONS = {
     ".": "0.",

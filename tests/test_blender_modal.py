@@ -190,6 +190,24 @@ results["bevel fine step"] = bevel_width([(scene.STEP_UP, "PRESS", None, True), 
 results["bevel reset"] = bevel_width([scene.STEP_UP, scene.STEP_UP, "X", scene.FINISH])
 results["bevel typed"] = bevel_width(["ZERO", "PERIOD", "TWO", "FIVE", scene.FINISH])
 
+# Once a value is being typed, letters go into it instead of running shortcuts, so C does not toggle Clamp Overlap.
+box = one()
+scene.drive("object.relay_edge_bevel", ["FIVE", "C", scene.FINISH])
+bevel = modifier(box, "BEVEL")
+results["bevel typed with a letter"] = [round(bevel.width, 4), bevel.use_clamp_overlap]
+
+settings = bpy.context.scene.unit_settings
+settings.system = "IMPERIAL"
+settings.length_unit = "INCHES"
+results["bevel typed in millimetres"] = bevel_width(["FIVE", "M", "M", scene.FINISH])
+inches = ("QUOTE", "PRESS", None, True)
+results["bevel typed in feet and inches"] = bevel_width(["ONE", "QUOTE", "SIX", inches, scene.FINISH])
+box = one()
+text = scene.outcome(scene.drive("object.relay_edge_bevel", ["FIVE", "M", "M", scene.CANCEL]))["text"][3]
+results["bevel typed in millimetres text"] = [line for line in text if line.startswith("Amount")]
+settings.system = "METRIC"
+settings.length_unit = "METERS"
+
 # Ctrl starts a drag from where the mouse is, and each pixel to the right adds the base sensitivity.
 with scenes.view_3d():
     middle = scenes.CONTEXT.region.width // 2, scenes.CONTEXT.region.height // 2
@@ -257,6 +275,10 @@ def test_keys_and_the_mouse_change_the_settings_they_should(blender: Session, tm
         "bevel fine step": 0.15,
         "bevel reset": 0.1,
         "bevel typed": 0.25,
+        "bevel typed with a letter": [5.0, True],
+        "bevel typed in millimetres": 0.005,
+        "bevel typed in feet and inches": 0.4572,
+        "bevel typed in millimetres text": ['Amount: 0.2" (5mm|)'],
         "bevel dragged": 0.2,
         "bevel dragged finely": 0.11,
         "bevel dragged, double sensitivity": 0.3,

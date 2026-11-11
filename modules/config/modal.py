@@ -18,6 +18,7 @@
 
 
 import enum
+import string
 
 from typing import Literal, NamedTuple
 
@@ -171,3 +172,17 @@ TYPED_INPUT_KEYS = {
     "NUMPAD_5": "5", "NUMPAD_6": "6", "NUMPAD_7": "7", "NUMPAD_8": "8", "NUMPAD_9": "9",
     "PERIOD": ".", "NUMPAD_PERIOD": ".", "MINUS": "-", "NUMPAD_MINUS": "-",
 }
+
+# X and Z still clear a typed value and undo, so they are left out
+# of the letters that can name a unit. No unit uses either letter.
+_TYPING_COMMAND_LETTERS = {
+    key for key, modifiers in TYPED_INPUT_CLEAR_KEYS | UNDO_KEYS if modifiers == ModifierKey.NONE
+}
+
+TYPED_INPUT_UNIT_KEYS = {
+    letter: letter.lower()
+    for letter in string.ascii_uppercase
+    if letter not in _TYPING_COMMAND_LETTERS
+} | {"QUOTE": "'"}
+
+TYPED_INPUT_SHIFTED_UNIT_KEYS = TYPED_INPUT_UNIT_KEYS | {"QUOTE": '"'}

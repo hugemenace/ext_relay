@@ -240,8 +240,9 @@ class BaseModalOperator(
 
         return None
 
-    # This runs before typed input handles the event, so that focus keys and shortcuts
-    # still work while a value is being typed, and a digit still reaches its property.
+    # This runs before typed input handles the event, so that focus keys still work while a
+    # value is being typed, and a digit still reaches its property. Once a value is being
+    # typed, letters go into it to name a unit, so shortcuts only run between values.
     def _handle_focus_events(self, context: Context, event: Event) -> Optional[OperatorResult]:
         if event_matches(event, modal_config.CYCLE_NEXT_KEYS):
             self._cycle_active_property(1)
@@ -260,6 +261,13 @@ class BaseModalOperator(
 
             return self._changed(context)
 
+        unit_character = self._typed_unit_character(event)
+
+        if unit_character is not None:
+            self._append_typed_input(unit_character)
+
+            return self._changed(context)
+
         if event.value == "PRESS" and active_modifiers(event) == ModifierKey.NONE:
             key = self._shortcut_bindings().get(event.type)
 
@@ -270,8 +278,7 @@ class BaseModalOperator(
 
         return None
 
-    # While a value is being typed, only typing edits it, so stepping and dragging are ignored. The shortcuts
-    # in `_handle_focus_events` still work, because no property that takes typed input has a shortcut.
+    # While a value is being typed, only typing edits it, so stepping and dragging are ignored.
     def _handle_value_events(self, context: Context, event: Event) -> Optional[OperatorResult]:
         if self._typed_input_active():
             return self._handle_typed_input_edit(context, event)

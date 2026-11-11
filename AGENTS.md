@@ -68,6 +68,7 @@ The feature groups are `adjust`, `bevel`, `boolean`, `data`, `deform`, `extrude`
 - **Settings** are declared as `overlay_properties`, a dict of `Numeric`, `OptionsList`, `Toggle`, `Static` and `Action` instances from `core/property_*.py`. Each `invoke` works on copies of them in `properties_state`. A property can be hidden with `visible_when` or limited to some of the operator's `STAGES`.
 - **Hooks.** A subclass overrides `_on_invoke`, `_on_property_change`, `_on_cancel`, `_on_finish` and, as it needs them, `_on_pick`, `_on_alternate_pick`, `_on_mouse_move`, `_on_undo`, `_on_retract`, `_on_action` and `_draw_viewport_content`. The base handles the events, the overlay, typed input and teardown.
 - **Shortcut letters** come from each property's label, avoiding X (reset), Z (undo) and M (mesh analysis). A property can fix its own letter with `shortcut`.
+- **Typed input** starts with a digit, `.` or `-`. After that, every letter but X and Z, and `'` and `"`, goes into the value instead of running a shortcut, so a length or angle can name its unit (`5mm`, `1'6"`, `90d`). `common.units` parses it.
 - **Registration.** A modal operator registers with `core.register_modal_operator`, which adds the shared recall properties to its annotations.
 - **Simple operators** that need no overlay subclass `core.BaseOperator`.
 

@@ -17,13 +17,15 @@
 # ~~~
 
 
+from typing import Optional
 from bpy.types import Context, Event
 
 from .typed_input import TypedInput
+from ..config.modal import ModifierKey
 from ..config import modal as modal_config
 from ...common.operators import OperatorResult
 from .base_modal_operator_protocol import MixinBase
-from .base_modal_operator_helpers import event_matches
+from .base_modal_operator_helpers import event_matches, active_modifiers
 
 
 class TypedInputMixin(MixinBase):
@@ -68,6 +70,21 @@ class TypedInputMixin(MixinBase):
 
     def _typed_input_active(self) -> bool:
         return self.active_property_key in self.typed_inputs
+
+    # A value can only start with a digit, ".", or "-", so a letter typed before then still runs its shortcut.
+    def _typed_unit_character(self, event: Event) -> Optional[str]:
+        if event.value != "PRESS" or not self._typed_input_active():
+            return None
+
+        modifiers = active_modifiers(event)
+
+        if modifiers == ModifierKey.NONE:
+            return modal_config.TYPED_INPUT_UNIT_KEYS.get(event.type)
+
+        if modifiers == ModifierKey.SHIFT:
+            return modal_config.TYPED_INPUT_SHIFTED_UNIT_KEYS.get(event.type)
+
+        return None
 
     def _append_typed_input(self, character: str) -> None:
         key = self.active_property_key

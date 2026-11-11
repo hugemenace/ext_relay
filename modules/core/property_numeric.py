@@ -107,7 +107,7 @@ class Numeric(Property):
             if self.unit == units.ANGLE:
                 return units.parse_angle(text)
 
-            return float(text) * self.input_scale
+            return units.parse_number(text) * self.input_scale
         except ValueError:
             return None
 
