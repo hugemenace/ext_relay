@@ -72,7 +72,7 @@ class OverlayMixin(MixinBase):
                 active=active,
                 invalid=typed is not None and not prop.typed_input_matches(typed.text),
                 mouse_adjusting=mouse_adjusting,
-                fine=self.fine_step_enabled and prop.fine_step_supported(),
+                fine=self.fine_step_enabled and prop.fine_step_supported() and typed is None,
                 typed_display=typed.display() if typed is not None else None,
                 shortcut_letter=shortcut_letters.get(key),
                 hint=prop.hint_text(),

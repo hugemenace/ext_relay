@@ -208,6 +208,17 @@ results["bevel typed in millimetres text"] = [line for line in text if line.star
 settings.system = "METRIC"
 settings.length_unit = "METERS"
 
+# Shift has no effect on a typed value, so the active property's dot only shows a fine step between values.
+def dots(keys):
+    box = one()
+    text = scene.outcome(scene.drive("object.relay_edge_bevel", keys + [scene.CANCEL]))["text"][len(keys)]
+
+    return [glyph for glyph in ("●", "○") if glyph in text]
+
+shift = ("LEFT_SHIFT", "PRESS", None, True)
+results["dot with shift held"] = dots([shift])
+results["dot with shift held while typing"] = dots(["FIVE", shift])
+
 # Ctrl starts a drag from where the mouse is, and each pixel to the right adds the base sensitivity.
 with scenes.view_3d():
     middle = scenes.CONTEXT.region.width // 2, scenes.CONTEXT.region.height // 2
@@ -279,6 +290,8 @@ def test_keys_and_the_mouse_change_the_settings_they_should(blender: Session, tm
         "bevel typed in millimetres": 0.005,
         "bevel typed in feet and inches": 0.4572,
         "bevel typed in millimetres text": ['Amount: 0.2" (5mm|)'],
+        "dot with shift held": ["○"],
+        "dot with shift held while typing": ["●"],
         "bevel dragged": 0.2,
         "bevel dragged finely": 0.11,
         "bevel dragged, double sensitivity": 0.3,
