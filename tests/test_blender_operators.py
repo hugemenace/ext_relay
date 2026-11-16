@@ -347,6 +347,44 @@ scenes.leave_edit()
     assert results["origin at the selection"] == [["FINISHED"], [3.0, -1.0, -1.0]]
 
 
+def test_the_primitives_face_the_3d_cursor_or_the_view_with_alt(blender: Session, tmp_path: Path) -> None:
+    body = """
+from mathutils import Euler
+
+scene.fresh_scene()
+cursor = scenes.CONTEXT.scene.cursor
+cursor.location = (1.0, 2.0, 3.0)
+cursor.rotation_euler = Euler((0.5, 0.0, 0.0))
+
+with scenes.view_3d():
+    view = scenes.CONTEXT.space_data.region_3d.view_rotation.copy()
+
+def created(idname, keys=()):
+    result = invoke(idname, keys)[0]
+    obj = scenes.CONTEXT.active_object
+    rotation = obj.matrix_world.to_quaternion()
+    state = [
+        result,
+        [round(value, 3) for value in obj.location],
+        rotation.rotation_difference(cursor.matrix.to_quaternion()).angle < 1e-4,
+        rotation.rotation_difference(view).angle < 1e-4,
+    ]
+
+    return state
+
+for name in ("plane", "cube", "vertex"):
+    results[name] = created(f"object.relay_create_{name}")
+    results[f"{name} with Alt"] = created(f"object.relay_create_{name}", ["alt"])
+"""
+    results, errors = run_script(blender, tmp_path, body)
+
+    assert errors == []
+
+    for name in ("plane", "cube", "vertex"):
+        assert results[name] == [["FINISHED"], [1.0, 2.0, 3.0], True, False], name
+        assert results[f"{name} with Alt"] == [["FINISHED"], [1.0, 2.0, 3.0], False, True], name
+
+
 # Background Blender cannot open a menu, so the module's `bpy` is replaced, and the call it makes is checked instead.
 def test_the_menu_caller_opens_the_named_menu(blender: Session, tmp_path: Path) -> None:
     body = """

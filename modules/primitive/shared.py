@@ -37,34 +37,34 @@ MeshData = tuple[list[Vector], list[tuple[int, int]], list[tuple[int, ...]]]
 
 def primitive_description(noun: str) -> str:
     return describe(
-        f"Create a {noun} at the 3D cursor, aligned to the view",
-        ((Key.ALT, "Align to the 3D cursor rotation instead of the view"),),
+        f"Create a {noun} at the 3D cursor, aligned to its rotation",
+        ((Key.ALT, "Align to the view instead of the 3D cursor rotation"),),
     )
 
 
 class PrimitiveOperator(BaseOperator):
     PRIMITIVE_NAME = ""
 
-    align_to_cursor = False
+    align_to_view = False
 
     @classmethod
     def poll(cls, context: Context) -> bool:
         return poll_with_message(cls, context, *IN_VIEW_3D, *IN_OBJECT_MODE)
 
     def invoke(self, context: Context, event: Event) -> OperatorResult:
-        self.align_to_cursor = event.alt
+        self.align_to_view = event.alt
 
         return self.execute(context)
 
-    # The view rotation points the object's Z axis toward the viewer, as Blender's Align to View option does
-    # for its own primitives. Holding Alt sets `align_to_cursor`, which uses the 3D cursor's rotation instead.
+    # The object takes the 3D cursor's rotation. Holding Alt sets `align_to_view`, which points the object's
+    # Z axis toward the viewer instead, as Blender's Align to View option does for its own primitives.
     def execute(self, context: Context) -> OperatorResult:
         assert context.scene is not None and context.collection is not None
 
         cursor = context.scene.cursor
         rotation = cursor.matrix.to_quaternion()
 
-        if not self.align_to_cursor:
+        if self.align_to_view:
             region_3d = viewport_region_3d(context)
 
             if region_3d is None:

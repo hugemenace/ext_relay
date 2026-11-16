@@ -420,7 +420,7 @@
       "properties": {}
     },
     "OBJECT_OT_relay_create_cube": {
-      "bl_description": "Create a cube at the 3D cursor, aligned to the view\nAlt \u2014 Align to the 3D cursor rotation instead of the view",
+      "bl_description": "Create a cube at the 3D cursor, aligned to its rotation\nAlt \u2014 Align to the view instead of the 3D cursor rotation",
       "bl_idname": "object.relay_create_cube",
       "bl_label": "Create Cube",
       "bl_options": [
@@ -463,7 +463,7 @@
       }
     },
     "OBJECT_OT_relay_create_plane": {
-      "bl_description": "Create a plane at the 3D cursor, aligned to the view\nAlt \u2014 Align to the 3D cursor rotation instead of the view",
+      "bl_description": "Create a plane at the 3D cursor, aligned to its rotation\nAlt \u2014 Align to the view instead of the 3D cursor rotation",
       "bl_idname": "object.relay_create_plane",
       "bl_label": "Create Plane",
       "bl_options": [
@@ -473,7 +473,7 @@
       "properties": {}
     },
     "OBJECT_OT_relay_create_vertex": {
-      "bl_description": "Create a single vertex object at the 3D cursor, aligned to the view\nAlt \u2014 Align to the 3D cursor rotation instead of the view",
+      "bl_description": "Create a single vertex object at the 3D cursor, aligned to its rotation\nAlt \u2014 Align to the view instead of the 3D cursor rotation",
       "bl_idname": "object.relay_create_vertex",
       "bl_label": "Create Vertex",
       "bl_options": [
