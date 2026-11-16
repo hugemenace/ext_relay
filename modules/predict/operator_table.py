@@ -18,9 +18,9 @@
 
 
 from ...common.host import Icon
-from .relay_tokens import DATA, MODIFIERS
+from .relay_tokens import DATA, MODIFIERS, EDIT_OBJECT
 from ..core.operator_registry import OPERATORS as ROWS, OperatorRow
-from ...common.predict_tokens import SHAPE, OBJECTS, SELECTION, INTERSECTION
+from ...common.predict_tokens import MESH, EDGES, FACES, SHAPE, OBJECTS, VERTICES, SELECTION, INTERSECTION
 from ...common.predict_tables import (
     MENU_OPERATOR, TokenMatch, OperatorEntry, ModeOperators, OperatorTable, make_operator_entry,
 )
@@ -78,7 +78,42 @@ OBJECT_OPERATORS: ModeOperators = {
     ),
 }
 
-OPERATORS: OperatorTable = {"OBJECT": OBJECT_OPERATORS}
+# Each select mode with a selection in it, as `MESH` tokens. The mesh tokens describe the active object's selection.
+ANY_SELECTED = (
+    (MESH.IS_VERTEX_MODE, MESH.HAS_SELECTED_VERTICES),
+    (MESH.IS_EDGE_MODE, MESH.HAS_SELECTED_EDGES),
+    (MESH.IS_FACE_MODE, MESH.HAS_SELECTED_FACES),
+)
+
+
+def with_tokens(matches: tuple[tuple[str, ...], ...], *tokens: str) -> list[TokenMatch]:
+    return [(*match, *tokens) for match in matches]
+
+
+# Every tool here but Set Origin edits one mesh, so it needs exactly one selected mesh. The tools that set a length
+# cancel unless each element they move has a length or an area and shares no vertex with another, so their tokens check
+# the same. If several select modes are active, the mesh attribute is created in the first one, where the selection is.
+EDIT_MESH_OPERATORS: ModeOperators = {
+    "set_vertex_distance": entry(
+        "set_vertex_distance", 100, [(VERTICES.SELECTION_IS_NON_COINCIDENT_PAIR, EDIT_OBJECT.SINGLE_MESH)],
+    ),
+    "set_edge_length": entry("set_edge_length", 100, [(EDGES.SELECTION_IS_SEPARATE, EDIT_OBJECT.SINGLE_MESH)]),
+    "set_quad_size": entry("set_quad_size", 100, [(FACES.SELECTION_IS_SEPARATE_QUADS, EDIT_OBJECT.SINGLE_MESH)]),
+    "mark_sharp_and_seam": entry(
+        "mark_sharp_and_seam", 90, [(EDGES.SELECTION_LACKS_SHARP_OR_SEAM, EDIT_OBJECT.SINGLE_MESH)],
+    ),
+    "set_origin": entry("set_origin", 50, with_tokens(ANY_SELECTED, EDIT_OBJECT.UNSHARED_DATA)),
+    "id_material_menu": menu_entry(
+        "RELAY_MT_id_material", "Assign ID Material", "MATERIAL", 40,
+        [(MESH.IS_FACE_MODE, MESH.HAS_SELECTED_FACES, EDIT_OBJECT.SINGLE_MESH, EDIT_OBJECT.HAS_MATERIAL_SLOTS)],
+    ),
+    "create_vertex_group": entry(
+        "create_vertex_group", 30, [(MESH.IS_VERTEX_MODE, MESH.HAS_SELECTED_VERTICES, EDIT_OBJECT.SINGLE_MESH)],
+    ),
+    "create_mesh_attribute": entry("create_mesh_attribute", 20, with_tokens(ANY_SELECTED, EDIT_OBJECT.SINGLE_MESH)),
+}
+
+OPERATORS: OperatorTable = {"OBJECT": OBJECT_OPERATORS, "EDIT_MESH": EDIT_MESH_OPERATORS}
 
 # A prediction is a copy of its entry, so its row is found again by the operator and label
 # the entry was built from. A menu has no row, because the predict menu draws it as a link.

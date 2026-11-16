@@ -32,7 +32,9 @@ from ..predict.predictor_shape import ShapePredictor
 from ..predict.predictor_object import ObjectPredictor
 from ...common.predict_engine import PredictionSettings
 from ..preferences.predictions import prediction_settings
+from ..predict.predictor_edit_mesh import EditMeshPredictor
 from ..predict.predictor_modifiers import ModifierPredictor
+from ..predict.predictor_edit_object import EditObjectPredictor
 from ..predict.predictor_intersection import IntersectionPredictor
 from .shared import SEPARATOR, Submenu, by_mode, draw_items, draw_operator, in_select_mode
 
@@ -94,7 +96,7 @@ class RELAY_MT_main(PredictMenuBase):
             "submenus": [{"idname": RELAY_MT_tools.bl_idname, "label": "Object Tools...", "draw": draw_tools}],
         },
         "EDIT_MESH": {
-            "predictors": [],
+            "predictors": [EditMeshPredictor(), EditObjectPredictor()],
             "submenus": [{"idname": RELAY_MT_tools.bl_idname, "label": "Mesh Tools...", "draw": draw_tools}],
         },
     }

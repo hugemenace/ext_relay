@@ -218,6 +218,65 @@ array = box.modifiers.new("Array", "ARRAY")
 array.count = 3
 capture("a cube whose array reaches another", [box, cutter])
 
+# In edit mode, the elements are selected in the given select mode. The predictions come from the active object.
+def capture_edit(name, obj, domain, elements):
+    scene.select(obj, domain, elements)
+    scenes.CONTEXT.view_layer.update()
+    with scenes.view_3d():
+        drawn = scenes.record_draw(menu)
+    links = [item for item in drawn["items"] if "operator" in item or item.get("menu") not in (None, "RELAY_MT_tools")]
+    predicted[name] = [item["text"] for item in links] + drawn["problems"]
+
+# The cube's vertices 0 and 1 share an edge, and vertices 0 and 3 are opposite corners of its bottom face. Its bottom
+# and top faces, 0 and 1, share no vertex, and faces 0 and 2 share an edge.
+scene.fresh_scene()
+box = scene.cube("Box")
+scenes.edit([box])
+capture_edit("edit mode, no vertices", box, "VERTEX", [])
+capture_edit("edit mode, one vertex", box, "VERTEX", [0])
+capture_edit("edit mode, two vertices on an edge", box, "VERTEX", [0, 1])
+capture_edit("edit mode, two opposite vertices", box, "VERTEX", [0, 3])
+capture_edit("edit mode, three vertices", box, "VERTEX", [0, 1, 3])
+capture_edit("edit mode, no edges", box, "EDGE", [])
+capture_edit("edit mode, one edge", box, "EDGE", [(0, 1)])
+capture_edit("edit mode, two edges apart", box, "EDGE", [(0, 1), (6, 7)])
+capture_edit("edit mode, two edges sharing a vertex", box, "EDGE", [(0, 1), (1, 3)])
+with scenes.view_3d():
+    scenes.call("mesh.relay_mark_sharp_and_seam")
+capture_edit("edit mode, two edges marked sharp and seam", box, "EDGE", [(0, 1), (1, 3)])
+capture_edit("edit mode, a marked edge and an unmarked edge", box, "EDGE", [(0, 1), (4, 5)])
+capture_edit("edit mode, no faces", box, "FACE", [])
+capture_edit("edit mode, one face", box, "FACE", [0])
+capture_edit("edit mode, two faces apart", box, "FACE", [0, 1])
+capture_edit("edit mode, two faces sharing an edge", box, "FACE", [0, 2])
+box.data.materials.append(bpy.data.materials.new("Material"))
+capture_edit("edit mode, one face, with a material slot", box, "FACE", [0])
+scenes.leave_edit()
+
+scene.fresh_scene()
+loose = scene.mesh_object("Loose", [(0, 0, 0), (0, 0, 0), (1, 0, 0)], [], [(0, 2)])
+triangle = scene.mesh_object("Triangle", [(0, 0, 0), (1, 0, 0), (0, 1, 0)], [(0, 1, 2)])
+scenes.edit([loose])
+capture_edit("edit mode, two vertices in one position", loose, "VERTEX", [0, 1])
+scenes.leave_edit()
+scenes.edit([triangle])
+capture_edit("edit mode, a triangle", triangle, "FACE", [0])
+scenes.leave_edit()
+
+# Set Origin moves every mesh in edit mode, but the other tools edit one mesh. A mesh that
+# another object shares cannot have its origin set, because its vertices would move for both.
+scene.fresh_scene()
+first, second = scene.cube("First"), scene.cube("Second", centre=(4, 0, 0))
+scenes.edit([first, second])
+capture_edit("edit mode, two meshes, one face", first, "FACE", [0])
+scenes.leave_edit()
+scene.fresh_scene()
+original = scene.cube("Box")
+scenes.CONTEXT.scene.collection.objects.link(bpy.data.objects.new("Copy", original.data))
+scenes.edit([original])
+capture_edit("edit mode, a shared mesh, one face", original, "FACE", [0])
+scenes.leave_edit()
+
 loaded = native.NATIVE_AVAILABLE
 native.NATIVE_AVAILABLE = False
 scene.fresh_scene()
@@ -234,6 +293,10 @@ BOOLEANS = ["Difference", "Intersect", "Union"]
 SMOOTH = "Smooth By Angle"
 # Circular Array takes at most two objects.
 WITHOUT_CIRCULAR_ARRAY = ["Edge Bevel", "Linear Array", "Mirror"]
+# What any selection predicts in each select mode, once the tools that need a particular selection are left out.
+VERTICES = ["Set Origin", "Create Vertex Group", "Create Vertex Attribute"]
+EDGES = ["Set Origin", "Create Edge Attribute"]
+FACES = ["Set Origin", "Create Face Attribute"]
 
 
 # The tools each shape predicts, in the order the Create menu lists them. The shape is read with
@@ -290,4 +353,26 @@ def test_each_shape_predicts_its_tools(blender: Session, tmp_path: Path) -> None
         "a copy sharing a mesh named after neither": [*CLOSED_SHAPE, SMOOTH, "Name Sync"],
         "a light renamed from its data": ["Name Sync"],
         "an object holding linked mesh data": [],
+        "edit mode, no vertices": [],
+        "edit mode, one vertex": VERTICES,
+        "edit mode, two vertices on an edge": ["Set Vertex Distance", *VERTICES],
+        "edit mode, two opposite vertices": ["Set Vertex Distance", *VERTICES],
+        "edit mode, three vertices": VERTICES,
+        "edit mode, two vertices in one position": VERTICES,
+        "edit mode, no edges": [],
+        "edit mode, one edge": ["Set Edge Length", "Mark Sharp & Seam", *EDGES],
+        "edit mode, two edges apart": ["Set Edge Length", "Mark Sharp & Seam", *EDGES],
+        "edit mode, two edges sharing a vertex": ["Mark Sharp & Seam", *EDGES],
+        "edit mode, two edges marked sharp and seam": EDGES,
+        "edit mode, a marked edge and an unmarked edge": ["Set Edge Length", "Mark Sharp & Seam", *EDGES],
+        "edit mode, no faces": [],
+        "edit mode, one face": ["Set Quad Size", *FACES],
+        "edit mode, two faces apart": ["Set Quad Size", *FACES],
+        "edit mode, two faces sharing an edge": FACES,
+        "edit mode, one face, with a material slot": [
+            "Set Quad Size", "Set Origin", "Assign ID Material", "Create Face Attribute",
+        ],
+        "edit mode, a triangle": FACES,
+        "edit mode, two meshes, one face": ["Set Origin"],
+        "edit mode, a shared mesh, one face": ["Set Quad Size", "Create Face Attribute"],
     }

@@ -32,3 +32,13 @@ class MODIFIERS(TokenBase):
 class DATA(TokenBase):
     # A selected object's data is named differently, and Name Sync can rename it to match.
     NAME_SYNCABLE = token("DATA", "NAME_SYNCABLE")
+
+
+# Facts about the objects in edit mode that decide whether Relay's mesh tools can run, beyond their selection.
+class EDIT_OBJECT(TokenBase):
+    # Exactly one object is selected, and it is a mesh, as the tools that edit one mesh need.
+    SINGLE_MESH = token("EDIT_OBJECT", "SINGLE_MESH")
+    # The edit object's mesh is not shared with another object, so Set Origin can move its vertices.
+    UNSHARED_DATA = token("EDIT_OBJECT", "UNSHARED_DATA")
+    # The edit object has a material slot, which an ID material needs before it can be assigned to faces.
+    HAS_MATERIAL_SLOTS = token("EDIT_OBJECT", "HAS_MATERIAL_SLOTS")

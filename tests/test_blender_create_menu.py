@@ -106,11 +106,23 @@ def test_the_create_menu_matches_the_snapshot(blender: Session, tmp_path: Path) 
         *tools_link("Object Tools..."),
     ]
 
+    # Each prediction in edit mode is drawn as the tools submenu draws the same tool in that select mode.
+    def edit_mesh(name: str, labels: list[str]) -> list[dict[str, object]]:
+        tools = states[name]["tools"]["items"]
+
+        return [*(button(tools, label) for label in labels), {"item": "separator"}, *tools_link("Mesh Tools...")]
+
     assert {name: state["predicted"]["items"] for name, state in states.items()} == {
         "object mode, nothing selected": nothing_selected,
         "object mode, a mesh not selected": nothing_selected,
         "object mode, a mesh": a_mesh,
-        "edit mesh, vertex mode": tools_link("Mesh Tools..."),
-        "edit mesh, edge mode": tools_link("Mesh Tools..."),
-        "edit mesh, face mode": tools_link("Mesh Tools..."),
+        "edit mesh, vertex mode": edit_mesh(
+            "edit mesh, vertex mode", ["Set Origin", "Create Vertex Group", "Create Vertex Attribute"],
+        ),
+        "edit mesh, edge mode": edit_mesh(
+            "edit mesh, edge mode", ["Set Edge Length", "Mark Sharp & Seam", "Set Origin", "Create Edge Attribute"],
+        ),
+        "edit mesh, face mode": edit_mesh(
+            "edit mesh, face mode", ["Set Quad Size", "Set Origin", "Create Face Attribute"],
+        ),
     }
