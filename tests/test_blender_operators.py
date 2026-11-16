@@ -183,6 +183,22 @@ box.data.name = "Shared"
 results["name sync"] = [call("object.relay_name_sync"), box.data.name, other.data.name]
 results["nothing to sync"] = call("object.relay_name_sync")
 
+# Linked data cannot be renamed, so Name Sync leaves it alone and still renames the local data.
+import os, tempfile
+box, = boxes("Box")
+box.data.name = "Local"
+library = os.path.join(tempfile.mkdtemp(), "library.blend")
+bpy.data.libraries.write(library, {bpy.data.meshes.new("Linked")})
+bpy.data.meshes.remove(bpy.data.meshes["Linked"])
+with bpy.data.libraries.load(library, link=True) as (source, target):
+    target.meshes = ["Linked"]
+holder = bpy.data.objects.new("Holder", bpy.data.meshes["Linked", library])
+scenes.CONTEXT.scene.collection.objects.link(holder)
+scenes.make_active([box, holder])
+results["linked data"] = [call("object.relay_name_sync"), box.data.name, holder.data.name]
+scenes.make_active([holder])
+results["only linked data"] = call("object.relay_name_sync")
+
 box, = boxes("Box.001")
 results["high"] = [call("object.relay_set_lod_suffix"), box.name, box.data.name]
 results["low"] = [call("object.relay_set_lod_suffix", lod="LOW"), box.name, box.data.name]
@@ -204,6 +220,8 @@ results["weighted normals"] = [call("object.relay_weighted_normals"), modifiers(
     assert results["face materials"] == [2, [0, 1, 0, 0, 0, 0]]
     assert results["name sync"] == [["FINISHED"], "Box", "Other"]
     assert results["nothing to sync"] == ["CANCELLED"]
+    assert results["linked data"] == [["FINISHED"], "Box", "Linked"]
+    assert results["only linked data"] == ["CANCELLED"]
     assert results["high"] == [["FINISHED"], "Box_high", "Box_high"]
     assert results["low"] == [["FINISHED"], "Box_low", "Box_low"]
     assert results["remesh stack"] == [["FINISHED"], ["SUBSURF", "REMESH", "CORRECTIVE_SMOOTH"]]

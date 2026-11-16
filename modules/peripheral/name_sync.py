@@ -50,11 +50,15 @@ class OBJECT_OT_relay_name_sync(BaseOperator):
 
         return {"FINISHED"}
 
-    # Mesh data shared by several objects can only have one name, so it is named after whichever object is synced last.
+    # Mesh data shared by several objects can only have one name, so it is named after whichever
+    # object is synced last. Linked data is left out, because its name cannot be changed. Blender
+    # raises if it is set. The stubs type `library` as never `None`, but it is `None` for local data.
     def _get_unsynced_objects(self, context: Context) -> list[Object]:
         return [
             obj for obj in ctx_selected_objects(context)
-            if obj.data is not None and obj.data.name != obj.name
+            if obj.data is not None
+            and obj.data.name != obj.name
+            and obj.data.library is None  # pyright: ignore[reportUnnecessaryComparison]
         ]
 
 
