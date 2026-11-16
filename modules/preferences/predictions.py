@@ -18,8 +18,8 @@
 
 
 from .preferences import RelayPreferences
+from ...common import predict_preferences
 from ...common.preferences import get_preferences
-from ..config import predictions as prediction_config
 from ...common.predict_engine import PredictionSettings
 
 
@@ -27,12 +27,12 @@ from ...common.predict_engine import PredictionSettings
 # did before it had predictions. If predictions are skipped in a heavy scene, every tool is listed inline too.
 def prediction_settings() -> PredictionSettings:
     preferences = get_preferences(RelayPreferences)
-    enabled = bool(getattr(preferences, prediction_config.ENABLED.attribute))
+    enabled = bool(getattr(preferences, predict_preferences.ENABLED.attribute))
 
     return PredictionSettings(
         enabled=enabled,
         group_menus=False,
         collapse_submenus=enabled,
-        automatic_limits=bool(getattr(preferences, prediction_config.AUTOMATIC_SKIPPING.attribute)),
-        max_time=int(getattr(preferences, prediction_config.MAX_TIME.attribute)),
+        automatic_limits=bool(getattr(preferences, predict_preferences.AUTOMATIC_SKIPPING.attribute)),
+        max_time=int(getattr(preferences, predict_preferences.MAX_TIME.attribute)),
     )

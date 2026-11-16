@@ -22,10 +22,10 @@ from bpy.types import UILayout, AddonPreferences
 from ... import HOST
 from .. import native
 from ...common import ui
+from ...common import predict_preferences
 from ..config import modal as modal_config
 from ..config import theme as theme_config
 from ..config import overlay as overlay_config
-from ..config import predictions as prediction_config
 
 
 OVERLAY_LABEL = "Overlay"
@@ -40,70 +40,20 @@ THEME_ICON = "COLOR"
 PREDICTIONS_LABEL = "Predictions"
 PREDICTIONS_ICON = "SHADERFX"
 
-LABEL_SPLIT = 0.4
-
 NATIVE_UNAVAILABLE = "predictions are disabled"
 
-
-def draw_overlay(layout: UILayout, preferences: AddonPreferences) -> None:
-    layout.label(text=OVERLAY_LABEL, icon=OVERLAY_ICON)
-
-    rows = layout.box().column()
-
-    for setting in overlay_config.SETTINGS:
-        row = rows.split(factor=LABEL_SPLIT)
-        row.label(text=setting.label)
-        row.prop(preferences, setting.attribute, text="")
-
-    layout.separator()
-
-
-def draw_input(layout: UILayout, preferences: AddonPreferences) -> None:
-    layout.label(text=INPUT_LABEL, icon=INPUT_ICON)
-
-    rows = layout.box().column()
-
-    for setting in modal_config.SETTINGS:
-        row = rows.split(factor=LABEL_SPLIT)
-        row.label(text=setting.label)
-        row.prop(preferences, setting.attribute, text="")
-
-    layout.separator()
-
-
-def draw_theme(layout: UILayout, preferences: AddonPreferences) -> None:
-    layout.label(text=THEME_LABEL, icon=THEME_ICON)
-
-    rows = layout.box().column()
-
-    for color in theme_config.COLORS:
-        row = rows.split(factor=LABEL_SPLIT)
-        row.label(text=color.label)
-        row.prop(preferences, color.attribute, text="")
-
-    layout.separator()
+PREDICTIONS = (predict_preferences.ENABLED, predict_preferences.AUTOMATIC_SKIPPING, predict_preferences.MAX_TIME)
 
 
 # The time limit only applies while automatic skipping is on, so its row is greyed out otherwise.
-def draw_predictions(layout: UILayout, preferences: AddonPreferences) -> None:
-    layout.label(text=PREDICTIONS_LABEL, icon=PREDICTIONS_ICON)
-
-    rows = layout.box().column()
-
-    for setting in (prediction_config.ENABLED, prediction_config.AUTOMATIC_SKIPPING, prediction_config.MAX_TIME):
-        row = rows.split(factor=LABEL_SPLIT)
-        row.enabled = setting is not prediction_config.MAX_TIME or bool(
-            getattr(preferences, prediction_config.AUTOMATIC_SKIPPING.attribute),
-        )
-        row.label(text=setting.label)
-        row.prop(preferences, setting.attribute, text="")
-
-    layout.separator()
-
-
 def draw_general(layout: UILayout, preferences: AddonPreferences) -> None:
+    automatic = bool(getattr(preferences, predict_preferences.AUTOMATIC_SKIPPING.attribute))
+
     ui.draw_native_state(layout, HOST, native, NATIVE_UNAVAILABLE)
-    draw_predictions(layout, preferences)
-    draw_overlay(layout, preferences)
-    draw_input(layout, preferences)
-    draw_theme(layout, preferences)
+    ui.draw_settings(
+        layout, preferences, PREDICTIONS_LABEL, PREDICTIONS_ICON, PREDICTIONS,
+        () if automatic else (predict_preferences.MAX_TIME,),
+    )
+    ui.draw_settings(layout, preferences, OVERLAY_LABEL, OVERLAY_ICON, overlay_config.SETTINGS)
+    ui.draw_settings(layout, preferences, INPUT_LABEL, INPUT_ICON, modal_config.SETTINGS)
+    ui.draw_settings(layout, preferences, THEME_LABEL, THEME_ICON, theme_config.COLORS)
