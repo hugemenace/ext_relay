@@ -1,0 +1,288 @@
+{
+  "edit mesh, edge mode": [
+    {
+      "context": "INVOKE_DEFAULT",
+      "icon": "DRIVER_DISTANCE",
+      "operator": "mesh.relay_set_edge_length",
+      "properties": {},
+      "text": "Set Edge Length"
+    },
+    {
+      "context": "INVOKE_DEFAULT",
+      "icon": "UV_EDGESEL",
+      "operator": "mesh.relay_mark_sharp_and_seam",
+      "properties": {},
+      "text": "Mark Sharp & Seam"
+    },
+    {
+      "context": "INVOKE_DEFAULT",
+      "icon": "OBJECT_ORIGIN",
+      "operator": "object.relay_set_origin",
+      "properties": {},
+      "text": "Set Origin"
+    },
+    {
+      "item": "separator"
+    },
+    {
+      "context": "INVOKE_DEFAULT",
+      "icon": "EDGESEL",
+      "operator": "mesh.relay_mesh_attribute",
+      "properties": {},
+      "text": "Create Edge Attribute"
+    }
+  ],
+  "edit mesh, face mode": [
+    {
+      "context": "INVOKE_DEFAULT",
+      "icon": "MOD_MESHDEFORM",
+      "operator": "mesh.relay_set_quad_size",
+      "properties": {},
+      "text": "Set Quad Size"
+    },
+    {
+      "context": "INVOKE_DEFAULT",
+      "icon": "OBJECT_ORIGIN",
+      "operator": "object.relay_set_origin",
+      "properties": {},
+      "text": "Set Origin"
+    },
+    {
+      "icon": "MATERIAL",
+      "menu": "RELAY_MT_id_material",
+      "text": "Assign ID Material"
+    },
+    {
+      "item": "separator"
+    },
+    {
+      "context": "INVOKE_DEFAULT",
+      "icon": "FACESEL",
+      "operator": "mesh.relay_mesh_attribute",
+      "properties": {},
+      "text": "Create Face Attribute"
+    }
+  ],
+  "edit mesh, vertex mode": [
+    {
+      "context": "INVOKE_DEFAULT",
+      "icon": "CON_TRACKTO",
+      "operator": "mesh.relay_set_vertex_distance",
+      "properties": {},
+      "text": "Set Vertex Distance"
+    },
+    {
+      "context": "INVOKE_DEFAULT",
+      "icon": "OBJECT_ORIGIN",
+      "operator": "object.relay_set_origin",
+      "properties": {},
+      "text": "Set Origin"
+    },
+    {
+      "item": "separator"
+    },
+    {
+      "context": "INVOKE_DEFAULT",
+      "icon": "GROUP_VERTEX",
+      "operator": "mesh.relay_vertex_group",
+      "properties": {},
+      "text": "Create Vertex Group"
+    },
+    {
+      "context": "INVOKE_DEFAULT",
+      "icon": "VERTEXSEL",
+      "operator": "mesh.relay_mesh_attribute",
+      "properties": {},
+      "text": "Create Vertex Attribute"
+    }
+  ],
+  "object mode, a mesh": [
+    {
+      "icon": "MESH_CUBE",
+      "menu": "RELAY_MT_primitive",
+      "text": "Primitive"
+    },
+    {
+      "icon": "OUTLINER_DATA_GREASEPENCIL",
+      "menu": "RELAY_MT_sketch",
+      "text": "Sketch"
+    },
+    {
+      "item": "separator"
+    },
+    {
+      "icon": "MOD_BOOLEAN",
+      "menu": "RELAY_MT_boolean",
+      "text": "Boolean"
+    },
+    {
+      "icon": "MOD_BEVEL",
+      "menu": "RELAY_MT_bevel",
+      "text": "Bevel"
+    },
+    {
+      "icon": "MOD_SOLIDIFY",
+      "menu": "RELAY_MT_extrude",
+      "text": "Extrude"
+    },
+    {
+      "icon": "MOD_ARRAY",
+      "menu": "RELAY_MT_replicate",
+      "text": "Replicate"
+    },
+    {
+      "icon": "MOD_SIMPLEDEFORM",
+      "menu": "RELAY_MT_deform",
+      "text": "Deform"
+    },
+    {
+      "icon": "MOD_REMESH",
+      "menu": "RELAY_MT_simplify",
+      "text": "Simplify"
+    },
+    {
+      "icon": "MOD_SMOOTH",
+      "menu": "RELAY_MT_shade",
+      "text": "Shade"
+    },
+    {
+      "item": "separator"
+    },
+    {
+      "icon": "EXTERNAL_DRIVE",
+      "menu": "RELAY_MT_peripheral",
+      "text": "Peripheral"
+    },
+    {
+      "icon": "SCENE_DATA",
+      "menu": "RELAY_MT_scene",
+      "text": "Scene"
+    }
+  ],
+  "object mode, a mesh not selected": [
+    {
+      "icon": "MESH_CUBE",
+      "menu": "RELAY_MT_primitive",
+      "text": "Primitive"
+    },
+    {
+      "icon": "OUTLINER_DATA_GREASEPENCIL",
+      "menu": "RELAY_MT_sketch",
+      "text": "Sketch"
+    },
+    {
+      "item": "separator"
+    },
+    {
+      "icon": "MOD_BOOLEAN",
+      "menu": "RELAY_MT_boolean",
+      "text": "Boolean"
+    },
+    {
+      "icon": "MOD_BEVEL",
+      "menu": "RELAY_MT_bevel",
+      "text": "Bevel"
+    },
+    {
+      "icon": "MOD_SOLIDIFY",
+      "menu": "RELAY_MT_extrude",
+      "text": "Extrude"
+    },
+    {
+      "icon": "MOD_ARRAY",
+      "menu": "RELAY_MT_replicate",
+      "text": "Replicate"
+    },
+    {
+      "icon": "MOD_SIMPLEDEFORM",
+      "menu": "RELAY_MT_deform",
+      "text": "Deform"
+    },
+    {
+      "icon": "MOD_REMESH",
+      "menu": "RELAY_MT_simplify",
+      "text": "Simplify"
+    },
+    {
+      "icon": "MOD_SMOOTH",
+      "menu": "RELAY_MT_shade",
+      "text": "Shade"
+    },
+    {
+      "item": "separator"
+    },
+    {
+      "icon": "EXTERNAL_DRIVE",
+      "menu": "RELAY_MT_peripheral",
+      "text": "Peripheral"
+    },
+    {
+      "icon": "SCENE_DATA",
+      "menu": "RELAY_MT_scene",
+      "text": "Scene"
+    }
+  ],
+  "object mode, nothing selected": [
+    {
+      "icon": "MESH_CUBE",
+      "menu": "RELAY_MT_primitive",
+      "text": "Primitive"
+    },
+    {
+      "icon": "OUTLINER_DATA_GREASEPENCIL",
+      "menu": "RELAY_MT_sketch",
+      "text": "Sketch"
+    },
+    {
+      "item": "separator"
+    },
+    {
+      "icon": "MOD_BOOLEAN",
+      "menu": "RELAY_MT_boolean",
+      "text": "Boolean"
+    },
+    {
+      "icon": "MOD_BEVEL",
+      "menu": "RELAY_MT_bevel",
+      "text": "Bevel"
+    },
+    {
+      "icon": "MOD_SOLIDIFY",
+      "menu": "RELAY_MT_extrude",
+      "text": "Extrude"
+    },
+    {
+      "icon": "MOD_ARRAY",
+      "menu": "RELAY_MT_replicate",
+      "text": "Replicate"
+    },
+    {
+      "icon": "MOD_SIMPLEDEFORM",
+      "menu": "RELAY_MT_deform",
+      "text": "Deform"
+    },
+    {
+      "icon": "MOD_REMESH",
+      "menu": "RELAY_MT_simplify",
+      "text": "Simplify"
+    },
+    {
+      "icon": "MOD_SMOOTH",
+      "menu": "RELAY_MT_shade",
+      "text": "Shade"
+    },
+    {
+      "item": "separator"
+    },
+    {
+      "icon": "EXTERNAL_DRIVE",
+      "menu": "RELAY_MT_peripheral",
+      "text": "Peripheral"
+    },
+    {
+      "icon": "SCENE_DATA",
+      "menu": "RELAY_MT_scene",
+      "text": "Scene"
+    }
+  ]
+}

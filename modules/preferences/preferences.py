@@ -21,7 +21,7 @@ import bpy
 
 from typing import Any
 from bpy.types import Context
-from bpy.props import FloatProperty, FloatVectorProperty
+from bpy.props import BoolProperty, IntProperty, FloatProperty, FloatVectorProperty
 
 from ... import HOST
 from .tabs import TABS
@@ -30,6 +30,7 @@ from ...common.host import package
 from ..config import modal as modal_config
 from ..config import theme as theme_config
 from ..config import overlay as overlay_config
+from ..config import predictions as prediction_config
 from ...common.preference_store import PreferenceStore
 from ...common.usage_stats import UsageStatsPreferences
 
@@ -38,6 +39,23 @@ class RelayPreferences(UsageStatsPreferences, bpy.types.AddonPreferences):
     bl_idname = package()
 
     tab: ui.tab_property(TABS)
+    enable_predictions: BoolProperty(
+        name=prediction_config.ENABLED.label,
+        description=prediction_config.ENABLED.description,
+        default=prediction_config.ENABLED.default,
+    )
+    enable_auto_prediction_threshold: BoolProperty(
+        name=prediction_config.AUTOMATIC_SKIPPING.label,
+        description=prediction_config.AUTOMATIC_SKIPPING.description,
+        default=prediction_config.AUTOMATIC_SKIPPING.default,
+    )
+    auto_prediction_max_time: IntProperty(
+        name=prediction_config.MAX_TIME.label,
+        description=prediction_config.MAX_TIME.description,
+        default=prediction_config.MAX_TIME.default,
+        min=prediction_config.MAX_TIME.minimum,
+        soft_max=prediction_config.MAX_TIME.soft_maximum,
+    )
 
     def draw(self, context: Context) -> None:
         ui.draw_preferences(self, HOST, TABS)

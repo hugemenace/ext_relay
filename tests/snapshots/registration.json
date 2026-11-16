@@ -1238,6 +1238,11 @@
         }
       }
     },
+    "RELAY_MT_align": {
+      "bl_idname": "RELAY_MT_align",
+      "bl_label": "Align \u00b7 Relay",
+      "properties": {}
+    },
     "RELAY_MT_bevel": {
       "bl_idname": "RELAY_MT_bevel",
       "bl_label": "Bevel \u00b7 Relay",
@@ -1306,6 +1311,11 @@
     "RELAY_MT_sketch": {
       "bl_idname": "RELAY_MT_sketch",
       "bl_label": "Sketch \u00b7 Relay",
+      "properties": {}
+    },
+    "RELAY_MT_tools": {
+      "bl_idname": "RELAY_MT_tools",
+      "bl_label": "Tools \u00b7 Relay",
       "properties": {}
     },
     "VIEW3D_OT_relay_sketch_surface": {
@@ -1422,7 +1432,11 @@
       }
     }
   },
-  "handlers": {},
+  "handlers": {
+    "depsgraph_update_post": [
+      "common.predict_cache._on_depsgraph_update"
+    ]
+  },
   "keymap items": [
     [
       "Mesh",
@@ -1489,6 +1503,26 @@
     ]
   ],
   "preferences": {
+    "auto_prediction_max_time": {
+      "default": 250,
+      "name": "Time Limit (ms)",
+      "range": [
+        50,
+        2147483647
+      ],
+      "subtype": "NONE",
+      "type": "INT"
+    },
+    "enable_auto_prediction_threshold": {
+      "default": true,
+      "name": "Automatic Skipping",
+      "type": "BOOLEAN"
+    },
+    "enable_predictions": {
+      "default": true,
+      "name": "Context-Aware Predictions",
+      "type": "BOOLEAN"
+    },
     "modal_mouse_base_sensitivity": {
       "default": 0.001,
       "name": "Base Sensitivity",

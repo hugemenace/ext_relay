@@ -1,0 +1,95 @@
+#
+#     ▗ ▐▖  ▂▏  ▃▅ ▄▇▛▀▔
+#    ▕█▁█▏▟▘▓▌▗▓▀▁ █▙▅▏
+#    ▟█▜▓▕█▕█▘▓▘▝▒▏█▒▃▄▖ ▂           ▁  ▂▂▃▅▆▇▛
+#    ▟▌▟▌▕█▓▀ ▜▅▆▛ ▀▀▔▔ ▟▓▏  ▅▅   ▄▇█▓▀▐██▛▀▀▔
+#    ▔▏▓▘▕▃   ▁▂▂▄▄ ▃  ▗█▛  ▟█▓ ▕██▀▔  ▓█▂▃▖
+#   ▗▆▖  ▓█▏▗▇█▒▛▀▔▐█▙ ▟▓▏ ▟█▜█▂▟█▏    ██▀▀▔
+#   ███▏▟██▏▟█▒▂▂  ▓██▌█▛▗▆███▒▛▜█▄▂▂▃▃█▙▄▄▄▄▏
+#  ▗██▒▓███▏██▓▛▘ ▕█████▌▐█▀▔▐█▙ ▀▜▓▛▀▔▀▀▀▀▔▔
+#  ▟█▘██▛▓█▏█▙▂▂▃▃▕██░██▏▝▘  ▕██
+#  █▌ ▝▘ ██▏▜▛▛▀▀▔ ▔▔ ▐█▏
+#  ▝▏    ▜█▖
+#        ▝█▏
+#
+# Relay: A modifier & data-first modeling toolkit
+# Copyright (C) 2026 Tristan S. & Ian J. (Huge Menace)
+# ~~~
+
+
+from ...common.host import Icon
+from .relay_tokens import DATA, MODIFIERS
+from ..core.operator_registry import OPERATORS as ROWS, OperatorRow
+from ...common.predict_tokens import SHAPE, OBJECTS, SELECTION, INTERSECTION
+from ...common.predict_tables import (
+    MENU_OPERATOR, TokenMatch, OperatorEntry, ModeOperators, OperatorTable, make_operator_entry,
+)
+
+
+# Each operator set is named by its row in the operator registry, which gives the entry its operator, label, icon
+# and properties. Predictions are sorted by score, highest first, so the scores set the order they are listed in.
+def entry(row_key: str, score: int, match_tokens: list[TokenMatch]) -> dict[str, OperatorEntry | None]:
+    row = ROWS[row_key]
+    built = make_operator_entry(
+        row.idname, row.label, row.icon, score,
+        params=dict(row.properties), match_tokens=match_tokens, prediction_invoke=True,
+    )
+
+    return {"DEFAULT": built}
+
+
+# A predicted menu is drawn as a link to it.
+def menu_entry(
+    idname: str, label: str, icon: Icon, score: int, match_tokens: list[TokenMatch],
+) -> dict[str, OperatorEntry | None]:
+    built = make_operator_entry(MENU_OPERATOR, label, icon, score, params={"name": idname}, match_tokens=match_tokens)
+
+    return {"DEFAULT": built}
+
+
+OBJECT_OPERATORS: ModeOperators = {
+    "create_vertex": entry("create_vertex", 100, [SELECTION.NONE]),
+    "create_plane": entry("create_plane", 90, [SELECTION.NONE]),
+    "create_cube": entry("create_cube", 80, [SELECTION.NONE]),
+    "draw_shape": entry("draw_shape", 70, [SELECTION.NONE]),
+    "path_extrude": entry("path_extrude", 100, [SHAPE.PLANAR_EDGE_CHAINS]),
+    "solidify": entry("solidify", 110, [SHAPE.PLANAR_SURFACE, SHAPE.OPEN_SURFACE]),
+    "revolve": entry("revolve", 90, [SHAPE.PLANAR_EDGE_CHAINS, SHAPE.PLANAR_SURFACE]),
+    "path_smooth": entry("path_smooth", 80, [SHAPE.EDGE_CHAINS]),
+    "vertex_bevel": entry("vertex_bevel", 80, [SHAPE.RECTANGLE]),
+    "edge_bevel": entry("edge_bevel", 100, [SHAPE.NON_PLANAR_SURFACE]),
+    "circular_array": entry(
+        "circular_array", 90,
+        [(SHAPE.NON_PLANAR_SURFACE, SELECTION.SINGLE), (SHAPE.NON_PLANAR_SURFACE, SELECTION.PAIR)],
+    ),
+    "linear_array": entry("linear_array", 80, [SHAPE.NON_PLANAR_SURFACE]),
+    "mirror": entry("mirror", 70, [SHAPE.NON_PLANAR_SURFACE]),
+    "weld": entry("weld", 300, [SHAPE.HAS_OVERLAPPING_VERTICES]),
+    "boolean_difference": entry("boolean_difference", 200, [INTERSECTION.WITH_ACTIVE]),
+    "boolean_intersect": entry("boolean_intersect", 190, [INTERSECTION.WITH_ACTIVE]),
+    "boolean_union": entry("boolean_union", 180, [INTERSECTION.WITH_ACTIVE]),
+    "smooth_by_angle": entry("smooth_by_angle", 30, [MODIFIERS.SMOOTH_BY_ANGLE_MISSING]),
+    "weighted_normals": entry("weighted_normals", 30, [MODIFIERS.WEIGHTED_NORMAL_MISSING]),
+    "name_sync": entry("name_sync", 20, [DATA.NAME_SYNCABLE]),
+    # The align tools pick elements on the active object to place the other selected object, so the
+    # active object must be a selected mesh. The menu's score is the lowest, so it is always listed last.
+    "align_menu": menu_entry(
+        "RELAY_MT_align", "Align", "PIVOT_ACTIVE", 10, [(SELECTION.PAIR, OBJECTS.TARGET_IS_TYPE_MESH)],
+    ),
+}
+
+OPERATORS: OperatorTable = {"OBJECT": OBJECT_OPERATORS}
+
+# A prediction is a copy of its entry, so its row is found again by the operator and label
+# the entry was built from. A menu has no row, because the predict menu draws it as a link.
+ROW_KEYS = {
+    (built["operator"], built["text"]): row_key
+    for mode_operators in OPERATORS.values()
+    for row_key, variants in mode_operators.items()
+    for built in variants.values()
+    if built is not None and built["operator"] != MENU_OPERATOR
+}
+
+
+def prediction_row(prediction: OperatorEntry) -> OperatorRow:
+    return ROWS[ROW_KEYS[(prediction["operator"], prediction["text"])]]
