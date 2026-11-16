@@ -460,3 +460,38 @@ def test_each_modifier_is_recalled_by_the_tool_that_made_it(blender: Session, tm
 
     assert results["attribute"] == [["FINISHED"], True, True]
     assert results["vertex group"][0] == ["CANCELLED"]
+
+
+# A second smooth by angle modifier has no use, so the tool only adds one to the selected meshes without
+# one, and cancels if every selected mesh has one. Blender's own smooth by angle group counts too.
+SMOOTH_SCRIPT = (
+    PRELUDE
+    + """
+def smooth(objects):
+    scenes.make_active(objects)
+    run = scene.drive("object.relay_smooth_by_angle", [scene.FINISH])
+    return [run.results[-1], run.reports, [len(obj.modifiers) for obj in objects]]
+
+results = {}
+box, other = one(), scene.cube("Other", centre=(4, 0, 0))
+results["both"] = smooth([box, other])
+results["again"] = smooth([box, other])
+third = scene.cube("Third", centre=(8, 0, 0))
+results["only the new one"] = smooth([box, third])
+blender = scene.cube("Blender", centre=(0, 4, 0))
+blender_modifier = blender.modifiers.new("Smooth by Angle", "NODES")
+blender_modifier.node_group = bpy.data.node_groups.new("Smooth by Angle", "GeometryNodeTree")
+results["blender's own"] = smooth([blender])
+scenes.record("results", results)
+"""
+)
+
+
+def test_smooth_by_angle_is_only_added_to_meshes_without_one(blender: Session, tmp_path: Path) -> None:
+    results = run_script(blender, tmp_path, SMOOTH_SCRIPT)["results"]
+    already = [["INFO"], "The selected objects already carry a smooth by angle modifier"]
+
+    assert results["both"] == [["FINISHED"], [], [1, 1]]
+    assert results["again"] == [["CANCELLED"], [already], [1, 1]]
+    assert results["only the new one"] == [["FINISHED"], [], [1, 1]]
+    assert results["blender's own"] == [["CANCELLED"], [already], [1]]

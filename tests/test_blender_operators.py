@@ -209,6 +209,10 @@ results["remesh stack again"] = call("object.relay_remesh_stack")
 results["triangulate"] = [call("object.relay_triangulate"), modifiers(box)]
 results["triangulate again"] = call("object.relay_triangulate")
 results["weighted normals"] = [call("object.relay_weighted_normals"), modifiers(box)]
+results["weighted normals again"] = call("object.relay_weighted_normals")
+other = scene.cube("Other", centre=(4, 0, 0))
+scenes.make_active([box, other])
+results["weighted normals on the other"] = [call("object.relay_weighted_normals"), modifiers(box), modifiers(other)]
 """
     results, errors = run_script(blender, tmp_path, body)
 
@@ -229,6 +233,10 @@ results["weighted normals"] = [call("object.relay_weighted_normals"), modifiers(
     assert results["triangulate"][1][-1] == "TRIANGULATE"
     assert results["triangulate again"] == ["CANCELLED"]
     assert results["weighted normals"][1][-2:] == ["WEIGHTED_NORMAL", "TRIANGULATE"]
+    assert results["weighted normals again"] == ["CANCELLED"]
+    assert results["weighted normals on the other"][0] == ["FINISHED"]
+    assert results["weighted normals on the other"][1] == results["weighted normals"][1]
+    assert results["weighted normals on the other"][2] == ["WEIGHTED_NORMAL"]
     assert errors == ["Error: Assign an object-wide material before assigning one to faces"]
 
 
