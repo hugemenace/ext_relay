@@ -368,7 +368,13 @@ def created(idname, keys=()):
         [round(value, 3) for value in obj.location],
         rotation.rotation_difference(cursor.matrix.to_quaternion()).angle < 1e-4,
         rotation.rotation_difference(view).angle < 1e-4,
+        obj.mode,
+        [vert.select for vert in obj.data.vertices] if obj.mode == "OBJECT" else None,
     ]
+    if obj.mode == "EDIT":
+        obj.update_from_editmode()
+        state[-1] = [vert.select for vert in obj.data.vertices]
+        scenes.leave_edit()
 
     return state
 
@@ -381,8 +387,12 @@ for name in ("plane", "cube", "vertex"):
     assert errors == []
 
     for name in ("plane", "cube", "vertex"):
-        assert results[name] == [["FINISHED"], [1.0, 2.0, 3.0], True, False], name
-        assert results[f"{name} with Alt"] == [["FINISHED"], [1.0, 2.0, 3.0], False, True], name
+        mode = "EDIT" if name == "vertex" else "OBJECT"
+        assert results[name][:5] == [["FINISHED"], [1.0, 2.0, 3.0], True, False, mode], name
+        assert results[f"{name} with Alt"][:5] == [["FINISHED"], [1.0, 2.0, 3.0], False, True, mode], name
+
+    assert results["vertex"][5] == [True]
+    assert results["vertex with Alt"][5] == [True]
 
 
 # Background Blender cannot open a menu, so the module's `bpy` is replaced, and the call it makes is checked instead.

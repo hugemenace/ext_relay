@@ -17,8 +17,10 @@
 # ~~~
 
 
-from bpy.types import Context, Event
+import bpy
+
 from mathutils import Matrix, Vector
+from bpy.types import Context, Event, Mesh
 
 from ..lib.operators import Key, describe
 from ..core.base_operator import BaseOperator
@@ -35,15 +37,18 @@ HALF_SIZE = PRIMITIVE_SIZE / 2.0
 MeshData = tuple[list[Vector], list[tuple[int, int]], list[tuple[int, ...]]]
 
 
-def primitive_description(noun: str) -> str:
+def primitive_description(noun: str, enters_edit_mode: bool = False) -> str:
+    then = ", then enter edit mode" if enters_edit_mode else ""
+
     return describe(
-        f"Create a {noun} at the 3D cursor, aligned to its rotation",
+        f"Create a {noun} at the 3D cursor, aligned to its rotation{then}",
         ((Key.ALT, "Align to the view instead of the 3D cursor rotation"),),
     )
 
 
 class PrimitiveOperator(BaseOperator):
     PRIMITIVE_NAME = ""
+    ENTER_EDIT_MODE = False
 
     align_to_view = False
 
@@ -77,6 +82,14 @@ class PrimitiveOperator(BaseOperator):
         obj = create_mesh_object(self.PRIMITIVE_NAME, matrix, verts, edges, faces, context.collection)
 
         select_only(context, [obj])
+
+        if self.ENTER_EDIT_MODE:
+            assert isinstance(obj.data, Mesh)
+
+            # The vertices are selected before edit mode is entered. Otherwise, `from_pydata`
+            # leaves them deselected, and the new geometry cannot be extruded straight away.
+            obj.data.vertices.foreach_set("select", [True] * len(obj.data.vertices))
+            bpy.ops.object.mode_set(mode="EDIT")
 
         return {"FINISHED"}
 

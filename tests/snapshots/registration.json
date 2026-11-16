@@ -473,7 +473,7 @@
       "properties": {}
     },
     "OBJECT_OT_relay_create_vertex": {
-      "bl_description": "Create a single vertex object at the 3D cursor, aligned to its rotation\nAlt \u2014 Align to the view instead of the 3D cursor rotation",
+      "bl_description": "Create a single vertex object at the 3D cursor, aligned to its rotation, then enter edit mode\nAlt \u2014 Align to the view instead of the 3D cursor rotation",
       "bl_idname": "object.relay_create_vertex",
       "bl_label": "Create Vertex",
       "bl_options": [
