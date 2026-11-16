@@ -26,7 +26,7 @@ This is the recommended way to install, because Blender then keeps Relay up to d
 
 ### Offline, from GitHub Releases
 
-1. Download `relay-<version>.zip` from the [latest release](https://github.com/hugemenace/ext_relay/releases/latest), or from [Relay's page](https://extensions.hugemenace.co/relay).
+1. Download `relay-<version>-<platform>.zip` for your platform from the [latest release](https://github.com/hugemenace/ext_relay/releases/latest), or from [Relay's page](https://extensions.hugemenace.co/relay).
 2. In Blender, open **Edit › Preferences › Get Extensions**, open the menu beside **Repositories**, and choose **Install from Disk**.
 3. Select the zip you downloaded.
 

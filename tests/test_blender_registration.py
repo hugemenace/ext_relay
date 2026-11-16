@@ -59,3 +59,14 @@ scenes.record("names", [[cls.__name__, idname] for idname, cls in scenes.operato
 
     assert len(names) > 0
     assert mismatched == []
+
+
+# The installed zip carries the native module for this machine, so it must load. Otherwise,
+# the predictions that need its analysers would be missing without any test failing.
+def test_the_native_module_loads(blender: Session, tmp_path: Path) -> None:
+    script = """
+native = scenes.addon("modules.native")
+scenes.record("loaded", [native.NATIVE_AVAILABLE, hasattr(native, "ObjectAnalyser")])
+"""
+
+    assert run(blender, script, tmp_path).results["loaded"] == [True, True]

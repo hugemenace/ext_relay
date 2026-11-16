@@ -13,11 +13,13 @@ The shared conventions in `tooling/agents/conventions.md` apply here too. Read t
 ext_relay/
 ├── __init__.py               METADATA and HOST, then the common.bootstrap call
 ├── blender_manifest.toml
-├── ext.toml                  year and the files the zip includes
+├── ext.toml                  year, the native crate, its platforms and the files the zip includes
+├── rust-toolchain.toml       the Rust release every machine and CI builds with
 ├── assets/
 │   ├── geometry_nodes.blend  the node groups behind the Geometry Nodes tools
 │   └── blender_assets.cats.txt
 ├── modules/
+│   ├── native/               the Rust crate and the typed stubs for its module
 │   ├── config/               constants, and the defaults and limits of every preference
 │   ├── icons/                the ID material swatches and their preview collection
 │   ├── preferences/          RelayPreferences, its tabs, and the typed accessors for its settings
@@ -32,6 +34,8 @@ ext_relay/
 ```
 
 The feature groups are `adjust`, `bevel`, `boolean`, `data`, `deform`, `extrude`, `peripheral`, `primitive`, `replicate`, `scene`, `shade`, `simplify`, `sketch` and `stack`. They all keep the default `ORDER` of 0.
+
+The native module holds the prediction analysers, which `src/lib.rs` adds with `common::register`, and `version()`. Relay ships one zip per platform, each with its own binary, and Blender must restart after an update before the new binary loads.
 
 
 ## Rules for This Repository
@@ -49,13 +53,14 @@ The feature groups are `adjust`, `bevel`, `boolean`, `data`, `deform`, `extrude`
 
 - **The Blender tests** (`tests/test_blender_*.py`) install the working tree into a throwaway profile on each of `BLENDER_MIN` and `BLENDER_LATEST`, and run each test's script in a background Blender, through `ext_tooling`'s harness (see the conventions). They skip if neither variable is set. Relay's own helpers are in `tests/relay_scenes.py`: the test meshes, `fingerprint`, which records everything a tool can change in the scene, and `drive`, which sends a tool its events in the 3D Viewport.
 - **What they cover:**
-  - what Relay registers, every poll message in each tested state, and every menu and preferences tab drawn in each mode;
+  - what Relay registers, that the native module loads, every poll message in each tested state, and every menu and preferences tab drawn in each mode;
   - every one-shot operator, on scenes built for it;
   - every interactive tool, driven through its events with its drawing recorded. Each setting is stepped, then the tool is finished, and again cancelled, which must leave the scene's fingerprint as it was. The picking tools pick real elements, and each modifier is recalled through its Modify menu entry;
   - typed input, stepping, resetting, Ctrl dragging and navigation, and what each preference changes.
   - that a finished operator and an opened menu are counted for the usage stats, and `wm.relay_call_menu` is not.
 - **Snapshots.** `tests/snapshots/registration.json` holds everything Relay registers, and `polls.json` every poll message. `modal-<version>.json` holds what each interactive tool leaves once its settings are stepped, one file per Blender minor version, because a Geometry Nodes modifier's own fields differ between versions. If a change is intended, rewrite them with `EXT_UPDATE_SNAPSHOTS=1` and check the diff.
-- **The smoke test** installs the zip into a throwaway profile on `BLENDER_MIN` and `BLENDER_LATEST`. It checks that Relay registers and unregisters cleanly, and that every preference survives a restart.
+- **The smoke test** installs the zip into a throwaway profile on `BLENDER_MIN` and `BLENDER_LATEST`. Build the native module first. It checks that Relay registers and unregisters cleanly, and that every preference survives a restart.
+- **pytest without Blender** loads the native module with `tooling.lib.native.load_binary`, so build it first with `build_native.py`. `tests/test_native_module.py` checks that the stubs declare exactly what the binary exports, and the parameters of `version()`. Each analyser's stub is imported from `common`, which checks its members and parameters, and the analysers' own tests are in `common` too.
 - **Geometry and maths** can be checked headlessly, as the conventions describe. Most of it lives in `common` and is tested there.
 - **Checked by hand** in a running Blender: how the overlay, the viewport indicators and the highlights look, and picking with a real mouse.
 
