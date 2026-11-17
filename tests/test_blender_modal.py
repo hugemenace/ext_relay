@@ -270,6 +270,11 @@ results["navigation"] = [
     region_3d.view_distance < view[0],
     region_3d.view_rotation != view[1],
 ]
+
+# Escape cancels the tool while navigation is on.
+box = one()
+scene.drive("object.relay_edge_bevel", ["ACCENT_GRAVE", scene.CANCEL])
+results["navigation cancelled"] = len(box.modifiers)
 scenes.record("results", results)
 """
 )
@@ -302,6 +307,7 @@ def test_keys_and_the_mouse_change_the_settings_they_should(blender: Session, tm
         "lattice": ["LATTICE", True],
         "edge length": 3.0,
         "navigation": [0.1, True, True],
+        "navigation cancelled": 0,
     }
 
 

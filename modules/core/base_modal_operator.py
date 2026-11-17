@@ -176,14 +176,18 @@ class BaseModalOperator(
 
         return {"RUNNING_MODAL"}
 
-    # While navigation is on, every event moves the view instead of changing the properties,
-    # so the fine step and mouse drag states are reset instead of following Shift and Ctrl.
+    # While navigation is on, every event moves the view instead of changing the properties, so
+    # the fine step and mouse drag states are reset instead of following Shift and Ctrl. Escape
+    # is passed on, so that it still cancels the operator without leaving navigation first.
     def _handle_navigation_events(self, context: Context, event: Event) -> Optional[OperatorResult]:
         if self._handle_navigation_toggle(event):
             self.mouse_drag_active = False
             self.fine_step_enabled = False
 
             return self._redraw(context)
+
+        if self.navigation_active and event_matches(event, modal_config.NAVIGATION_CANCEL_KEYS):
+            return None
 
         if self.navigation_active:
             self._handle_navigation(event)

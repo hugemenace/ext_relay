@@ -126,6 +126,10 @@ NAVIGATION_TOGGLE_KEYS = {
     ("ACCENT_GRAVE", ModifierKey.NONE),
 }
 
+NAVIGATION_CANCEL_KEYS = {
+    ("ESC", ModifierKey.NONE),
+}
+
 MESH_ANALYSIS_SHORTCUT = "M"
 
 # Property shortcuts take their letter from the property's label, so they must avoid
