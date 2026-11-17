@@ -20,7 +20,6 @@
 import os
 import bpy.utils.previews
 
-from typing import Optional
 from bpy.utils.previews import ImagePreviewCollection
 
 
@@ -29,7 +28,7 @@ ORDER = -80
 
 ICONS_DIRECTORY = os.path.dirname(__file__)
 
-_previews: Optional[ImagePreviewCollection] = None
+_previews: ImagePreviewCollection | None = None
 
 
 # Blender frees the whole preview collection on unregister, so any earlier icon ID is no longer valid. Every lookup goes

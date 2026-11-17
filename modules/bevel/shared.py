@@ -17,8 +17,8 @@
 # ~~~
 
 
+from typing import Any, NamedTuple, cast
 from collections.abc import Callable, Sequence
-from typing import Any, NamedTuple, Optional, cast
 from bpy.types import BevelModifier, Context, Modifier, Object
 
 from ..lib.audits import MeshAudit
@@ -156,7 +156,7 @@ class BevelOperator(ModifierModalOperator):
 
         self.set_resolved_value("attribute", source)
 
-    def _modifier_limit_source(self, modifier: BevelModifier) -> Optional[LimitSource]:
+    def _modifier_limit_source(self, modifier: BevelModifier) -> LimitSource | None:
         weight = getattr(modifier, self.WEIGHT_FIELD)
 
         if modifier.limit_method == "WEIGHT" and weight:
@@ -174,7 +174,7 @@ class BevelOperator(ModifierModalOperator):
             self._write_attribute(cast(BevelModifier, modifier))
 
     def _write_attribute(self, modifier: BevelModifier) -> None:
-        source = cast(Optional[LimitSource], self._get_property_value("attribute"))
+        source = cast(LimitSource | None, self._get_property_value("attribute"))
 
         setattr(modifier, self.WEIGHT_FIELD, "")
 

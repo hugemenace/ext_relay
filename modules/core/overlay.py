@@ -21,8 +21,8 @@ import blf
 import bpy
 import enum
 
+from typing import NamedTuple
 from bpy.types import Area, Region
-from typing import NamedTuple, Optional, Union
 
 from ..config import theme as theme_config
 from ..preferences.theme import theme_color
@@ -47,12 +47,12 @@ class Indicator(NamedTuple):
 
 # The status line is a list of segments so that each segment can have its own alpha. Every other line is a plain string.
 class Line(NamedTuple):
-    text: Union[str, list[Segment]]
+    text: str | list[Segment]
     color: tuple[float, ...]
     alpha: float
     size: float
     height: float
-    indicator: Optional[Indicator]
+    indicator: Indicator | None
 
 
 class Mode(enum.Enum):
@@ -62,7 +62,7 @@ class Mode(enum.Enum):
 
 class Status(NamedTuple):
     mode: Mode
-    recall_name: Optional[str]
+    recall_name: str | None
     navigating: bool
     recallable: bool
 
@@ -74,8 +74,8 @@ class PropertyView(NamedTuple):
     invalid: bool
     mouse_adjusting: bool
     fine: bool
-    typed_display: Optional[str]
-    shortcut_letter: Optional[str]
+    typed_display: str | None
+    shortcut_letter: str | None
     hint: str
     static: bool
     valueless: bool
@@ -88,7 +88,7 @@ class StageView(NamedTuple):
 
 def render(
     heading: str, status: Status, stages: list[StageView], properties: list[PropertyView],
-    warnings: Optional[list[str]]
+    warnings: list[str] | None
 ) -> list[Line]:
     heading_gap = overlay_config.HEADING_STAGES_GAP if stages else overlay_config.HEADING_GAP
 
@@ -210,7 +210,7 @@ def property_hint(view: PropertyView) -> str:
     return f"{prefix}{overlay_config.PROPERTY_HINT_SHORTCUT_SEPARATOR}{view.hint}"
 
 
-def property_indicator(view: PropertyView, navigating: bool) -> Optional[Indicator]:
+def property_indicator(view: PropertyView, navigating: bool) -> Indicator | None:
     if navigating or not view.active:
         return None
 
@@ -272,7 +272,7 @@ def stages_line(stages: list[StageView]) -> Line:
 
 
 def property_line(
-    text: str, color: tuple[float, ...], alpha: float, indicator: Optional[Indicator]
+    text: str, color: tuple[float, ...], alpha: float, indicator: Indicator | None
 ) -> Line:
     return Line(
         text, color, alpha,

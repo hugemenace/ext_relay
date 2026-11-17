@@ -17,8 +17,6 @@
 # ~~~
 
 
-from typing import Optional
-
 from ...common.keymaps import Key, Mode, Binding, Modifiers
 
 
@@ -28,7 +26,7 @@ MODES = (
 )
 
 
-def menu_binding(label: str, menu: str, keymap: str, key: Key, modifiers: Optional[Modifiers] = None) -> Binding:
+def menu_binding(label: str, menu: str, keymap: str, key: Key, modifiers: Modifiers | None = None) -> Binding:
     return Binding(label, "wm.relay_call_menu", keymap, key, modifiers=modifiers or {}, properties={"name": menu})
 
 

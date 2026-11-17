@@ -83,7 +83,7 @@ def curve(name: str, points: Sequence[Vector3]) -> Object:
     spline = data.splines.new("POLY")
     spline.points.add(len(points) - 1)
 
-    for point, location in zip(spline.points, points):
+    for point, location in zip(spline.points, points, strict=True):
         point.co = (*location, 1.0)
 
     obj = bpy.data.objects.new(name, data)

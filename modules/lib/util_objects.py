@@ -20,14 +20,14 @@
 import bpy
 
 from mathutils import Matrix
+from typing import Any, cast
 from collections.abc import Iterator
-from typing import Any, Optional, cast
 from bpy.types import Context, Modifier, NodesModifier, NodeTreeInterfaceSocket, LayerObjects, Object, SceneObjects
 
 from ...common.node_groups import find_node_input
 
 
-UtilSnapshot = tuple[Object, Optional[Object], Matrix, dict[str, Any]]
+UtilSnapshot = tuple[Object, Object | None, Matrix, dict[str, Any]]
 
 
 def _layer_objects(context: Context) -> LayerObjects:
@@ -107,7 +107,7 @@ def driver_objects(obj: Object) -> Iterator[Object]:
                     yield cast(Object, target.id)
 
 
-def referenced_objects(obj: Object) -> Iterator[Optional[Object]]:
+def referenced_objects(obj: Object) -> Iterator[Object | None]:
     yield obj.parent
 
     for mod in obj.modifiers:

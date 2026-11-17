@@ -19,7 +19,6 @@
 
 import bpy
 
-from typing import Optional
 from bpy.types import Context
 
 from . import overlay
@@ -27,7 +26,7 @@ from .base_modal_operator_protocol import MixinBase
 
 
 class OverlayMixin(MixinBase):
-    def _tag_redraw_viewports(self, context: Optional[Context] = None) -> None:
+    def _tag_redraw_viewports(self, context: Context | None = None) -> None:
         if context is not None and context.area is not None and context.area.type == "VIEW_3D":
             context.area.tag_redraw()
 
@@ -47,7 +46,7 @@ class OverlayMixin(MixinBase):
 
         return overlay.Status(mode, recall_name, self.navigation_active, self.SUPPORTS_RECALL)
 
-    def _recall_status_name(self) -> Optional[str]:
+    def _recall_status_name(self) -> str | None:
         return self.recall_modifier.name if self.recall_modifier is not None else None
 
     def _stage_views(self) -> list[overlay.StageView]:

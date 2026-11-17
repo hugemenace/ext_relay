@@ -17,8 +17,8 @@
 # ~~~
 
 
+from typing import Any
 from collections.abc import Sequence
-from typing import Any, Optional, Union
 
 from .property import Property, Stages, VisibleWhen
 from .property_helpers import Formatter, StepHook, format_noop, step_hook_options_list
@@ -26,21 +26,21 @@ from .property_helpers import Formatter, StepHook, format_noop, step_hook_option
 
 # The constructor calls `len()` on the options and tests them for truth before copying them, so
 # a lazy iterable does not work. Options must be a dict or a sequence of label and value pairs.
-Options = Union[dict[str, Any], Sequence[tuple[str, Any]]]
+Options = dict[str, Any] | Sequence[tuple[str, Any]]
 
 
 class OptionsList(Property):
     def __init__(
         self, name: str, options: Options,
         default: int = 0,
-        description: Optional[str] = None,
+        description: str | None = None,
         ui_formatter: Formatter = format_noop,
         step_hook: StepHook = step_hook_options_list,
-        visible_when: Optional[VisibleWhen] = None,
+        visible_when: VisibleWhen | None = None,
         stage: Stages = None,
         retain_when_hidden: bool = False,
         show_options: bool = True,
-        shortcut: Optional[str] = None,
+        shortcut: str | None = None,
     ) -> None:
         if not options:
             raise ValueError("OptionsList requires at least one option")

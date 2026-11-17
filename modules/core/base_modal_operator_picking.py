@@ -17,8 +17,8 @@
 # ~~~
 
 
+from typing import Any
 from mathutils import Vector
-from typing import Any, Optional
 from bpy.types import Context, Event, Object
 
 from ..config import theme as theme_config
@@ -44,7 +44,7 @@ class PickingMixin(MixinBase):
     def _pick_coord(self, event: Event) -> tuple[float, float]:
         return unwrap_grab_coord(self.navigation_region, (event.mouse_region_x, event.mouse_region_y))
 
-    def _pick_at(self, event: Event) -> Optional[tuple[str, Any]]:
+    def _pick_at(self, event: Event) -> tuple[str, Any] | None:
         if self.pick_mesh is None:
             return None
 

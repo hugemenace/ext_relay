@@ -193,7 +193,7 @@ class MESH_OT_relay_set_quad_size(AdjustOperator):
         coordinates = {}
 
         for quad in self.quads:
-            for index, corner in zip(quad.indices, self._current_corners(quad)):
+            for index, corner in zip(quad.indices, self._current_corners(quad), strict=False):
                 coordinates[index] = to_local @ corner
 
         write_vertex_coordinates(self.obj, coordinates)

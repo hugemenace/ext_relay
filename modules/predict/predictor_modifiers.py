@@ -38,13 +38,11 @@ class ModifierPredictor(PredictorBase):
             return
 
         depsgraph = context.evaluated_depsgraph_get()
-        smoothed = [has_smooth_by_angle(obj) for obj in selected]
+        objects_smoothed = list(zip(selected, [has_smooth_by_angle(obj) for obj in selected], strict=True))
 
-        if any(not smooth and _has_faces(obj, depsgraph) for obj, smooth in zip(selected, smoothed)):
+        if any(not smooth and _has_faces(obj, depsgraph) for obj, smooth in objects_smoothed):
             self._store_tokens([MODIFIERS.SMOOTH_BY_ANGLE_MISSING])
-        if any(
-            smooth and not has_modifier(obj, is_weighted_normal_modifier) for obj, smooth in zip(selected, smoothed)
-        ):
+        if any(smooth and not has_modifier(obj, is_weighted_normal_modifier) for obj, smooth in objects_smoothed):
             self._store_tokens([MODIFIERS.WEIGHTED_NORMAL_MISSING])
 
 

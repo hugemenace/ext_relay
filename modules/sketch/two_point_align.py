@@ -17,7 +17,6 @@
 # ~~~
 
 
-from typing import Optional
 from bpy.types import Context
 from mathutils import Matrix, Quaternion, Vector
 
@@ -99,7 +98,7 @@ class OBJECT_OT_relay_two_point_align(PickAlignOperator):
         return aligned_matrix(
             self.original_matrix, start.lerp(end, self._resolved_factor()), self._resolve_rotation())
 
-    def _resolve_rotation(self) -> Optional[Quaternion]:
+    def _resolve_rotation(self) -> Quaternion | None:
         normal = self._aligned_normal()
 
         if normal is None:
@@ -111,7 +110,7 @@ class OBJECT_OT_relay_two_point_align(PickAlignOperator):
 
     # The two normals are averaged, so two edges on opposite sides of a cube's top face give
     # the same normal as the face. Opposite normals cancel out, and then no normal is used.
-    def _aligned_normal(self) -> Optional[Vector]:
+    def _aligned_normal(self) -> Vector | None:
         if not self._get_property_value("align_rotation"):
             return None
 
@@ -130,7 +129,7 @@ class OBJECT_OT_relay_two_point_align(PickAlignOperator):
 
         return summed.normalized()
 
-    def _picked_span(self) -> Optional[tuple[Vector, Vector]]:
+    def _picked_span(self) -> tuple[Vector, Vector] | None:
         if not self._has_every_pick():
             return None
 

@@ -17,7 +17,7 @@
 # ~~~
 
 
-from typing import Any, Optional
+from typing import Any
 from mathutils import Matrix, Vector
 from bpy.types import Context, Event
 from bmesh.types import BMEdge, BMVert
@@ -159,13 +159,13 @@ class OBJECT_OT_relay_draw_shape(BaseModalOperator):
         self.plane = self._invoke_plane(context)
         self.picked_edges: list[BMEdge] = []
         self.picked_verts: list[BMVert] = []
-        self.grid: Optional[Grid] = None
+        self.grid: Grid | None = None
         self.expand_reach = 0
         self.sketch = EMPTY_SKETCH
         self.sketch_history: list[Sketch] = []
         self.resolved = EMPTY_ARRANGEMENT
-        self.hover_point: Optional[Vector] = None
-        self.origin_point: Optional[Vector] = None
+        self.hover_point: Vector | None = None
+        self.origin_point: Vector | None = None
 
         if self.free_grid:
             self._narrow_to_free_grid()
@@ -193,7 +193,7 @@ class OBJECT_OT_relay_draw_shape(BaseModalOperator):
 
     # A face has no two points to calibrate against, and picking returns a face whenever the cursor is
     # away from an edge. Faces are ignored, so a click away from an edge keeps the current calibration.
-    def _calibration_hit(self, event: Event) -> Optional[tuple[str, Any]]:
+    def _calibration_hit(self, event: Event) -> tuple[str, Any] | None:
         hit = self._pick_at(event)
 
         if hit is None or hit[0] == "FACE":
@@ -321,7 +321,7 @@ class OBJECT_OT_relay_draw_shape(BaseModalOperator):
 
         self.hover_point = None
 
-    def _grid_point_at(self, event: Event) -> Optional[Vector]:
+    def _grid_point_at(self, event: Event) -> Vector | None:
         hit = self._plane_point_at(event)
 
         if hit is None or self.grid is None:
@@ -329,14 +329,14 @@ class OBJECT_OT_relay_draw_shape(BaseModalOperator):
 
         return snap_to_grid(self.grid, hit)
 
-    def _plane_point_at(self, event: Event) -> Optional[Vector]:
+    def _plane_point_at(self, event: Event) -> Vector | None:
         origin, direction = mouse_ray(self.navigation_region, self.navigation_region_3d, self._pick_coord(event))
 
         return ray_plane_intersection(self.plane, origin, direction)
 
     # While a shape is unfinished, the cursor can go past the edge of the grid. The grid grows to reach the cursor, and
     # a placed point keeps that growth. If the cursor moves back inside without placing a point, the grid shrinks again.
-    def _reach_grid_point(self, event: Event) -> Optional[Vector]:
+    def _reach_grid_point(self, event: Event) -> Vector | None:
         hit = self._plane_point_at(event)
 
         if hit is None:
@@ -423,7 +423,7 @@ class OBJECT_OT_relay_draw_shape(BaseModalOperator):
 
         self._refresh_state()
 
-    def _calibration_geometry(self) -> Optional[tuple[tuple[Vector, Vector], list[Vector]]]:
+    def _calibration_geometry(self) -> tuple[tuple[Vector, Vector], list[Vector]] | None:
         matrix = self.pick_object.matrix_world
 
         if self.picked_edges:
@@ -439,10 +439,10 @@ class OBJECT_OT_relay_draw_shape(BaseModalOperator):
 
         return None
 
-    def _resolve_grid(self) -> Optional[Grid]:
+    def _resolve_grid(self) -> Grid | None:
         return self._build_grid(int(self._get_property_value("expand")) + self.expand_reach)
 
-    def _build_grid(self, expand: int) -> Optional[Grid]:
+    def _build_grid(self, expand: int) -> Grid | None:
         if self.free_grid:
             return grid_from_plane(self.plane, self._get_property_value("size"), self._sizing(), expand)
 

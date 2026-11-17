@@ -20,8 +20,8 @@
 import bpy
 import random
 
+from typing import NamedTuple, cast
 from mathutils import Color, Matrix, Vector
-from typing import NamedTuple, Optional, cast
 from collections.abc import Mapping, Sequence
 from bpy.types import AreaLight, Collection, DampedTrackConstraint, Object
 
@@ -141,7 +141,7 @@ def roll_elevation(layout: LightLayout, generator: random.Random) -> float:
 
 # A held pose keeps its position through the roll, so a frozen light does not move.
 # Only its power is rolled again, because freezing a light only holds its position.
-def roll_pose(layout: LightLayout, held: Optional[LightPose], generator: random.Random) -> LightPose:
+def roll_pose(layout: LightLayout, held: LightPose | None, generator: random.Random) -> LightPose:
     power_jitter = light_rig_config.POWER_JITTER
     power = generator.uniform(-power_jitter, power_jitter)
 
@@ -160,7 +160,7 @@ def roll_pose(layout: LightLayout, held: Optional[LightPose], generator: random.
 # Poses are rolled once and then kept, so the settings are offsets from a fixed arrangement instead
 # of inputs to the roll. This keeps the lights from jumping around every time a setting changes.
 def roll_poses(
-    layouts: Sequence[LightLayout], held: Optional[Mapping[LightLayout, LightPose]] = None,
+    layouts: Sequence[LightLayout], held: Mapping[LightLayout, LightPose] | None = None,
 ) -> list[LightPose]:
     generator = random.Random()
     poses = held or {}
@@ -183,7 +183,7 @@ def rig_placements(
 ) -> list[LightPlacement]:
     placements = []
 
-    for layout, pose in zip(layouts, poses):
+    for layout, pose in zip(layouts, poses, strict=False):
         offset = orbit_offset(
             pose.azimuth,
             pose_elevation(layout, pose, elevation, rim_height),
@@ -202,5 +202,5 @@ def key_only_placements(
 ) -> list[LightPlacement]:
     return [
         placement if layout is light_rig_config.KEY_LAYOUT else placement._replace(energy=0.0)
-        for layout, placement in zip(layouts, placements)
+        for layout, placement in zip(layouts, placements, strict=False)
     ]

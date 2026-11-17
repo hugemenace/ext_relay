@@ -17,8 +17,6 @@
 # ~~~
 
 
-from typing import Optional
-
 from ...common import units
 from .property import Property, Stages, VisibleWhen
 from ..config import typed_input as typed_input_config
@@ -30,18 +28,18 @@ class Numeric(Property):
         self, name: str, default: float,
         step: float = 0.1,
         fine_step: float = 0.05,
-        min: Optional[float] = None,
-        max: Optional[float] = None,
+        min: float | None = None,
+        max: float | None = None,
         wrap: bool = False,
         mouse_stepped: bool = False,
         mouse_sensitivity_scalar: float = 1.0,
         integer: bool = False,
         input_scale: float = 1.0,
-        unit: Optional[str] = None,
-        description: Optional[str] = None,
-        ui_formatter: Optional[Formatter] = None,
+        unit: str | None = None,
+        description: str | None = None,
+        ui_formatter: Formatter | None = None,
         step_hook: StepHook = step_hook_numeric,
-        visible_when: Optional[VisibleWhen] = None,
+        visible_when: VisibleWhen | None = None,
         stage: Stages = None,
         retain_when_hidden: bool = False,
     ) -> None:
@@ -95,7 +93,7 @@ class Numeric(Property):
         if typed is not None:
             self.value = self._clamp(typed)
 
-    def _parse_typed_input(self, text: str) -> Optional[float]:
+    def _parse_typed_input(self, text: str) -> float | None:
         # A lone ".", "-" or "-." is the start of a number, not a mistake, so it is read as the value
         # it is leading to. Only real errors, such as a second decimal point, are shown as invalid.
         text = typed_input_config.HALF_TYPED_COMPLETIONS.get(text, text)

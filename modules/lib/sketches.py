@@ -17,8 +17,8 @@
 # ~~~
 
 
+from typing import NamedTuple
 from mathutils import Matrix, Vector
-from typing import NamedTuple, Optional
 
 from ..config import sketch as sketch_config
 from ...common.arrangements import Arrangement, loop_pairs, resolve_arrangement
@@ -43,7 +43,7 @@ def points_coincide(first: Vector, second: Vector, cell: float) -> bool:
     return (first - second).length_squared <= (cell * sketch_config.MERGE_TOLERANCE_FRACTION) ** 2
 
 
-def sketch_point_index(sketch: Sketch, point: Vector, cell: float) -> Optional[int]:
+def sketch_point_index(sketch: Sketch, point: Vector, cell: float) -> int | None:
     for index, existing in enumerate(sketch.points):
         if points_coincide(existing, point, cell):
             return index
@@ -138,7 +138,7 @@ def sketch_with_point(sketch: Sketch, point: Vector, cell: float) -> tuple[Sketc
 
 # The two clicks are opposite corners, and the grid axes give the other two. If the clicks
 # share a row or a column, the quad would have no area, so no corners are returned.
-def quad_corners(start: Vector, end: Vector, cell: float, axes: tuple[Vector, Vector]) -> Optional[tuple[Vector, ...]]:
+def quad_corners(start: Vector, end: Vector, cell: float, axes: tuple[Vector, Vector]) -> tuple[Vector, ...] | None:
     tolerance = (cell * sketch_config.MERGE_TOLERANCE_FRACTION) ** 2
     span = end - start
     along = axes[0] * span.dot(axes[0])

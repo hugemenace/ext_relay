@@ -20,7 +20,7 @@
 import os
 import bpy
 
-from typing import Optional, cast
+from typing import cast
 from bpy.types import NodesModifier, NodeTree, Object
 
 from ..config import node_groups as node_groups_config
@@ -28,7 +28,7 @@ from ..config import node_groups as node_groups_config
 
 # A user's node group can have the same name as one of Relay's, so
 # Relay's groups are found by their asset tag instead of by name.
-def find_loaded_group(name: str) -> Optional[NodeTree]:
+def find_loaded_group(name: str) -> NodeTree | None:
     for group in bpy.data.node_groups:
         tag = group.get(node_groups_config.ASSET_KEY)
 

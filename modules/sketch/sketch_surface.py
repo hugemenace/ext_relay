@@ -19,10 +19,10 @@
 
 import bpy
 
+from typing import Any
 from math import radians
 from mathutils import Vector
 from bpy.types import Context, Event
-from typing import Any, Optional, Union
 from bmesh.types import BMEdge, BMFace, BMVert
 
 from ..lib.operators import describe
@@ -92,9 +92,9 @@ class VIEW3D_OT_relay_sketch_surface(BaseModalOperator):
 
     def _on_invoke(self, context: Context) -> None:
         self.pick_kind = "NONE"
-        self.picked_element: Optional[Union[BMFace, BMEdge]] = None
+        self.picked_element: BMFace | BMEdge | None = None
         self.picked_verts: list[BMVert] = []
-        self.plane: Optional[Plane] = None
+        self.plane: Plane | None = None
 
         self._set_property_default("view_align", self.view_align)
 
@@ -150,7 +150,7 @@ class VIEW3D_OT_relay_sketch_surface(BaseModalOperator):
     def _on_property_change(self, context: Context, changed: set[str]) -> None:
         self.plane = self._resolve_plane()
 
-    def _base_plane(self) -> Optional[Plane]:
+    def _base_plane(self) -> Plane | None:
         if self.pick_kind == "FACE":
             assert isinstance(self.picked_element, BMFace)
 
@@ -169,7 +169,7 @@ class VIEW3D_OT_relay_sketch_surface(BaseModalOperator):
 
         return None
 
-    def _resolve_plane(self) -> Optional[Plane]:
+    def _resolve_plane(self) -> Plane | None:
         plane = self._base_plane()
 
         if plane is None:

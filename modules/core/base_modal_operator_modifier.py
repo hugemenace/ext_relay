@@ -19,7 +19,7 @@
 
 import enum
 
-from typing import Any, Optional
+from typing import Any
 from bpy.types import bpy_prop_array
 from bpy.types import Mesh, Modifier, NodesModifier, Object
 
@@ -37,7 +37,7 @@ class ModifierKind(enum.Enum):
 class ModifierFieldsMixin(MixinBase):
     # For a native modifier, `MODIFIER_FIELDS` already holds attribute names. For a Geometry Nodes
     # modifier it holds socket names, which are mapped to socket identifiers once the node group exists.
-    def _resolve_modifier_fields(self, modifier: Optional[NodesModifier]) -> None:
+    def _resolve_modifier_fields(self, modifier: NodesModifier | None) -> None:
         if self.MODIFIER_KIND == ModifierKind.NODES:
             assert modifier is not None
             assert modifier.node_group is not None

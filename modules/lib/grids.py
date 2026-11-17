@@ -19,7 +19,7 @@
 
 from math import ceil
 from bpy.types import Region
-from typing import NamedTuple, Optional, cast
+from typing import NamedTuple, cast
 from mathutils import Matrix, Quaternion, Vector
 
 from ...common.drawing import draw_lines
@@ -61,7 +61,7 @@ def grid_from_bounds(
     points: list[Vector],
     sizing: Sizing,
     expand: int,
-) -> Optional[Grid]:
+) -> Grid | None:
     start = project_onto_plane(plane, span[0])
     end = project_onto_plane(plane, span[1])
     direction = end - start
@@ -138,7 +138,7 @@ def sizing_degenerate(sizing: Sizing) -> bool:
     return sizing.divisions < 1
 
 
-def grid_from_plane(plane: Plane, size: float, sizing: Sizing, expand: int) -> Optional[Grid]:
+def grid_from_plane(plane: Plane, size: float, sizing: Sizing, expand: int) -> Grid | None:
     if size < DEGENERATE_EPSILON or sizing_degenerate(sizing):
         return None
 
@@ -170,7 +170,7 @@ def grid_rotation(grid: Grid) -> Quaternion:
     return basis.to_quaternion().normalized()
 
 
-def snap_to_grid(grid: Grid, point: Vector) -> Optional[Vector]:
+def snap_to_grid(grid: Grid, point: Vector) -> Vector | None:
     offset = point - grid.origin
     along = nearest_grid_line(grid.cell, grid.cell_counts[0], offset.dot(grid.tangent))
     across = nearest_grid_line(grid.cell, grid.cell_counts[1], offset.dot(grid.bitangent))
@@ -181,7 +181,7 @@ def snap_to_grid(grid: Grid, point: Vector) -> Optional[Vector]:
     return grid.origin + grid.tangent * along + grid.bitangent * across
 
 
-def nearest_grid_line(cell: float, count: int, distance: float) -> Optional[float]:
+def nearest_grid_line(cell: float, count: int, distance: float) -> float | None:
     extent = cell * count / 2
     index = round((distance + extent) / cell)
 

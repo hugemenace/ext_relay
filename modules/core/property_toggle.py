@@ -17,8 +17,6 @@
 # ~~~
 
 
-from typing import Optional
-
 from .property import Property, Stages, VisibleWhen
 from .property_helpers import Formatter, StepHook, format_toggle, step_hook_toggle
 
@@ -26,13 +24,13 @@ from .property_helpers import Formatter, StepHook, format_toggle, step_hook_togg
 class Toggle(Property):
     def __init__(
         self, name: str, default: bool,
-        description: Optional[str] = None,
+        description: str | None = None,
         ui_formatter: Formatter = format_toggle,
         step_hook: StepHook = step_hook_toggle,
-        visible_when: Optional[VisibleWhen] = None,
+        visible_when: VisibleWhen | None = None,
         stage: Stages = None,
         retain_when_hidden: bool = False,
-        shortcut: Optional[str] = None,
+        shortcut: str | None = None,
     ) -> None:
         super().__init__(
             name, default, description=description, ui_formatter=ui_formatter,

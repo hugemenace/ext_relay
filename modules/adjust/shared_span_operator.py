@@ -17,8 +17,8 @@
 # ~~~
 
 
+from typing import NamedTuple
 from collections.abc import Sequence
-from typing import NamedTuple, Optional
 from bpy.types import Context, Event, Object
 from mathutils import Matrix, Quaternion, Vector
 
@@ -116,7 +116,7 @@ class SpanOperator(AdjustOperator):
 
         return super().invoke(context, event)
 
-    def _resolve_pairs(self, obj: Object) -> Optional[list[tuple[int, int]]]:
+    def _resolve_pairs(self, obj: Object) -> list[tuple[int, int]] | None:
         raise NotImplementedError
 
     def _on_invoke(self, context: Context) -> None:

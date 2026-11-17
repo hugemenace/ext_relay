@@ -17,7 +17,6 @@
 # ~~~
 
 
-from typing import Optional
 from bpy.types import Context, Object
 
 from ..lib.audits import audit_objects
@@ -54,5 +53,5 @@ class MeshAuditMixin(MixinBase):
 
         return [obj for obj in ctx_selected_objects(context) if obj.type == "MESH"]
 
-    def _mesh_audit_warnings(self) -> Optional[list[str]]:
+    def _mesh_audit_warnings(self) -> list[str] | None:
         return getattr(self, "mesh_audit_issues", None)

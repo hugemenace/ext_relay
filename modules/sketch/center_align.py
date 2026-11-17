@@ -17,7 +17,6 @@
 # ~~~
 
 
-from typing import Optional
 from mathutils import Matrix, Quaternion
 
 from ..lib.operators import describe
@@ -55,12 +54,12 @@ class OBJECT_OT_relay_center_align(PickAlignOperator):
 
     # A picked face can be degenerate, with no usable normal but still a centre.
     # The object is then still moved to the centre, and keeps its own rotation.
-    def _resolve_rotation(self) -> Optional[Quaternion]:
+    def _resolve_rotation(self) -> Quaternion | None:
         plane = self._picked_plane()
 
         return plane_rotation(plane) if plane is not None else None
 
-    def _picked_plane(self) -> Optional[Plane]:
+    def _picked_plane(self) -> Plane | None:
         if not self._has_every_pick() or not self._get_property_value("align_rotation"):
             return None
 

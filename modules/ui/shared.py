@@ -17,7 +17,7 @@
 # ~~~
 
 
-from typing import Union, Optional, NamedTuple
+from typing import NamedTuple
 from bpy.types import Context, UILayout, OperatorProperties
 
 from ...common.host import Icon
@@ -39,9 +39,9 @@ class SelectMode(NamedTuple):
 
 SEPARATOR = None
 
-DrawableItem = Optional[Union[str, Submenu]]
-MenuItem = Union[DrawableItem, SelectMode]
-MenuItems = Union[tuple[MenuItem, ...], dict[str, tuple[MenuItem, ...]]]
+DrawableItem = str | Submenu | None
+MenuItem = DrawableItem | SelectMode
+MenuItems = tuple[MenuItem, ...] | dict[str, tuple[MenuItem, ...]]
 
 
 def by_mode(
@@ -51,7 +51,7 @@ def by_mode(
     return {"OBJECT": object_mode, "EDIT_MESH": edit_mesh}
 
 
-def in_select_mode(sequences: Union[str, tuple[str, ...]], *items: MenuItem) -> SelectMode:
+def in_select_mode(sequences: str | tuple[str, ...], *items: MenuItem) -> SelectMode:
     return SelectMode((sequences,) if isinstance(sequences, str) else sequences, items)
 
 

@@ -17,8 +17,8 @@
 # ~~~
 
 
+from typing import Any
 from bpy.types import Context
-from typing import Any, Optional
 
 from ..config import modal as modal_config
 from ..lib.operators import assign_shortcuts
@@ -42,12 +42,12 @@ class PropertyStateMixin(MixinBase):
     def _selectable_property_keys(self) -> list[str]:
         return [key for key in self._visible_property_keys() if not self.properties_state[key].is_static()]
 
-    def _initial_active_property_key(self) -> Optional[str]:
+    def _initial_active_property_key(self) -> str | None:
         return self._preferred_property_key(self._selectable_property_keys())
 
     # An operator can remove properties during `invoke`, including the active one, so
     # the preferred keys are checked again each time the active property is retargeted.
-    def _preferred_property_key(self, selectable: list[str]) -> Optional[str]:
+    def _preferred_property_key(self, selectable: list[str]) -> str | None:
         default = self.DEFAULT_ACTIVE_PROPERTY
         preferences = default if isinstance(default, (list, tuple)) else (default,)
 
@@ -66,7 +66,7 @@ class PropertyStateMixin(MixinBase):
             )
             self.mouse_step_accumulator = 0.0
 
-    def _same_label_property_key(self, selectable: list[str]) -> Optional[str]:
+    def _same_label_property_key(self, selectable: list[str]) -> str | None:
         active = self.active_property_key
 
         if active is None or active not in self.properties_state:

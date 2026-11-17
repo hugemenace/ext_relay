@@ -19,26 +19,26 @@
 
 import copy
 
+from typing import Any
 from collections.abc import Callable
-from typing import Any, Optional, Union
 
 from .property_helpers import Formatter, StepHook, step_hook_noop
 
 
 VisibleWhen = Callable[[dict[str, Any]], bool]
-Stages = Optional[Union[str, list[str], tuple[str, ...]]]
+Stages = str | list[str] | tuple[str, ...] | None
 
 
 class Property:
     def __init__(
         self, name: str, default: Any,
-        description: Optional[str] = None,
+        description: str | None = None,
         ui_formatter: Formatter = str,
         step_hook: StepHook = step_hook_noop,
-        visible_when: Optional[VisibleWhen] = None,
+        visible_when: VisibleWhen | None = None,
         stage: Stages = None,
         retain_when_hidden: bool = False,
-        shortcut: Optional[str] = None,
+        shortcut: str | None = None,
     ) -> None:
         self.name = name
         self.default = default
@@ -63,7 +63,7 @@ class Property:
     def reset(self) -> None:
         self.value = self.default
 
-    def visible(self, values: dict[str, Any], stage: Optional[str]) -> bool:
+    def visible(self, values: dict[str, Any], stage: str | None) -> bool:
         if self.stages and stage not in self.stages:
             return False
 

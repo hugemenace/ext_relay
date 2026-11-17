@@ -17,7 +17,7 @@
 # ~~~
 
 
-from typing import Any, Optional, cast
+from typing import Any, cast
 from bpy.types import Context, Event, Modifier, Object
 
 from .recall import operator_matches_modifier
@@ -32,7 +32,7 @@ class RecallMixin(MixinBase):
         return {}
 
     # An operator that recalls something other than a modifier overrides these checks.
-    def _recall_invoke_guard(self, context: Context, event: Event) -> Optional[OperatorResult]:
+    def _recall_invoke_guard(self, context: Context, event: Event) -> OperatorResult | None:
         if not ctx_is_object_mode(context):
             self.report({"WARNING"}, "Recall can only be run in object mode")
 
@@ -53,8 +53,8 @@ class RecallMixin(MixinBase):
 
         return None
 
-    def _resolve_recalled_modifier(self, obj: Object) -> Optional[Modifier]:
-        modifier = cast(Optional[Modifier], obj.modifiers.get(self.modifier_name))
+    def _resolve_recalled_modifier(self, obj: Object) -> Modifier | None:
+        modifier = cast(Modifier | None, obj.modifiers.get(self.modifier_name))
 
         if modifier is None or not operator_matches_modifier(self, modifier, self._recall_properties()):
             return None

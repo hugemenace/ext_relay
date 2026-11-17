@@ -17,9 +17,9 @@
 # ~~~
 
 
+from typing import cast
 from math import radians
 from bpy.types import Context
-from typing import Optional, cast
 from mathutils import Matrix, Quaternion, Vector
 
 from ..lib.operators import describe
@@ -69,7 +69,7 @@ class OBJECT_OT_relay_three_point_align(PickAlignOperator):
 
     DEFAULT_ACTIVE_PROPERTY = ("offset", "center")
 
-    def _picked_points(self) -> Optional[tuple[Vector, Vector, Vector]]:
+    def _picked_points(self) -> tuple[Vector, Vector, Vector] | None:
         if not self._has_every_pick():
             return None
 
@@ -77,7 +77,7 @@ class OBJECT_OT_relay_three_point_align(PickAlignOperator):
 
         return (first, second, third)
 
-    def _picked_plane(self) -> Optional[Plane]:
+    def _picked_plane(self) -> Plane | None:
         points = self._picked_points()
 
         if points is None:
@@ -85,7 +85,7 @@ class OBJECT_OT_relay_three_point_align(PickAlignOperator):
 
         return plane_from_three_points(*points, self._view_direction())
 
-    def _picked_circle(self) -> Optional[tuple[Vector, float]]:
+    def _picked_circle(self) -> tuple[Vector, float] | None:
         points = self._picked_points()
 
         if points is None or self._get_property_value("center") != "CIRCUMCENTER":
@@ -120,7 +120,7 @@ class OBJECT_OT_relay_three_point_align(PickAlignOperator):
         return circle_point(
             center, tangent, plane.normal, self._get_property_value("offset"), self._get_property_value("angle"))
 
-    def _resolve_rotation(self, plane: Plane) -> Optional[Quaternion]:
+    def _resolve_rotation(self, plane: Plane) -> Quaternion | None:
         if not self._get_property_value("align_rotation"):
             return None
 

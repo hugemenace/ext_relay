@@ -21,7 +21,7 @@ import bpy
 import traceback
 
 from bpy.types import Context, Event
-from typing import TYPE_CHECKING, Any, Optional
+from typing import TYPE_CHECKING, Any
 
 from ..config.modal import ModifierKey
 from ..config import modal as modal_config
@@ -179,7 +179,7 @@ class BaseModalOperator(
     # While navigation is on, every event moves the view instead of changing the properties, so
     # the fine step and mouse drag states are reset instead of following Shift and Ctrl. Escape
     # is passed on, so that it still cancels the operator without leaving navigation first.
-    def _handle_navigation_events(self, context: Context, event: Event) -> Optional[OperatorResult]:
+    def _handle_navigation_events(self, context: Context, event: Event) -> OperatorResult | None:
         if self._handle_navigation_toggle(event):
             self.mouse_drag_active = False
             self.fine_step_enabled = False
@@ -200,7 +200,7 @@ class BaseModalOperator(
 
     # Shift and Ctrl are held down instead of pressed, so their state is read from every
     # event instead of being matched as a key binding. This never consumes the event.
-    def _sync_modifier_keys(self, context: Context, event: Event) -> Optional[OperatorResult]:
+    def _sync_modifier_keys(self, context: Context, event: Event) -> OperatorResult | None:
         if event.shift != self.fine_step_enabled:
             self.fine_step_enabled = event.shift
             self._tag_redraw_viewports(context)
@@ -213,7 +213,7 @@ class BaseModalOperator(
 
         return None
 
-    def _handle_lifecycle_events(self, context: Context, event: Event) -> Optional[OperatorResult]:
+    def _handle_lifecycle_events(self, context: Context, event: Event) -> OperatorResult | None:
         finish_keys = modal_config.FINISH_KEYS_REDUCED if self.CURSOR_PICKING else modal_config.FINISH_KEYS
 
         if event_matches(event, finish_keys):
@@ -247,7 +247,7 @@ class BaseModalOperator(
     # This runs before typed input handles the event, so that focus keys still work while a
     # value is being typed, and a digit still reaches its property. Once a value is being
     # typed, letters go into it to name a unit, so shortcuts only run between values.
-    def _handle_focus_events(self, context: Context, event: Event) -> Optional[OperatorResult]:
+    def _handle_focus_events(self, context: Context, event: Event) -> OperatorResult | None:
         if event_matches(event, modal_config.CYCLE_NEXT_KEYS):
             self._cycle_active_property(1)
 
@@ -283,7 +283,7 @@ class BaseModalOperator(
         return None
 
     # While a value is being typed, only typing edits it, so stepping and dragging are ignored.
-    def _handle_value_events(self, context: Context, event: Event) -> Optional[OperatorResult]:
+    def _handle_value_events(self, context: Context, event: Event) -> OperatorResult | None:
         if self._typed_input_active():
             return self._handle_typed_input_edit(context, event)
 
@@ -326,7 +326,7 @@ class BaseModalOperator(
 
         return None
 
-    def _redraw(self, context: Optional[Context] = None) -> OperatorResult:
+    def _redraw(self, context: Context | None = None) -> OperatorResult:
         self._tag_redraw_viewports(context)
 
         return {"RUNNING_MODAL"}

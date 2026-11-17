@@ -21,7 +21,7 @@ import re
 
 from bpy.types import Modifier
 from collections.abc import Iterator
-from typing import Any, NamedTuple, Optional, Protocol, TypeGuard
+from typing import Any, NamedTuple, Protocol, TypeGuard
 
 from .operator_registry import OperatorRow, operator_class, registered_operators
 
@@ -43,7 +43,7 @@ class Recallable(Protocol):
     bl_idname: str
 
     @property
-    def recall_modifier_type(self) -> Optional[str]: ...
+    def recall_modifier_type(self) -> str | None: ...
 
     @classmethod
     def can_be_recalled(cls, modifier: Modifier, properties: dict[str, Any]) -> bool: ...
@@ -58,7 +58,7 @@ def recall_label(modifier_name: str, label: str) -> str:
     return f"{modifier_name} ({label})"
 
 
-def is_recallable(operator: Optional[type]) -> TypeGuard[Recallable]:
+def is_recallable(operator: type | None) -> TypeGuard[Recallable]:
     return operator is not None and getattr(operator, "recall_modifier_type", None) is not None
 
 

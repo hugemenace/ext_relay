@@ -20,7 +20,7 @@
 import bpy
 
 from functools import partial
-from typing import Any, NamedTuple, Optional
+from typing import Any, NamedTuple
 from collections.abc import Callable, Iterator
 
 from ..icons import icon_value
@@ -41,9 +41,9 @@ class OperatorRow(NamedTuple):
     label: str
     icon: Icon
     properties: dict[str, Any]
-    icon_loader: Optional[Callable[[], int]] = None
-    display_loader: Optional[Callable[[], Display]] = None
-    properties_loader: Optional[Callable[[], dict[str, Any]]] = None
+    icon_loader: Callable[[], int] | None = None
+    display_loader: Callable[[], Display] | None = None
+    properties_loader: Callable[[], dict[str, Any]] | None = None
 
     # A custom icon's ID is only assigned when its preview collection loads, after this table
     # is built, so a row stores a function that looks up the ID when the menu is drawn.
@@ -182,7 +182,7 @@ def registered_operators() -> Iterator[OperatorRow]:
     yield from OPERATORS.values()
 
 
-def operator_class(idname: str) -> Optional[type]:
+def operator_class(idname: str) -> type | None:
     space, name = idname.split(".", 1)
 
     return getattr(bpy.types, f"{space.upper()}_OT_{name}", None)

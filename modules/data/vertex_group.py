@@ -17,7 +17,7 @@
 # ~~~
 
 
-from typing import Any, Optional
+from typing import Any
 from bpy.types import Context, Event, Object
 
 from ..lib.operators import Key, describe
@@ -116,7 +116,7 @@ class MESH_OT_relay_vertex_group(BaseModalOperator):
 
         return {"FINISHED"}
 
-    def _recall_invoke_guard(self, context: Context, event: Event) -> Optional[OperatorResult]:
+    def _recall_invoke_guard(self, context: Context, event: Event) -> OperatorResult | None:
         obj = context.edit_object
         assert obj is not None
 
@@ -148,7 +148,7 @@ class MESH_OT_relay_vertex_group(BaseModalOperator):
 
         return None
 
-    def _recall_status_name(self) -> Optional[str]:
+    def _recall_status_name(self) -> str | None:
         return "Vertex Group"
 
     def _on_invoke(self, context: Context) -> None:

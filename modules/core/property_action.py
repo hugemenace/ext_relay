@@ -17,8 +17,6 @@
 # ~~~
 
 
-from typing import Optional
-
 from .property_helpers import format_noop
 from .property import Property, Stages, VisibleWhen
 
@@ -28,10 +26,10 @@ from .property import Property, Stages, VisibleWhen
 class Action(Property):
     def __init__(
         self, name: str,
-        description: Optional[str] = None,
-        visible_when: Optional[VisibleWhen] = None,
+        description: str | None = None,
+        visible_when: VisibleWhen | None = None,
         stage: Stages = None,
-        shortcut: Optional[str] = None,
+        shortcut: str | None = None,
     ) -> None:
         super().__init__(
             name, None, description=description, ui_formatter=format_noop,

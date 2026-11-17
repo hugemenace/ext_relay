@@ -257,7 +257,7 @@ class OBJECT_OT_relay_create_light_rig(BaseModalOperator):
             palette = key_preview_palette()
             placements = key_only_placements(light_rig_config.LAYOUTS, placements)
 
-        for light, color, placement in zip(self.lights, palette, placements):
+        for light, color, placement in zip(self.lights, palette, placements, strict=False):
             apply_light(light, color, placement)
 
         self.rays = self._direction_rays(rotation, palette, placements)
@@ -271,7 +271,7 @@ class OBJECT_OT_relay_create_light_rig(BaseModalOperator):
 
         return [
             (light_direction(placement.offset, rotation), color)
-            for layout, color, placement in zip(light_rig_config.LAYOUTS, palette, placements)
+            for layout, color, placement in zip(light_rig_config.LAYOUTS, palette, placements, strict=False)
             if not previewing or layout is light_rig_config.KEY_LAYOUT
         ]
 

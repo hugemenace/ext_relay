@@ -17,7 +17,7 @@
 # ~~~
 
 
-from typing import Any, Optional
+from typing import Any
 from bpy.types import Context, Event, Object
 
 from ..lib.operators import Key, describe
@@ -157,7 +157,7 @@ class MESH_OT_relay_mesh_attribute(BaseModalOperator):
 
         return {"FINISHED"}
 
-    def _resolve_recalled_attribute(self, obj: Object) -> Optional[tuple[str, str]]:
+    def _resolve_recalled_attribute(self, obj: Object) -> tuple[str, str] | None:
         attribute = get_object_mesh(obj).attributes.get(self.attribute_name)
 
         if attribute is None or attribute.data_type not in LAYER_TYPES:
@@ -170,7 +170,7 @@ class MESH_OT_relay_mesh_attribute(BaseModalOperator):
 
         return domain.sequence, attribute.data_type
 
-    def _recall_invoke_guard(self, context: Context, event: Event) -> Optional[OperatorResult]:
+    def _recall_invoke_guard(self, context: Context, event: Event) -> OperatorResult | None:
         obj = context.edit_object
         assert obj is not None
 
@@ -206,7 +206,7 @@ class MESH_OT_relay_mesh_attribute(BaseModalOperator):
 
         return None
 
-    def _recall_status_name(self) -> Optional[str]:
+    def _recall_status_name(self) -> str | None:
         return "Attribute"
 
     def _active_data_type(self) -> str:

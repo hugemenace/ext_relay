@@ -17,7 +17,6 @@
 # ~~~
 
 
-from typing import Optional
 from bpy.types import Object
 
 from ..lib.operators import describe
@@ -35,7 +34,7 @@ class MESH_OT_relay_set_vertex_distance(SpanOperator):
 
     overlay_properties = span_properties("Distance")
 
-    def _resolve_pairs(self, obj: Object) -> Optional[list[tuple[int, int]]]:
+    def _resolve_pairs(self, obj: Object) -> list[tuple[int, int]] | None:
         indices = selected_vertex_indices(obj)
 
         if len(indices) != 2:

@@ -17,7 +17,7 @@
 # ~~~
 
 
-from typing import Any, Optional
+from typing import Any
 from collections.abc import Sequence
 from bpy.types import Context, Event, Modifier, NodesModifier, Object
 
@@ -136,7 +136,7 @@ class ModifierModalOperator(BaseModalOperator):
         for modifier in self._live_modifiers():
             self._write_modifier(modifier)
 
-    def _smart_placement_index(self, obj: Object, modifier: Modifier) -> Optional[int]:
+    def _smart_placement_index(self, obj: Object, modifier: Modifier) -> int | None:
         for rule in self.SMART_PLACEMENT_RULES:
             index = rule(obj, modifier)
 

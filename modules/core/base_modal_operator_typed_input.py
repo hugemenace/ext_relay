@@ -17,7 +17,6 @@
 # ~~~
 
 
-from typing import Optional
 from bpy.types import Context, Event
 
 from .typed_input import TypedInput
@@ -72,7 +71,7 @@ class TypedInputMixin(MixinBase):
         return self.active_property_key in self.typed_inputs
 
     # A value can only start with a digit, ".", or "-", so a letter typed before then still runs its shortcut.
-    def _typed_unit_character(self, event: Event) -> Optional[str]:
+    def _typed_unit_character(self, event: Event) -> str | None:
         if event.value != "PRESS" or not self._typed_input_active():
             return None
 

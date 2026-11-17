@@ -126,7 +126,7 @@ class OBJECT_OT_relay_lattice(ModifierModalOperator):
     # A flat axis only needs one layer of points. Both the maximum and the
     # default are set to that count, so a reset cannot give the axis more points.
     def _pin_flat_resolution(self) -> None:
-        for key, flat in zip(RESOLUTION_KEYS, self.flat_axes):
+        for key, flat in zip(RESOLUTION_KEYS, self.flat_axes, strict=True):
             if flat:
                 cast(Numeric, self.properties_state[key]).max = lattice_config.FLAT_RESOLUTION
                 self._set_property_default(key, lattice_config.FLAT_RESOLUTION)
@@ -139,7 +139,7 @@ class OBJECT_OT_relay_lattice(ModifierModalOperator):
 
         return tuple(
             lattice_config.FLAT_RESOLUTION if flat else count
-            for count, flat in zip(points, self.flat_axes))
+            for count, flat in zip(points, self.flat_axes, strict=True))
 
     # Each object gets its own lattice, sized to fit it and parented to it so that the two move
     # together. The lattice is marked as a util so that the visibility and cleanup tools include it.
@@ -175,7 +175,7 @@ class OBJECT_OT_relay_lattice(ModifierModalOperator):
         self.set_resolved_value("resolution_mode", UNIFORM if len(set(resolution)) == 1 else PER_AXIS)
         self.set_resolved_value("points", resolution[0])
 
-        for key, points in zip(RESOLUTION_KEYS, resolution):
+        for key, points in zip(RESOLUTION_KEYS, resolution, strict=True):
             self.set_resolved_value(key, points)
 
         self.set_resolved_value("interpolation", lattice_interpolation(lattice)[0])
