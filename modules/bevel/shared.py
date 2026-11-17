@@ -113,16 +113,27 @@ class BevelOperator(ModifierModalOperator):
 
         return f"{name} ({kind})"
 
-    def _common_attributes(self, objects: Sequence[Object]) -> list[str]:
-        domain = self.WEIGHT_ATTRIBUTE_DOMAIN
+    # The Create menu predicts the tool if it would list a limit for the selected objects.
+    @classmethod
+    def has_shared_limit(cls, objects: Sequence[Object]) -> bool:
+        if cls._common_attributes(objects):
+            return True
+
+        return cls.VERTEX_GROUP_LIMIT and bool(cls._common_vertex_groups(objects))
+
+    @classmethod
+    def _common_attributes(cls, objects: Sequence[Object]) -> list[str]:
+        domain = cls.WEIGHT_ATTRIBUTE_DOMAIN
         prefix = attribute_config.ATTRIBUTE_PREFIX
 
-        return self._common_names(objects, lambda obj: prefixed_float_attributes(obj, domain, prefix))
+        return cls._common_names(objects, lambda obj: prefixed_float_attributes(obj, domain, prefix))
 
-    def _common_vertex_groups(self, objects: Sequence[Object]) -> list[str]:
-        return self._common_names(objects, vertex_group_names)
+    @classmethod
+    def _common_vertex_groups(cls, objects: Sequence[Object]) -> list[str]:
+        return cls._common_names(objects, vertex_group_names)
 
-    def _common_names(self, objects: Sequence[Object], names_for: Callable[[Object], list[str]]) -> list[str]:
+    @staticmethod
+    def _common_names(objects: Sequence[Object], names_for: Callable[[Object], list[str]]) -> list[str]:
         if not objects:
             return []
 

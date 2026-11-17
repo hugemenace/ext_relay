@@ -29,6 +29,15 @@ class MODIFIERS(TokenBase):
     WEIGHTED_NORMAL_MISSING = token("MODIFIERS", "WEIGHTED_NORMAL_MISSING")
 
 
+# Facts about the limits the bevel tools list, which are the
+# weight attributes and vertex groups every selected mesh has.
+class BEVEL_LIMITS(TokenBase):
+    # Every selected mesh has the same Relay vertex attribute or vertex group, so Vertex Bevel can be limited by it.
+    SHARED_VERTEX_LIMIT = token("BEVEL_LIMITS", "SHARED_VERTEX_LIMIT")
+    # Every selected mesh has the same Relay edge attribute, so Edge Bevel can be limited by it.
+    SHARED_EDGE_LIMIT = token("BEVEL_LIMITS", "SHARED_EDGE_LIMIT")
+
+
 class DATA(TokenBase):
     # A selected object's data is named differently, and Name Sync can rename it to match.
     NAME_SYNCABLE = token("DATA", "NAME_SYNCABLE")

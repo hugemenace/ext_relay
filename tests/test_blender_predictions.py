@@ -205,6 +205,41 @@ holder = bpy.data.objects.new("Holder", bpy.data.meshes["Linked", library])
 scenes.CONTEXT.scene.collection.objects.link(holder)
 capture("an object holding linked mesh data", [holder])
 
+# Each bevel tool is predicted if every selected mesh has a limit that the tool would list: a Relay vertex attribute or
+# any vertex group for Vertex Bevel, and a Relay edge attribute for Edge Bevel. A parallelogram predicts neither shape.
+PARALLELOGRAM = [(0, 0, 0), (2, 0, 0), (2.5, 1, 0), (0.5, 1, 0)]
+def limited(name, centre=(0, 0, 0), group=None, point=None, edge=None):
+    obj = quad(name, [(x + centre[0], y + centre[1], z + centre[2]) for x, y, z in PARALLELOGRAM])
+    if group is not None:
+        obj.vertex_groups.new(name=group)
+    if point is not None:
+        obj.data.attributes.new(point, "FLOAT", "POINT")
+    if edge is not None:
+        obj.data.attributes.new(edge, "FLOAT", "EDGE")
+    return obj
+LIMIT_STATES = {
+    "a parallelogram with a vertex group": lambda: [limited("Plane", group="Group")],
+    "a parallelogram with a Relay vertex attribute": lambda: [limited("Plane", point="Relay_PointAttribute")],
+    "a parallelogram with a Relay edge attribute": lambda: [limited("Plane", edge="Relay_EdgeAttribute")],
+    "a parallelogram with other attributes": lambda: [limited("Plane", point="Weight", edge="Crease")],
+    "a parallelogram with a Relay edge attribute on its points": lambda: [
+        limited("Plane", point="Relay_EdgeAttribute"),
+    ],
+    "two parallelograms sharing a vertex group": lambda: [
+        limited("Plane", group="Group"), limited("Other", (4, 0, 0), group="Group"),
+    ],
+    "two parallelograms with different vertex groups": lambda: [
+        limited("Plane", group="Group"), limited("Other", (4, 0, 0), group="Other"),
+    ],
+    "two parallelograms, one with a Relay edge attribute": lambda: [
+        limited("Plane", edge="Relay_EdgeAttribute"), limited("Other", (4, 0, 0)),
+    ],
+    "a parallelogram with a vertex group and an empty": lambda: [limited("Plane", group="Group"), empty("Empty")],
+}
+for name, build in LIMIT_STATES.items():
+    scene.fresh_scene()
+    capture(name, build())
+
 # The meshes are tested in world space, with their modifiers applied, as the boolean sees them.
 scene.fresh_scene()
 box, cutter = scene.cube("Box"), scene.cube("Cutter")
@@ -353,6 +388,15 @@ def test_each_shape_predicts_its_tools(blender: Session, tmp_path: Path) -> None
         "a copy sharing a mesh named after neither": [*CLOSED_SHAPE, SMOOTH, "Name Sync"],
         "a light renamed from its data": ["Name Sync"],
         "an object holding linked mesh data": [],
+        "a parallelogram with a vertex group": ["Solidify", "Revolve", "Vertex Bevel", SMOOTH],
+        "a parallelogram with a Relay vertex attribute": ["Solidify", "Revolve", "Vertex Bevel", SMOOTH],
+        "a parallelogram with a Relay edge attribute": ["Solidify", "Edge Bevel", "Revolve", SMOOTH],
+        "a parallelogram with other attributes": ["Solidify", "Revolve", SMOOTH],
+        "a parallelogram with a Relay edge attribute on its points": ["Solidify", "Revolve", "Vertex Bevel", SMOOTH],
+        "two parallelograms sharing a vertex group": ["Solidify", "Revolve", "Vertex Bevel", SMOOTH, "Align"],
+        "two parallelograms with different vertex groups": ["Solidify", "Revolve", SMOOTH, "Align"],
+        "two parallelograms, one with a Relay edge attribute": ["Solidify", "Revolve", SMOOTH, "Align"],
+        "a parallelogram with a vertex group and an empty": ["Align"],
         "edit mode, no vertices": [],
         "edit mode, one vertex": VERTICES,
         "edit mode, two vertices on an edge": ["Set Vertex Distance", *VERTICES],

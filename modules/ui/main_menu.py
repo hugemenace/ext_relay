@@ -35,6 +35,7 @@ from ..preferences.predictions import prediction_settings
 from ..predict.predictor_edit_mesh import EditMeshPredictor
 from ..predict.predictor_modifiers import ModifierPredictor
 from ..predict.predictor_edit_object import EditObjectPredictor
+from ..predict.predictor_bevel_limits import BevelLimitPredictor
 from ..predict.predictor_intersection import IntersectionPredictor
 from .shared import SEPARATOR, Submenu, by_mode, draw_items, draw_operator, in_select_mode
 
@@ -91,7 +92,8 @@ class RELAY_MT_main(PredictMenuBase):
     mode_config = {
         "OBJECT": {
             "predictors": [
-                ObjectPredictor(), ShapePredictor(), IntersectionPredictor(), ModifierPredictor(), NamePredictor(),
+                ObjectPredictor(), ShapePredictor(), IntersectionPredictor(), ModifierPredictor(),
+                BevelLimitPredictor(), NamePredictor(),
             ],
             "submenus": [{"idname": RELAY_MT_tools.bl_idname, "label": "Object Tools...", "draw": draw_tools}],
         },

@@ -18,8 +18,8 @@
 
 
 from ...common.host import Icon
-from .relay_tokens import DATA, MODIFIERS, EDIT_OBJECT
 from ..core.operator_registry import OPERATORS as ROWS, OperatorRow
+from .relay_tokens import DATA, MODIFIERS, EDIT_OBJECT, BEVEL_LIMITS
 from ...common.predict_tokens import MESH, EDGES, FACES, SHAPE, OBJECTS, VERTICES, SELECTION, INTERSECTION
 from ...common.predict_tables import (
     MENU_OPERATOR, TokenMatch, OperatorEntry, ModeOperators, OperatorTable, make_operator_entry,
@@ -56,8 +56,8 @@ OBJECT_OPERATORS: ModeOperators = {
     "solidify": entry("solidify", 110, [SHAPE.PLANAR_SURFACE, SHAPE.OPEN_SURFACE]),
     "revolve": entry("revolve", 90, [SHAPE.PLANAR_EDGE_CHAINS, SHAPE.PLANAR_SURFACE]),
     "path_smooth": entry("path_smooth", 80, [SHAPE.EDGE_CHAINS]),
-    "vertex_bevel": entry("vertex_bevel", 80, [SHAPE.RECTANGLE]),
-    "edge_bevel": entry("edge_bevel", 100, [SHAPE.NON_PLANAR_SURFACE]),
+    "vertex_bevel": entry("vertex_bevel", 80, [SHAPE.RECTANGLE, BEVEL_LIMITS.SHARED_VERTEX_LIMIT]),
+    "edge_bevel": entry("edge_bevel", 100, [SHAPE.NON_PLANAR_SURFACE, BEVEL_LIMITS.SHARED_EDGE_LIMIT]),
     "circular_array": entry(
         "circular_array", 90,
         [(SHAPE.NON_PLANAR_SURFACE, SELECTION.SINGLE), (SHAPE.NON_PLANAR_SURFACE, SELECTION.PAIR)],
