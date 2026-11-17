@@ -22,7 +22,7 @@ import bpy
 from mathutils import Matrix, Vector
 from bpy.types import Context, Event, Mesh
 
-from ..lib.operators import Key, describe
+from ...common.shortcuts import Key, describe
 from ..core.base_operator import BaseOperator
 from ...common.operators import OperatorResult
 from ...common.viewports import viewport_region_3d

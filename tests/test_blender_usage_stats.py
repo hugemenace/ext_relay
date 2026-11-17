@@ -21,9 +21,10 @@ from pathlib import Path
 from tooling.lib.blender_session import Session, run
 
 
-# Usage stats never start in a background Blender or from a working copy, so the script lets them start, and replaces
-# the send so that nothing leaves the machine. The second name sync has nothing to sync, so it is cancelled. Opening a
-# menu in a background Blender crashes it, so the menu operator gets a `bpy` whose `call_menu` only records the name.
+# Usage stats never start in a background Blender or from a working copy, so the script lets them
+# start, and replaces the send so that nothing leaves the machine. The second name sync has nothing
+# to sync, so it is cancelled. Opening a menu in a background Blender crashes it, so `common.menus`,
+# which the menu operator calls it from, gets a `bpy` whose `call_menu` only records the name.
 SCRIPT = """
 import bpy
 import types
@@ -36,7 +37,7 @@ usage_stats.start(scenes.addon().HOST)
 
 opened = []
 call_menu = types.SimpleNamespace(call_menu=lambda name: opened.append(name))
-scenes.addon("modules.ui.call_menu").bpy = types.SimpleNamespace(ops=types.SimpleNamespace(wm=call_menu))
+scenes.addon("common.menus").bpy = types.SimpleNamespace(types=bpy.types, ops=types.SimpleNamespace(wm=call_menu))
 
 scene.fresh_scene()
 box, other = scene.cube("Box"), scene.cube("Other")

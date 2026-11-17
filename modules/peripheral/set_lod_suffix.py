@@ -23,7 +23,7 @@ import bpy
 from typing import Any
 from bpy.types import Context
 
-from ..lib.operators import describe
+from ...common.shortcuts import describe
 from ..core.base_operator import BaseOperator
 from ...common.operators import OperatorResult
 from ...common.polling import SELECTED_OBJECTS, ctx_selected_objects, poll_with_message

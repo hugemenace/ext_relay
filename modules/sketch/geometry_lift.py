@@ -20,7 +20,7 @@
 from typing import Any
 from bpy.types import Context, Event
 
-from ..lib.operators import describe
+from ...common.shortcuts import describe
 from ..core.property_static import Static
 from ...common.meshes import lifted_geometry
 from ..config import picking as picking_config

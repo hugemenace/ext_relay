@@ -22,7 +22,7 @@ from bpy.types import Context, Event
 from typing import NamedTuple, TypeVar, cast
 from mathutils import Matrix, Quaternion, Vector
 
-from ..lib.operators import describe
+from ...common.shortcuts import describe
 from ..config import theme as theme_config
 from ..preferences.theme import theme_color
 from ...common.polling import ctx_edit_object

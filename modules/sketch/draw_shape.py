@@ -22,8 +22,8 @@ from mathutils import Matrix, Vector
 from bpy.types import Context, Event
 from bmesh.types import BMEdge, BMVert
 
-from ..lib.operators import describe
 from ...common.picking import mouse_ray
+from ...common.shortcuts import describe
 from ..core.property_toggle import Toggle
 from ..core.property_static import Static
 from ..config import theme as theme_config

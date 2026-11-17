@@ -21,7 +21,7 @@ import bpy
 
 from bpy.types import Context
 
-from ..lib.operators import describe
+from ...common.shortcuts import describe
 from ..core.base_operator import BaseOperator
 from ...common.operators import OperatorResult
 from ...common.meshes import mark_selected_edges_sharp_and_seam

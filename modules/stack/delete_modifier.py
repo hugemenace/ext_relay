@@ -23,7 +23,7 @@ from typing import Any
 from bpy.props import StringProperty
 from bpy.types import Context, Event
 
-from ..lib.operators import Key, describe
+from ...common.shortcuts import Key, describe
 from ..core.base_operator import BaseOperator
 from ...common.operators import OperatorResult
 from ...common.modifiers import remove_modifier

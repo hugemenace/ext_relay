@@ -21,7 +21,7 @@ from typing import Any
 from collections.abc import Sequence
 from bpy.types import Context, Event, Modifier, NodesModifier, Object
 
-from ..lib.operators import Key, describe
+from ...common.shortcuts import Key, describe
 from ...common.operators import OperatorResult
 from .base_modal_operator import BaseModalOperator
 from .base_modal_operator_modifier import ModifierKind

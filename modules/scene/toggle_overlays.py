@@ -19,7 +19,7 @@
 
 import bpy
 
-from ..lib.operators import describe
+from ...common.shortcuts import describe
 from .shared import ViewportToggleOperator
 
 

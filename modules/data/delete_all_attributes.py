@@ -23,7 +23,7 @@ from typing import Any
 from bpy.types import Context
 from bpy.props import EnumProperty
 
-from ..lib.operators import describe
+from ...common.shortcuts import describe
 from ..core.base_operator import BaseOperator
 from ...common.operators import OperatorResult
 from ...common.polling import SINGLE_EDIT_MESH, ctx_edit_object, poll_with_message

@@ -23,7 +23,7 @@ from bpy.types import Context, Event
 
 from ..lib.util_objects import set_util
 from ..lib.polling import SELECTED_UTILS
-from ..lib.operators import Key, describe
+from ...common.shortcuts import Key, describe
 from ..core.base_operator import BaseOperator
 from ...common.operators import OperatorResult
 from ...common.booleans import remove_boolean_modifiers_for_util

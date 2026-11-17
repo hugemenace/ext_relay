@@ -23,8 +23,8 @@ from typing import Any
 from bpy.props import StringProperty
 from bpy.types import Context, Event
 
-from ..lib.operators import Key, describe
 from ...common.meshes import get_object_mesh
+from ...common.shortcuts import Key, describe
 from ..core.base_operator import BaseOperator
 from ...common.operators import OperatorResult
 from ...common.polling import SINGLE_EDIT_MESH, ctx_edit_object, poll_with_message

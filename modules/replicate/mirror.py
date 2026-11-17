@@ -22,7 +22,7 @@ from mathutils import Vector
 from collections.abc import Sequence
 from bpy.types import Context, MirrorModifier, Modifier, Object
 
-from ..lib.operators import describe
+from ...common.shortcuts import describe
 from ..lib.gizmos import draw_axis_gizmo
 from ..core.property_toggle import Toggle
 from ..lib.indicators import indicator_radius

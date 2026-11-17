@@ -22,7 +22,7 @@ from math import radians
 from collections.abc import Sequence
 from bpy.types import Context, Modifier, NodesModifier, Object
 
-from ..lib.operators import describe
+from ...common.shortcuts import describe
 from ..core.property_static import Static
 from ..core.property_toggle import Toggle
 from ..core.property_numeric import Numeric

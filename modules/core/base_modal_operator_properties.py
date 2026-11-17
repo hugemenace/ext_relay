@@ -21,8 +21,8 @@ from typing import Any
 from bpy.types import Context
 
 from ..config import modal as modal_config
-from ..lib.operators import assign_shortcuts
 from ..preferences.modal import modal_setting
+from ...common.shortcuts import assign_shortcuts
 from .base_modal_operator_protocol import MixinBase
 
 

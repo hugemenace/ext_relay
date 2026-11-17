@@ -20,7 +20,7 @@
 from math import radians
 from bpy.types import Object, SimpleDeformModifier
 
-from ..lib.operators import describe
+from ...common.shortcuts import describe
 from ..core.property_numeric import Numeric
 from ..core.property_options_list import OptionsList
 from ...common.modifiers import add_simple_deform_modifier

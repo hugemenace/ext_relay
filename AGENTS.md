@@ -102,7 +102,7 @@ A util is a helper object that a modifier uses: a boolean cutter, a lattice, a s
   - **The operator table** names each operator set after its row in `core.operator_registry.OPERATORS`, which gives the entry its operator, label, icon and properties. Scores set the order the predictions are listed in, highest first. An entry that several shapes predict, such as Revolve, has one score, so it is listed in the same place for each. A menu is predicted with `menu_entry`, as a link to it, such as `RELAY_MT_align`, which only predictions link to.
   - **Drawing.** `RELAY_MT_main` draws each prediction from its row with `draw_operator`, as the tools submenu does, so a prediction resets the recall properties too. `prediction_row` finds the row by the operator and label the entry was built from.
 - **The keymap** opens the Create, Modify and Scene menus through `wm.relay_call_menu`, and binds Toggle Utils and Capture Utils. The bindings are in `config.keymap`, and `postload` registers them.
-- **Usage stats.** `wm.relay_call_menu` opts out of being counted and counts the menu it opens with `common.usage_stats.count_menu`. `RelayPreferences` inherits `UsageStatsPreferences`, which adds the setting to the About tab.
+- **Usage stats.** `wm.relay_call_menu`, a subclass of `common.menus.CallMenuBase`, opts out of being counted and counts the menu it opens with `common.usage_stats.count_menu`. `RelayPreferences` inherits `UsageStatsPreferences`, which adds the setting to the About tab.
 
 ### The Overlay
 

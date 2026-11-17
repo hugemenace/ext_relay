@@ -21,7 +21,7 @@ from math import radians
 from collections.abc import Sequence
 from bpy.types import Event, Object, Context, Modifier
 
-from ..lib.operators import describe
+from ...common.shortcuts import describe
 from ..core.property_toggle import Toggle
 from ..core.property_numeric import Numeric
 from ..lib.assets import add_nodes_modifier

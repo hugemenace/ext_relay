@@ -24,7 +24,7 @@ from typing import cast
 from bpy.props import BoolProperty
 from bpy.types import Context, Event, Modifier, NodesModifier, Object
 
-from ..lib.operators import Key, describe
+from ...common.shortcuts import Key, describe
 from ..core.base_operator import BaseOperator
 from ...common.operators import OperatorResult
 from ...common.objects import make_data_single_user

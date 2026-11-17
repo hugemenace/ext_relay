@@ -20,7 +20,7 @@
 from bpy.types import NodesModifier, Object
 
 from ..lib.audits import MeshAudit
-from ..lib.operators import describe
+from ...common.shortcuts import describe
 from ...common.drawing import draw_points
 from ..core.property_toggle import Toggle
 from ..config import theme as theme_config

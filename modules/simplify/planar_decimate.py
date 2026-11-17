@@ -20,7 +20,7 @@
 from math import radians
 from bpy.types import DecimateModifier, Object
 
-from ..lib.operators import describe
+from ...common.shortcuts import describe
 from ..core.property_toggle import Toggle
 from ..core.property_numeric import Numeric
 from ..core.base_modifier_modal_operator import ModifierModalOperator

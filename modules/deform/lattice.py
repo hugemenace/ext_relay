@@ -22,7 +22,7 @@ import bpy
 from typing import Any, cast
 from bpy.types import Context, Lattice, LatticeModifier, Modifier, Object
 
-from ..lib.operators import describe
+from ...common.shortcuts import describe
 from ..core.property_toggle import Toggle
 from ..core.property_numeric import Numeric
 from ..config import lattice as lattice_config

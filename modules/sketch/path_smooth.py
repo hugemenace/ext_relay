@@ -20,7 +20,7 @@
 from bpy.types import NodesModifier, Object
 
 from ..lib.audits import MeshAudit
-from ..lib.operators import describe
+from ...common.shortcuts import describe
 from ..core.property_numeric import Numeric
 from ..lib.assets import add_nodes_modifier
 from ..core.property_helpers import step_hook_prefer_even

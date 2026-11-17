@@ -22,7 +22,7 @@ import bpy
 from typing import Any
 from bpy.types import Context
 
-from ..lib.operators import describe
+from ...common.shortcuts import describe
 from ..core.base_operator import BaseOperator
 from ...common.operators import OperatorResult
 from ..lib.id_materials import get_or_create_id_material

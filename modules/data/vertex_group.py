@@ -20,9 +20,9 @@
 from typing import Any
 from bpy.types import Context, Event, Object
 
-from ..lib.operators import Key, describe
 from ..core.property_static import Static
 from ..core.property_numeric import Numeric
+from ...common.shortcuts import Key, describe
 from ...common.operators import OperatorResult
 from ...common.meshes import has_selected_elements
 from ...common.polling import SINGLE_EDIT_MESH, poll_with_message

@@ -20,10 +20,10 @@
 from typing import Any
 from bpy.types import Context, Event, Object
 
-from ..lib.operators import Key, describe
 from ..core.property_static import Static
 from ..core.property_toggle import Toggle
 from ..core.property_numeric import Numeric
+from ...common.shortcuts import Key, describe
 from ...common.operators import OperatorResult
 from ..config import attributes as attribute_config
 from ..core.property_options_list import OptionsList

@@ -19,7 +19,7 @@
 
 from bpy.types import Object, WeldModifier
 
-from ..lib.operators import describe
+from ...common.shortcuts import describe
 from ..core.property_toggle import Toggle
 from ..core.property_numeric import Numeric
 from ..core.property_options_list import OptionsList

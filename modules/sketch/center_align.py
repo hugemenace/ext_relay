@@ -19,7 +19,7 @@
 
 from mathutils import Matrix, Quaternion
 
-from ..lib.operators import describe
+from ...common.shortcuts import describe
 from ..core.property_static import Static
 from ..core.property_toggle import Toggle
 from ...common.elements import element_plane

@@ -20,7 +20,7 @@
 from bpy.types import Object, SolidifyModifier
 
 from ..lib.audits import MeshAudit
-from ..lib.operators import describe
+from ...common.shortcuts import describe
 from ..core.property_toggle import Toggle
 from ..core.property_numeric import Numeric
 from ..lib.mesh_analysis import MeshAnalysis

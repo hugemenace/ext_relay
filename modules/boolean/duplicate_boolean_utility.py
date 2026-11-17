@@ -21,8 +21,8 @@ import bpy
 
 from bpy.types import Context
 
-from ..lib.operators import describe
 from ..lib.util_objects import set_util
+from ...common.shortcuts import describe
 from ..lib.polling import SELECTED_UTILS
 from ..core.base_operator import BaseOperator
 from ...common.operators import OperatorResult

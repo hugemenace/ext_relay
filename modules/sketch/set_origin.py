@@ -23,7 +23,7 @@ from typing import Any
 from mathutils import Vector
 from bpy.types import Context, Event, Object
 
-from ..lib.operators import Key, describe
+from ...common.shortcuts import Key, describe
 from ..core.base_operator import BaseOperator
 from ...common.operators import OperatorResult
 from ...common.elements import selected_element_centers

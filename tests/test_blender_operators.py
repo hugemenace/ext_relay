@@ -398,7 +398,7 @@ for name in ("plane", "cube", "vertex"):
 # Background Blender cannot open a menu, so the module's `bpy` is replaced, and the call it makes is checked instead.
 def test_the_menu_caller_opens_the_named_menu(blender: Session, tmp_path: Path) -> None:
     body = """
-module = scenes.addon("modules.ui.call_menu")
+module = scenes.addon("common.menus")
 calls = scenes.OperatorCalls()
 module.bpy = calls
 try:

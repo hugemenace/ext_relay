@@ -21,7 +21,7 @@ from math import radians
 from bpy.types import BevelModifier, Object
 
 from .shared import BevelOperator
-from ..lib.operators import describe
+from ...common.shortcuts import describe
 from ..core.property_toggle import Toggle
 from ..core.property_numeric import Numeric
 from ...common.modifiers import add_bevel_modifier

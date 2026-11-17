@@ -22,8 +22,8 @@ import bpy
 from typing import Any, cast
 from bpy.types import BooleanModifier, Context, Event, Modifier, Object
 
-from ..lib.operators import Key, describe
 from ..lib.mesh_analysis import MeshAnalysis
+from ...common.shortcuts import Key, describe
 from ...common.operators import OperatorResult
 from ...common.modifiers import add_boolean_modifier
 from ..core.property_options_list import OptionsList

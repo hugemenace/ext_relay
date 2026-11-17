@@ -19,7 +19,7 @@
 
 from bpy.types import Object
 
-from ..lib.operators import describe
+from ...common.shortcuts import describe
 from ...common.meshes import selected_vertex_indices
 from .shared_span_operator import SpanOperator, span_properties
 from ..core.base_modal_operator import register_modal_operator, unregister_modal_operator

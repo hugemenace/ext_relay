@@ -25,7 +25,7 @@ from mathutils import Vector
 from bpy.types import Context, Event
 from bmesh.types import BMEdge, BMFace, BMVert
 
-from ..lib.operators import describe
+from ...common.shortcuts import describe
 from ..core.property_static import Static
 from ..core.property_toggle import Toggle
 from ..core.property_numeric import Numeric
