@@ -411,3 +411,10 @@ results["calls"] = calls.calls
 
     assert errors == []
     assert results["calls"] == [["wm.call_menu", []]]
+
+
+# Each operator, run from a script in each scene where its poll passes, finishes or reports a message.
+def test_no_operator_lets_an_exception_escape_when_run_from_a_script(blender: Session, tmp_path: Path) -> None:
+    results, _errors = run_script(blender, tmp_path, 'results["escaped"] = scenes.sweep_operators()\n')
+
+    assert results["escaped"] == []
