@@ -299,6 +299,27 @@ with scenes.view_3d():
     assert results["view to cursor"] == ["ORTHO", [1.0, 2.0, 3.0]]
 
 
+# A soft apply keeps Relay's Smooth by Angle, found by its tag, and applies a
+# user's own node group, even one with a name that contains "Smooth By Angle".
+def test_a_soft_apply_keeps_only_a_real_smooth_by_angle_modifier(blender: Session, tmp_path: Path) -> None:
+    body = """
+box, = boxes("Box")
+scene.drive("object.relay_smooth_by_angle", [scene.FINISH])
+group = bpy.data.node_groups.new("Smooth By Angle Custom", "GeometryNodeTree")
+group.interface.new_socket("Geometry", in_out="INPUT", socket_type="NodeSocketGeometry")
+group.interface.new_socket("Geometry", in_out="OUTPUT", socket_type="NodeSocketGeometry")
+group.links.new(group.nodes.new("NodeGroupInput").outputs[0], group.nodes.new("NodeGroupOutput").inputs[0])
+box.modifiers.new("Custom", "NODES").node_group = group
+results["before"] = len(box.modifiers)
+results["applied"] = call("object.relay_apply_all_modifiers")
+results["kept"] = [modifier.node_group.name == group.name for modifier in box.modifiers]
+"""
+    results, errors = run_script(blender, tmp_path, body)
+
+    assert errors == []
+    assert results == {"before": 2, "applied": ["FINISHED"], "kept": [False]}
+
+
 def test_the_stack_and_origin_operators_change_the_selected_objects(blender: Session, tmp_path: Path) -> None:
     body = """
 def stacked():

@@ -17,24 +17,21 @@
 # ~~~
 
 
-import re
 import bpy
 
-from typing import cast
 from bpy.props import BoolProperty
-from bpy.types import Context, Event, Modifier, NodesModifier, Object
+from bpy.types import Context, Event, Modifier, Object
 
 from ...common.shortcuts import Key, describe
 from ..core.base_operator import BaseOperator
 from ...common.operators import OperatorResult
 from ...common.objects import make_data_single_user
+from ..lib.shading import is_smooth_by_angle_modifier
 from ...common.polling import MODIFIER_STACK, ctx_selected_objects, poll_with_message
 
 
-# A soft apply applies every modifier except these, which are usually worth keeping. Smooth by
-# Angle is a node group, so it is matched by name instead of type, ignoring case and spaces.
+# A soft apply applies every modifier except these and Smooth by Angle, which are usually worth keeping.
 SOFT_APPLY_PRESERVED_TYPES = frozenset({"SUBSURF", "WEIGHTED_NORMAL"})
-SMOOTH_BY_ANGLE_NAME = "smoothbyangle"
 
 
 class OBJECT_OT_relay_apply_all_modifiers(BaseOperator):
@@ -92,21 +89,8 @@ class OBJECT_OT_relay_apply_all_modifiers(BaseOperator):
 
         return modifier.show_viewport
 
-    def _is_smooth_by_angle_modifier(self, modifier: Modifier) -> bool:
-        if modifier.type != "NODES":
-            return False
-
-        node_group = cast(NodesModifier, modifier).node_group
-
-        if node_group is None:
-            return False
-
-        normalized_name = re.sub(r"[^a-z0-9]", "", node_group.name.lower())
-
-        return SMOOTH_BY_ANGLE_NAME in normalized_name
-
     def _survives_soft_apply(self, modifier: Modifier) -> bool:
-        return modifier.type in SOFT_APPLY_PRESERVED_TYPES or self._is_smooth_by_angle_modifier(modifier)
+        return modifier.type in SOFT_APPLY_PRESERVED_TYPES or is_smooth_by_angle_modifier(modifier)
 
 
 def register() -> None:
