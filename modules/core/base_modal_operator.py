@@ -23,8 +23,10 @@ import traceback
 from bpy.types import Context, Event
 from typing import TYPE_CHECKING, Any
 
+from ... import HOST
 from ..config.modal import ModifierKey
 from ..config import modal as modal_config
+from ...common.errors import reports_errors
 from ...common.drawing import viewport_scale
 from ...common.polling import ctx_is_view_3d
 from ...common.operators import OperatorResult
@@ -73,6 +75,7 @@ class BaseModalOperator(
 
     MENU_RESET_PROPERTIES = {}
 
+    @reports_errors(HOST)
     def invoke(self, context: Context, event: Event) -> OperatorResult:
         # The overlay and navigation need a 3D viewport. A failed poll would ignore a key binding
         # outside the viewport without any message, so `invoke` reports a warning instead.
@@ -114,9 +117,9 @@ class BaseModalOperator(
         if self.MODIFIER_KIND == ModifierKind.NATIVE:
             self._resolve_modifier_fields(None)
 
-        # `_on_invoke` and the first property change run subclass code that can raise, and
-        # the draw handler may already be added by then. If anything fails, everything is
-        # torn down and the operator is cancelled, so that the overlay is not left on screen.
+        # `_on_invoke` and the first property change run subclass code that can raise, and the draw
+        # handler may already be added by then. If anything fails, everything is torn down so that the
+        # overlay is not left on screen, and the error is raised again for `reports_errors` to report.
         try:
             self._on_invoke(context)
             self._retarget_active_property()
@@ -133,10 +136,9 @@ class BaseModalOperator(
             if self.MESH_AUDITS:
                 self._run_mesh_audit(context)
         except Exception:
-            traceback.print_exc()
             self._abort(context)
 
-            return {"CANCELLED"}
+            raise
 
         self._tag_redraw_viewports(context)
         window_manager = context.window_manager
@@ -145,16 +147,11 @@ class BaseModalOperator(
 
         return {"RUNNING_MODAL"}
 
-    # Any error is printed and the operator is cancelled through
-    # `_abort`, so the overlay and its draw handler are always removed.
+    # If handling an event raises, `_abort` runs before the error is
+    # reported, so the overlay and its draw handler are always removed.
+    @reports_errors(HOST, clean_up=lambda operator, context: operator._abort(context))
     def modal(self, context: Context, event: Event) -> OperatorResult:
-        try:
-            return self._handle_event(context, event)
-        except Exception:
-            traceback.print_exc()
-            self._abort(context)
-
-            return {"CANCELLED"}
+        return self._handle_event(context, event)
 
     # The handlers run in this order, and the order matters. Navigation takes an event before
     # anything else, a finish or cancel key comes before anything that edits a value, and typed input
@@ -399,7 +396,7 @@ class BaseModalOperator(
     def _abort(self, context: Context) -> None:
         try:
             self._on_cancel(context)
-        except Exception:
+        except Exception:  # noqa: BLE001
             traceback.print_exc()
 
         self._teardown(context)

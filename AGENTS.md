@@ -78,6 +78,7 @@ The native module holds the prediction analysers, which `src/lib.rs` adds with `
 - **Typed input** starts with a digit, `.` or `-`. After that, every letter but X and Z, and `'` and `"`, goes into the value instead of running a shortcut, so a length or angle can name its unit (`5mm`, `1'6"`, `90d`). `common.units` parses it.
 - **Registration.** A modal operator registers with `core.register_modal_operator`, which adds the shared recall properties to its annotations.
 - **Simple operators** that need no overlay subclass `core.BaseOperator`.
+- **Errors.** The `invoke` and `modal` of `BaseModalOperator`, and the `invoke` of `BaseOperator`, are decorated with `common.errors.reports_errors`, which reports an unexpected exception and cancels the operator. A modal tool is torn down through `_abort` first, so its overlay and draw handlers are removed.
 
 ### Modifier Operators
 
