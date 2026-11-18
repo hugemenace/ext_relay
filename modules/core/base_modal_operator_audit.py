@@ -24,8 +24,8 @@ from .base_modal_operator_protocol import MixinBase
 from ...common.polling import ctx_is_object_mode, ctx_selected_objects
 
 
-# An unapplied transform or overlapping vertices can spoil a modifier's result without any warning. A
-# subclass names the checks it needs in `MESH_AUDITS`, and they run again whenever the properties change.
+# An unapplied transform or overlapping vertices can make a modifier give the wrong result with no warning.
+# A subclass names the checks it needs in `MESH_AUDITS`, and they run again whenever the properties change.
 class MeshAuditMixin(MixinBase):
     def _run_mesh_audit(self, context: Context) -> None:
         self.mesh_audit_targets = self._audit_targets(context)

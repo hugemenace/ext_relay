@@ -107,7 +107,7 @@ class ModalOperatorSurface(Protocol):
     def _resolve_recalled_modifier(self, obj: Object) -> Modifier | None: ...
 
 
-# Every mixin inherits this, so the type checker knows every shared member while it checks one
+# Every mixin inherits this, so the type checker sees every shared member while it checks one
 # mixin. At runtime it is a plain `object`, to keep the protocol out of the operator's MRO.
 if TYPE_CHECKING:
     MixinBase = ModalOperatorSurface

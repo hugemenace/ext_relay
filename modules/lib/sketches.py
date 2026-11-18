@@ -52,7 +52,7 @@ def sketch_point_index(sketch: Sketch, point: Vector, cell: float) -> int | None
 
 
 # Each shape takes a click and returns the new sketch. A point is placed on its own, and a line or a quad
-# ends on its second click. Only a path continues until a click lands on a point that is already placed.
+# ends on its second click. Only a path continues, until a click is on a point that is already placed.
 def extend_sketch(sketch: Sketch, point: Vector, cell: float, shape: str, axes: tuple[Vector, Vector]) -> Sketch:
     if shape == SHAPE_POINT:
         return place_loose_point(sketch, point, cell)
