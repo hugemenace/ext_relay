@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0 — 2026-11-28
+
+### Features
+
+- Use US spelling throughout the interface
+
 ## 1.1.0 — 2026-11-20
 
 ### Features
