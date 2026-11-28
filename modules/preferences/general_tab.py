@@ -45,7 +45,7 @@ NATIVE_UNAVAILABLE = "predictions are disabled"
 PREDICTIONS = (predict_preferences.ENABLED, predict_preferences.AUTOMATIC_SKIPPING, predict_preferences.MAX_TIME)
 
 
-# The time limit only applies while automatic skipping is on, so its row is greyed out otherwise.
+# The time limit only applies while automatic skipping is on, so its row is grayed out otherwise.
 def draw_general(layout: UILayout, preferences: AddonPreferences) -> None:
     automatic = bool(getattr(preferences, predict_preferences.AUTOMATIC_SKIPPING.attribute))
 

@@ -112,7 +112,7 @@ RIM_LAYOUT = LightLayout("Rim Light", 1.15, 0.55, 0.65)
 
 LAYOUTS = (KEY_LAYOUT, FILL_LAYOUT, RIM_LAYOUT)
 
-# The hue is an angle, so it works as a turn around the colour wheel and wraps around like the rig's
+# The hue is an angle, so it works as a turn around the color wheel and wraps around like the rig's
 # rotation does. The default is a warm hue, because most lighting starts with a warm key light.
 DEFAULT_HUE = radians(40.0)
 

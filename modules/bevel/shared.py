@@ -106,7 +106,7 @@ class BevelOperator(ModifierModalOperator):
         return LimitSource(self._source_label(name, "Group"), name, "VGROUP", VERTEX_GROUP_FIELD)
 
     # An attribute and a vertex group can have the same name, so if
-    # the list holds both kinds, each entry is labelled with its kind.
+    # the list holds both kinds, each entry is labeled with its kind.
     def _source_label(self, name: str, kind: str) -> str:
         if not self.VERTEX_GROUP_LIMIT:
             return name

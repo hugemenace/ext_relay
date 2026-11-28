@@ -500,7 +500,7 @@ class OBJECT_OT_relay_draw_shape(BaseModalOperator):
         return super()._finish(context)
 
     # The object's rotation comes from the grid, so the shape lies flat in its local XY
-    # plane. Its origin is where an Alt-click placed it, or else at the centre of the
+    # plane. Its origin is where an Alt-click placed it, or else at the center of the
     # drawn bounds. Either way, a later extrude or mirror lines up with the grid's axes.
     def _on_finish(self, context: Context) -> None:
         assert self.grid is not None

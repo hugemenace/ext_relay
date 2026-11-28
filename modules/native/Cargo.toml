@@ -20,7 +20,7 @@ extension-module = ["pyo3/extension-module"]
 version = "0.30"
 features = ["abi3-py311"]
 
-# The analysers that the predictions share with other extensions.
+# The analyzers that the predictions share with other extensions.
 [dependencies.common]
 package = "extension-common"
 path = "../../common/crate"

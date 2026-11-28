@@ -69,10 +69,10 @@ def cuboid(name: str, low: Vector3, high: Vector3) -> Object:
     return mesh_object(name, vertices, faces)
 
 
-def cube(name: str, size: float = 2.0, centre: Vector3 = (0.0, 0.0, 0.0)) -> Object:
+def cube(name: str, size: float = 2.0, center: Vector3 = (0.0, 0.0, 0.0)) -> Object:
     half = size / 2
-    low = (centre[0] - half, centre[1] - half, centre[2] - half)
-    high = (centre[0] + half, centre[1] + half, centre[2] + half)
+    low = (center[0] - half, center[1] - half, center[2] - half)
+    high = (center[0] + half, center[1] + half, center[2] + half)
 
     return cuboid(name, low, high)
 
@@ -162,7 +162,7 @@ def outcome(run: scenes.ModalRun) -> dict[str, Any]:
 
 
 # Everything a tool can change in the scene: the objects with their placement, display and modifiers, the mesh
-# data, and Blender's data-blocks. A cancelled tool must leave the same fingerprint as before it was invoked.
+# data, and Blender's data-blocks. A canceled tool must leave the same fingerprint as before it was invoked.
 def fingerprint() -> dict[str, Any]:
     objects = {obj.name: _object_fingerprint(obj) for obj in bpy.data.objects}
     blocks = {

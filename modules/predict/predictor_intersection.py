@@ -49,13 +49,13 @@ class IntersectionPredictor(PredictorBase):
             return
 
         depsgraph = context.evaluated_depsgraph_get()
-        analyser = native.MeshIntersectionAnalyser()
+        analyzer = native.MeshIntersectionAnalyzer()
         active_faces = _faces(active, depsgraph)
 
         if active_faces is None:
             return
 
-        analyser.set_active(*active_faces)
+        analyzer.set_active(*active_faces)
 
         for obj in selected:
             if obj is active:
@@ -66,9 +66,9 @@ class IntersectionPredictor(PredictorBase):
             if faces is None:
                 return
 
-            analyser.add_mesh(*faces)
+            analyzer.add_mesh(*faces)
 
-        self._store_tokens(analyser.analyse())
+        self._store_tokens(analyzer.analyze())
 
 
 # If the evaluated data is not a `Mesh`, there are no faces to test.

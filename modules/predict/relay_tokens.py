@@ -21,7 +21,7 @@ from ...common.predict_tokens import TokenBase, token
 
 
 # Facts about Relay's own modifiers and tools, which Relay's predictors read in
-# Python. The families are Relay's own, so `common`'s analysers produce none of them.
+# Python. The families are Relay's own, so `common`'s analyzers produce none of them.
 class MODIFIERS(TokenBase):
     # A selected mesh with faces, once its modifiers are applied, has no smooth by angle modifier, Relay's or Blender's.
     SMOOTH_BY_ANGLE_MISSING = token("MODIFIERS", "SMOOTH_BY_ANGLE_MISSING")

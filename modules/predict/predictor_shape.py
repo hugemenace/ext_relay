@@ -40,7 +40,7 @@ class ShapePredictor(PredictorBase):
         if not selected or any(obj.type != "MESH" for obj in selected):
             return
 
-        analyser = native.MeshShapeAnalyser()
+        analyzer = native.MeshShapeAnalyzer()
         depsgraph = context.evaluated_depsgraph_get()
 
         for obj in selected:
@@ -50,6 +50,6 @@ class ShapePredictor(PredictorBase):
             if mesh is None:
                 return
 
-            analyser.add_mesh(*topology_arrays(mesh), len(mesh.polygons))
+            analyzer.add_mesh(*topology_arrays(mesh), len(mesh.polygons))
 
-        self._store_tokens(analyser.analyse())
+        self._store_tokens(analyzer.analyze())

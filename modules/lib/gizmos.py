@@ -27,8 +27,8 @@ from ..config import theme as theme_config
 from ...common.drawing import draw_gradient_lines, draw_lines, draw_points
 
 
-# The axis colours come from Blender's theme, so the gizmo matches
-# the viewport's axis colours, including in custom themes.
+# The axis colors come from Blender's theme, so the gizmo matches
+# the viewport's axis colors, including in custom themes.
 def axis_colors() -> tuple[Color, Color, Color]:
     preferences = bpy.context.preferences
     assert preferences is not None

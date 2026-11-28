@@ -112,8 +112,8 @@ class OBJECT_OT_relay_revolve(ModifierModalOperator):
     def _create_modifier(self, obj: Object) -> NodesModifier:
         return add_nodes_modifier(obj, self.NODE_GROUP)
 
-    # If both lines used their axis colours, they could not be told apart, so only the
-    # revolve axis uses its axis colour and the offset axis is drawn in a fixed colour.
+    # If both lines used their axis colors, they could not be told apart, so only the
+    # revolve axis uses its axis color and the offset axis is drawn in a fixed color.
     def _draw_viewport_content(self) -> None:
         active = self.active_property_key
         revolve_axis = self._get_property_value("revolve_axis")

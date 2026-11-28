@@ -122,10 +122,10 @@ for idname, setup in TOOLS.items():
     leave()
     setup()
     before = scene.fingerprint()
-    cancelled = summary(scene.drive(idname, STEPS + [scene.CANCEL]))
+    canceled = summary(scene.drive(idname, STEPS + [scene.CANCEL]))
     results[idname] = {
         "finished": finished,
-        "cancelled": cancelled,
+        "canceled": canceled,
         "restored": scene.fingerprint() == before,
         "after": after,
     }
@@ -145,7 +145,7 @@ def run_script(blender: Session, tmp_path: Path, script: str) -> dict[str, Any]:
     return outcome.results
 
 
-# A tool that raises while it runs is cancelled and reports nothing, so each step's result shows whether
+# A tool that raises while it runs is canceled and reports nothing, so each step's result shows whether
 # it raised. Each step also draws the overlay and the viewport indicators through the recorders.
 def test_every_setting_of_every_tool_steps_finishes_and_cancels(blender: Session, tmp_path: Path) -> None:
     results = run_script(blender, tmp_path, SETTINGS_SCRIPT)
@@ -153,13 +153,13 @@ def test_every_setting_of_every_tool_steps_finishes_and_cancels(blender: Session
     running = [["RUNNING_MODAL"]] * (steps - 1)
 
     for idname, result in results["results"].items():
-        finished, cancelled = result["finished"], result["cancelled"]
+        finished, canceled = result["finished"], result["canceled"]
 
         assert finished["results"] == [*running, ["FINISHED"]], idname
-        assert cancelled["results"] == [*running, ["CANCELLED"]], idname
-        assert [finished["warnings"], cancelled["warnings"]] == [[], []], idname
-        assert [finished["draw errors"], cancelled["draw errors"]] == [[], []], idname
-        assert [finished["handlers left"], cancelled["handlers left"]] == [0, 0], idname
+        assert canceled["results"] == [*running, ["CANCELLED"]], idname
+        assert [finished["warnings"], canceled["warnings"]] == [[], []], idname
+        assert [finished["draw errors"], canceled["draw errors"]] == [[], []], idname
+        assert [finished["handlers left"], canceled["handlers left"]] == [0, 0], idname
         assert result["restored"], idname
 
     # Modifier fields differ between Blender versions, so each version has its own snapshot.
@@ -199,12 +199,12 @@ results["bevel typed with a letter"] = [round(bevel.width, 4), bevel.use_clamp_o
 settings = bpy.context.scene.unit_settings
 settings.system = "IMPERIAL"
 settings.length_unit = "INCHES"
-results["bevel typed in millimetres"] = bevel_width(["FIVE", "M", "M", scene.FINISH])
+results["bevel typed in millimeters"] = bevel_width(["FIVE", "M", "M", scene.FINISH])
 inches = ("QUOTE", "PRESS", None, True)
 results["bevel typed in feet and inches"] = bevel_width(["ONE", "QUOTE", "SIX", inches, scene.FINISH])
 box = one()
 text = scene.outcome(scene.drive("object.relay_edge_bevel", ["FIVE", "M", "M", scene.CANCEL]))["text"][3]
-results["bevel typed in millimetres text"] = [line for line in text if line.startswith("Amount")]
+results["bevel typed in millimeters text"] = [line for line in text if line.startswith("Amount")]
 settings.system = "METRIC"
 settings.length_unit = "METERS"
 
@@ -236,7 +236,7 @@ boolean = modifier(box, "BOOLEAN")
 results["boolean"] = [boolean.operation, boolean.object.name, other.display_type, other.hide_render]
 box, other = two()
 scene.drive("object.relay_boolean_standard", [scene.CANCEL])
-results["boolean cancelled"] = [len(box.modifiers), other.display_type, other.hide_render]
+results["boolean canceled"] = [len(box.modifiers), other.display_type, other.hide_render]
 
 # A whole-number setting shows its value, steps and limits without decimals, and any other setting with two.
 box = one()
@@ -274,7 +274,7 @@ results["navigation"] = [
 # Escape cancels the tool while navigation is on.
 box = one()
 scene.drive("object.relay_edge_bevel", ["ACCENT_GRAVE", scene.CANCEL])
-results["navigation cancelled"] = len(box.modifiers)
+results["navigation canceled"] = len(box.modifiers)
 scenes.record("results", results)
 """
 )
@@ -292,22 +292,22 @@ def test_keys_and_the_mouse_change_the_settings_they_should(blender: Session, tm
         "bevel reset": 0.1,
         "bevel typed": 0.25,
         "bevel typed with a letter": [5.0, True],
-        "bevel typed in millimetres": 0.005,
+        "bevel typed in millimeters": 0.005,
         "bevel typed in feet and inches": 0.4572,
-        "bevel typed in millimetres text": ['Amount: 0.2" (5mm|)'],
+        "bevel typed in millimeters text": ['Amount: 0.2" (5mm|)'],
         "dot with shift held": ["○"],
         "dot with shift held while typing": ["●"],
         "bevel dragged": 0.2,
         "bevel dragged finely": 0.11,
         "bevel dragged, double sensitivity": 0.3,
         "boolean": ["DIFFERENCE", "Other", "WIRE", True],
-        "boolean cancelled": [0, "TEXTURED", False],
+        "boolean canceled": [0, "TEXTURED", False],
         "bevel text": ["Amount: 0.10m", "Segments: 1"],
         "bevel hints": ["(Steps: ±0.10m / ±0.05m, Limit: 0.00m to ∞)", "(Steps: ±2 / ±1, Limit: 1 to ∞)"],
         "lattice": ["LATTICE", True],
         "edge length": 3.0,
         "navigation": [0.1, True, True],
-        "navigation cancelled": 0,
+        "navigation canceled": 0,
     }
 
 
@@ -335,8 +335,8 @@ keys = click((-1, -1, 1)) + click((1, -1, 1)) + click((1, 1, 1)) + [scene.FINISH
 picked("three point align", "object.relay_three_point_align", keys)
 results["three point align"]["moved to"] = [round(value, 3) for value in other.matrix_world.translation]
 box, other = two()
-picked("align cancelled", "object.relay_center_align", click((0, 0, 1)) + [scene.CANCEL])
-results["align cancelled"]["moved to"] = [round(value, 3) for value in other.matrix_world.translation]
+picked("align canceled", "object.relay_center_align", click((0, 0, 1)) + [scene.CANCEL])
+results["align canceled"]["moved to"] = [round(value, 3) for value in other.matrix_world.translation]
 
 box = one()
 picked("geometry lift", "object.relay_geometry_lift", click((0, 0, 1)) + [scene.FINISH])
@@ -369,8 +369,8 @@ before = scene.fingerprint()
 picked("light rig", "object.relay_create_light_rig", [scene.FINISH, scene.FINISH])
 results["light rig"]["lights"] = sorted(obj.data.type for obj in bpy.data.objects if obj.type == "LIGHT")
 box = one()
-picked("light rig cancelled", "object.relay_create_light_rig", [scene.FINISH, scene.CANCEL])
-results["light rig cancelled"]["restored"] = scene.fingerprint() == before
+picked("light rig canceled", "object.relay_create_light_rig", [scene.FINISH, scene.CANCEL])
+results["light rig canceled"]["restored"] = scene.fingerprint() == before
 scenes.record("results", results)
 """
 )
@@ -389,16 +389,16 @@ def test_the_picking_tools_pick_elements_and_place_what_they_make(blender: Sessi
     assert results["center align"]["moved to"] == [0.0, 0.0, 1.0]
     assert results["two point align"]["moved to"] == [0.0, 0.0, 1.0]
     assert results["three point align"]["moved to"] == [0.333, -0.333, 1.0]
-    assert results["align cancelled"]["results"][-1] == ["CANCELLED"]
-    assert results["align cancelled"]["moved to"] == [3.0, 0.0, 0.0]
+    assert results["align canceled"]["results"][-1] == ["CANCELLED"]
+    assert results["align canceled"]["moved to"] == [3.0, 0.0, 0.0]
     assert results["geometry lift"]["objects"] == [["Box", 8, 6, False], ["Box.001", 4, 1, True]]
     assert results["sketch surface"]["cursor"] == [0.0, 0.0, 1.0]
     assert results["sketch surface"]["view"] == "ORTHO"
     assert results["draw shape"]["objects"] == [["Shape", 3, 2, 0]]
     assert results["light rig"]["results"][-1] == ["FINISHED"]
     assert len(results["light rig"]["lights"]) > 0
-    assert results["light rig cancelled"]["results"][-1] == ["CANCELLED"]
-    assert results["light rig cancelled"]["restored"]
+    assert results["light rig canceled"]["results"][-1] == ["CANCELLED"]
+    assert results["light rig canceled"]["restored"]
 
 
 RECALL_SCRIPT = (
@@ -424,7 +424,7 @@ for idname, setup in TOOLS.items():
     entry = entries[0]
     before = scene.fingerprint()
     recalled = scene.drive(entry.idname, [scene.CANCEL], **entry.properties)
-    result["cancelled"] = [recalled.results[-1], scene.fingerprint() == before]
+    result["canceled"] = [recalled.results[-1], scene.fingerprint() == before]
     recalled = scene.drive(entry.idname, [scene.STEP_UP, scene.FINISH], **entry.properties)
     result["changed"] = [recalled.results[-1], len(box.modifiers), scene.fingerprint() != before]
     with scenes.view_3d():
@@ -460,7 +460,7 @@ def test_each_modifier_is_recalled_by_the_tool_that_made_it(blender: Session, tm
 
     for idname, result in modifiers.items():
         assert result["entries"] == [idname], idname
-        assert result["cancelled"] == [["CANCELLED"], True], idname
+        assert result["canceled"] == [["CANCELLED"], True], idname
         assert result["changed"][0] == ["FINISHED"] and result["changed"][2], idname
         assert result["deleted"][0] == ["FINISHED"], idname
 
@@ -479,12 +479,12 @@ def smooth(objects):
     return [run.results[-1], run.reports, [len(obj.modifiers) for obj in objects]]
 
 results = {}
-box, other = one(), scene.cube("Other", centre=(4, 0, 0))
+box, other = one(), scene.cube("Other", center=(4, 0, 0))
 results["both"] = smooth([box, other])
 results["again"] = smooth([box, other])
-third = scene.cube("Third", centre=(8, 0, 0))
+third = scene.cube("Third", center=(8, 0, 0))
 results["only the new one"] = smooth([box, third])
-blender = scene.cube("Blender", centre=(0, 4, 0))
+blender = scene.cube("Blender", center=(0, 4, 0))
 blender_modifier = blender.modifiers.new("Smooth by Angle", "NODES")
 blender_modifier.node_group = bpy.data.node_groups.new("Smooth by Angle", "GeometryNodeTree")
 results["blender's own"] = smooth([blender])

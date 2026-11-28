@@ -66,20 +66,20 @@ STATES = {
         "Strip", [(0, 0, 0), (1, 0, 0), (2, 0, 0), (0, 1, 0), (1, 1, 0), (2, 1, 0)], [(0, 1, 4, 3), (1, 2, 5, 4)],
     )],
     "a cube": lambda: [scene.cube("Box")],
-    "two cubes": lambda: [scene.cube("Box"), scene.cube("Other", centre=(4, 0, 0))],
+    "two cubes": lambda: [scene.cube("Box"), scene.cube("Other", center=(4, 0, 0))],
     "a cube and a rectangle": lambda: [scene.cube("Box"), quad("Rectangle", RECTANGLE)],
     "a curve": lambda: [scene.curve("Curve", [(0, 0, 0), (1, 0, 0), (1, 1, 0)])],
-    "two overlapping cubes": lambda: [scene.cube("Box"), scene.cube("Cutter", centre=(1, 1, 1))],
+    "two overlapping cubes": lambda: [scene.cube("Box"), scene.cube("Cutter", center=(1, 1, 1))],
     "three overlapping cubes": lambda: [
-        scene.cube("Box"), scene.cube("Cutter", centre=(1, 1, 1)), scene.cube("Other", centre=(-1, 0, 0)),
+        scene.cube("Box"), scene.cube("Cutter", center=(1, 1, 1)), scene.cube("Other", center=(-1, 0, 0)),
     ],
-    "three cubes apart": lambda: [scene.cube(name, centre=(index * 4, 0, 0)) for index, name in enumerate("ABC")],
+    "three cubes apart": lambda: [scene.cube(name, center=(index * 4, 0, 0)) for index, name in enumerate("ABC")],
     "a cube and a cutter inside it": lambda: [scene.cube("Box"), scene.cube("Cutter", size=0.5)],
     "a cube and a plane through it": lambda: [
         scene.cube("Box"), quad("Plane", [(-2, -2, 0.5), (2, -2, 0.5), (2, 2, 0.5), (-2, 2, 0.5)]),
     ],
     "a cube, a cutter through it and a cutter apart from it": lambda: [
-        scene.cube("Box"), scene.cube("Cutter", centre=(1, 0, 0)), scene.cube("Other", centre=(0, 5, 0)),
+        scene.cube("Box"), scene.cube("Cutter", center=(1, 0, 0)), scene.cube("Other", center=(0, 5, 0)),
     ],
     "a cube and an empty overlapping it": lambda: [scene.cube("Box"), empty("Empty")],
 }
@@ -102,9 +102,9 @@ bevel = plane.modifiers.new("Bevel", "BEVEL")
 bevel.affect = "VERTICES"
 bevel.width = 0.2
 bevel.segments = 4
-capture("a rectangle with its corners bevelled", [plane])
+capture("a rectangle with its corners beveled", [plane])
 plane.modifiers.new("Solidify", "SOLIDIFY")
-capture("a rectangle with its corners bevelled, solidified", [plane])
+capture("a rectangle with its corners beveled, solidified", [plane])
 scene.fresh_scene()
 profile = path("Profile", [(1, 0, 0), (1.5, 0, 0.5), (1, 0, 1)])
 profile.modifiers.new("Screw", "SCREW")
@@ -121,8 +121,8 @@ capture("a planar path, extruded and solidified", [outline])
 
 # The align tools need the active object to be one of the two selected, and to be a mesh.
 scene.fresh_scene()
-pair = [scene.cube("Box"), scene.cube("Other", centre=(4, 0, 0))]
-capture("two cubes, with an unselected active object", pair, scene.cube("Unselected", centre=(8, 0, 0)))
+pair = [scene.cube("Box"), scene.cube("Other", center=(4, 0, 0))]
+capture("two cubes, with an unselected active object", pair, scene.cube("Unselected", center=(8, 0, 0)))
 scene.fresh_scene()
 capture("an empty and a cube, with the empty active", [empty("Empty"), scene.cube("Box")])
 scene.fresh_scene()
@@ -138,13 +138,13 @@ capture("a plane with an array that merges its copies", [strip])
 scene.fresh_scene()
 row = scene.cube("Row")
 row.modifiers.new("Array", "ARRAY")
-capture("two cubes apart, one with an array of touching copies", [row, scene.cube("Box", centre=(0, 5, 0))])
+capture("two cubes apart, one with an array of touching copies", [row, scene.cube("Box", center=(0, 5, 0))])
 
 # Smooth By Angle and Weighted Normals each add their modifier to the selected meshes without one, so each is
 # predicted if a selected mesh would get one. Blender's own smooth by angle group counts, by its name.
 assets = scenes.addon("modules.lib.assets")
-def smoothed(name, centre=(0, 0, 0)):
-    obj = scene.cube(name, centre=centre)
+def smoothed(name, center=(0, 0, 0)):
+    obj = scene.cube(name, center=center)
     assets.add_nodes_modifier(obj, "Relay.SmoothByAngle")
     return obj
 # Each group passes its geometry straight through, so the cube keeps its shape.
@@ -166,7 +166,7 @@ capture("a cube with Blender's smooth by angle, numbered", [blender_smoothed])
 blender_smoothed.modifiers.new("WeightedNormal", "WEIGHTED_NORMAL")
 capture("a cube with smooth by angle and weighted normals", [blender_smoothed])
 scene.fresh_scene()
-capture("two cubes apart, one with smooth by angle", [smoothed("Box"), scene.cube("Other", centre=(4, 0, 0))])
+capture("two cubes apart, one with smooth by angle", [smoothed("Box"), scene.cube("Other", center=(4, 0, 0))])
 scene.fresh_scene()
 capture("a cube with another node group", [nodes(scene.cube("Box"), "Scatter")])
 
@@ -208,8 +208,8 @@ capture("an object holding linked mesh data", [holder])
 # Each bevel tool is predicted if every selected mesh has a limit that the tool would list: a Relay vertex attribute or
 # any vertex group for Vertex Bevel, and a Relay edge attribute for Edge Bevel. A parallelogram predicts neither shape.
 PARALLELOGRAM = [(0, 0, 0), (2, 0, 0), (2.5, 1, 0), (0.5, 1, 0)]
-def limited(name, centre=(0, 0, 0), group=None, point=None, edge=None):
-    obj = quad(name, [(x + centre[0], y + centre[1], z + centre[2]) for x, y, z in PARALLELOGRAM])
+def limited(name, center=(0, 0, 0), group=None, point=None, edge=None):
+    obj = quad(name, [(x + center[0], y + center[1], z + center[2]) for x, y, z in PARALLELOGRAM])
     if group is not None:
         obj.vertex_groups.new(name=group)
     if point is not None:
@@ -248,7 +248,7 @@ capture("two cubes apart", [box, cutter])
 cutter.location = (1, 0, 0)
 capture("two cubes, one moved onto the other", [box, cutter])
 scene.fresh_scene()
-box, cutter = scene.cube("Box"), scene.cube("Cutter", centre=(6, 0, 0))
+box, cutter = scene.cube("Box"), scene.cube("Cutter", center=(6, 0, 0))
 array = box.modifiers.new("Array", "ARRAY")
 array.count = 3
 capture("a cube whose array reaches another", [box, cutter])
@@ -301,7 +301,7 @@ scenes.leave_edit()
 # Set Origin moves every mesh in edit mode, but the other tools edit one mesh. A mesh that
 # another object shares cannot have its origin set, because its vertices would move for both.
 scene.fresh_scene()
-first, second = scene.cube("First"), scene.cube("Second", centre=(4, 0, 0))
+first, second = scene.cube("First"), scene.cube("Second", center=(4, 0, 0))
 scenes.edit([first, second])
 capture_edit("edit mode, two meshes, one face", first, "FACE", [0])
 scenes.leave_edit()
@@ -354,8 +354,8 @@ def test_each_shape_predicts_its_tools(blender: Session, tmp_path: Path) -> None
         "a cube and a rectangle": [*BOOLEANS, SMOOTH, "Align"],
         "a curve": [],
         "the rectangle, lifted at one corner": [*OPEN_SHAPE, SMOOTH],
-        "a rectangle with its corners bevelled": ["Solidify", "Revolve", SMOOTH],
-        "a rectangle with its corners bevelled, solidified": [*CLOSED_SHAPE, SMOOTH],
+        "a rectangle with its corners beveled": ["Solidify", "Revolve", SMOOTH],
+        "a rectangle with its corners beveled, solidified": [*CLOSED_SHAPE, SMOOTH],
         "a planar path, revolved": [*OPEN_SHAPE, SMOOTH],
         "a planar path, extruded": [*OPEN_SHAPE, SMOOTH],
         "a planar path, extruded and solidified": [*CLOSED_SHAPE, SMOOTH],

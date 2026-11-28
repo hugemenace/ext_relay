@@ -30,8 +30,8 @@ class LightPalette(NamedTuple):
     rim: Color
 
 
-# A light's brightness comes from its power, not its colour, so the colour's value is
-# always 1. A darker colour would dim the light and work against the power setting.
+# A light's brightness comes from its power, not its color, so the color's value is
+# always 1. A darker color would dim the light and work against the power setting.
 def hsv_color(hue: float, saturation: float) -> Color:
     color = Color()
     color.hsv = (hue % 1.0, saturation, 1.0)

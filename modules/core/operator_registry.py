@@ -160,7 +160,7 @@ OPERATORS: dict[str, OperatorRow] = {
     "create_light_rig": OperatorRow("object.relay_create_light_rig", "Lighting Rig", "LIGHT_AREA", {}),
 }
 
-# The ID material rows differ only by colour, so they are built
+# The ID material rows differ only by color, so they are built
 # from the palette in `config` instead of being listed here.
 OPERATORS.update({
     f"id_material_{material.key.lower()}": OperatorRow(

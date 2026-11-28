@@ -151,7 +151,7 @@ def grid_from_plane(plane: Plane, size: float, sizing: Sizing, expand: int) -> G
         (cells + expand * 2, cells + expand * 2))
 
 
-# A free grid is centred on the 3D cursor instead of a pick, so fixed-size cells extend
+# A free grid is centered on the 3D cursor instead of a pick, so fixed-size cells extend
 # it evenly on both sides. The requested size is a minimum, rounded up to whole cells.
 def plane_cells(sizing: Sizing, size: float) -> tuple[float, int]:
     if sizing.mode == SIZING_CELL:

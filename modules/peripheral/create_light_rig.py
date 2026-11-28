@@ -99,7 +99,7 @@ class OBJECT_OT_relay_create_light_rig(BaseModalOperator):
         "hue": Numeric(
             "Hue", light_rig_config.DEFAULT_HUE,
             step=radians(15.0), fine_step=radians(5.0), min=0.0, max=tau, wrap=True, unit="ANGLE",
-            description="Colour of the key light",
+            description="Color of the key light",
             stage=FINE, retain_when_hidden=True,
         ),
         "distance": Numeric(

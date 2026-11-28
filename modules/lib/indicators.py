@@ -65,8 +65,8 @@ def draw_direction_rays(
             theme_config.LINE_WIDTH_REGULAR * scale, region)
 
 
-# A plane is drawn as a disc with its normal at the centre. The disc is drawn in a faint accent
-# colour and the normal in a neutral colour, so the direction stands out more than the surface.
+# A plane is drawn as a disc with its normal at the center. The disc is drawn in a faint accent
+# color and the normal in a neutral color, so the direction stands out more than the surface.
 def draw_plane_indicator(plane: Plane, radius: float, scale: float, region: Region) -> None:
     accent = theme_color(theme_config.ACCENT)
 

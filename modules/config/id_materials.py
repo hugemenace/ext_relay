@@ -37,7 +37,7 @@ class IdMaterial(NamedTuple):
 MATERIAL_PREFIX = "ID Material "
 ICON_PREFIX = "ID_MAT_"
 
-# The palette is Sasha Trubetskoy's 20 distinct colours, chosen to be
+# The palette is Sasha Trubetskoy's 20 distinct colors, chosen to be
 # easy to tell apart. White and black are added to make 22 swatches.
 #
 # Reference: https://sashamaps.net/docs/resources/20-colors/
@@ -61,7 +61,7 @@ ID_MATERIALS: tuple[IdMaterial, ...] = (
     IdMaterial("OLIVE", "Olive", (128, 128, 0)),
     IdMaterial("APRICOT", "Apricot", (255, 215, 180)),
     IdMaterial("NAVY", "Navy", (0, 0, 128)),
-    IdMaterial("GREY", "Grey", (128, 128, 128)),
+    IdMaterial("GRAY", "Gray", (128, 128, 128)),
     IdMaterial("WHITE", "White", (255, 255, 255)),
     IdMaterial("BLACK", "Black", (0, 0, 0)),
 )

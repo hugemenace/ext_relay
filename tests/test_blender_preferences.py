@@ -59,8 +59,8 @@ preferences.overlay_scale = 1.0
 results["scaled fonts"] = [font_sizes(scaled), [size * 2 for size in font_sizes(default)]]
 
 preferences.theme_neutral = (0.25, 0.5, 0.75)
-results["neutral colour used"] = [0.25, 0.5, 0.75] in font_colors(first_drawing())
-results["neutral colour unused before"] = [0.25, 0.5, 0.75] in font_colors(default)
+results["neutral color used"] = [0.25, 0.5, 0.75] in font_colors(first_drawing())
+results["neutral color unused before"] = [0.25, 0.5, 0.75] in font_colors(default)
 
 preferences.overlay_background_opacity = 0.5
 backdrop = [call for call in first_drawing() if call[0].endswith("uniform_float") and call[1][0] == "rect_color"]
@@ -93,7 +93,7 @@ def test_each_preference_changes_what_the_tools_draw_or_do(blender: Session, tmp
 
     assert outcome.errors == []
     assert results["scaled fonts"][0] == results["scaled fonts"][1]
-    assert results["neutral colour used"] and not results["neutral colour unused before"]
+    assert results["neutral color used"] and not results["neutral color unused before"]
     assert [results["backdrop alpha before"], results["backdrop alpha"]] == [[0.0], [0.5]]
     assert results["fine drag"] == [0.11, 1]
     assert results["fine drag, half scalar"] == [0.15, 1]

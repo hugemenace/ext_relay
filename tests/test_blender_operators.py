@@ -210,7 +210,7 @@ results["triangulate"] = [call("object.relay_triangulate"), modifiers(box)]
 results["triangulate again"] = call("object.relay_triangulate")
 results["weighted normals"] = [call("object.relay_weighted_normals"), modifiers(box)]
 results["weighted normals again"] = call("object.relay_weighted_normals")
-other = scene.cube("Other", centre=(4, 0, 0))
+other = scene.cube("Other", center=(4, 0, 0))
 scenes.make_active([box, other])
 results["weighted normals on the other"] = [call("object.relay_weighted_normals"), modifiers(box), modifiers(other)]
 """

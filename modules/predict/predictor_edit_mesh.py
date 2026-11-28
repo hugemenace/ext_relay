@@ -20,7 +20,7 @@
 from bpy.types import Context
 
 from .. import native
-from ...common.predict_edit_mesh import analyse_edit_mesh
+from ...common.predict_edit_mesh import analyze_edit_mesh
 from ...common.predict_engine import PredictorBase, PredictionMetadata
 
 
@@ -32,4 +32,4 @@ class EditMeshPredictor(PredictorBase):
         bm = metadata["bmesh_object"]
         assert bm is not None
 
-        self._store_tokens(analyse_edit_mesh(native.EditMeshAnalyser(), context, bm))
+        self._store_tokens(analyze_edit_mesh(native.EditMeshAnalyzer(), context, bm))

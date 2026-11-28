@@ -62,7 +62,7 @@ class PickingMixin(MixinBase):
 
         return True
 
-    # A face centre comes from a search, and the overlay asks for it on every redraw. The picked
+    # A face center comes from a search, and the overlay asks for it on every redraw. The picked
     # object cannot move while the operator runs, so each result is cached until teardown.
     def element_center(self, kind: str, element: Any) -> Vector:
         key = (kind, element)

@@ -52,7 +52,7 @@ def _stubbed_parameters(function: ast.FunctionDef) -> list[str]:
     return [argument.arg for argument in arguments]
 
 
-# The analysers' stubs are imported from `common`, which checks each one's members and parameters against its own build.
+# The analyzers' stubs are imported from `common`, which checks each one's members and parameters against its own build.
 def test_the_stubs_declare_every_export_and_nothing_else() -> None:
     exported = {name for name in dir(native) if not name.startswith("_")}
 

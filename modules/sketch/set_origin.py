@@ -92,7 +92,7 @@ class OBJECT_OT_relay_set_origin(BaseOperator):
 
         return self._report_origins(moved, shared)
 
-    # The selections of every mesh in edit mode give one shared centre, so every origin
+    # The selections of every mesh in edit mode give one shared center, so every origin
     # is moved to the same point. A mesh with nothing selected keeps its origin.
     def _set_selection_origins(self, context: Context) -> OperatorResult:
         objects = ctx_objects_in_mode(context)

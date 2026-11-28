@@ -52,8 +52,8 @@ class OBJECT_OT_relay_center_align(PickAlignOperator):
         return aligned_matrix(
             self.original_matrix, self._picked_centers()[0], self._resolve_rotation())
 
-    # A picked face can be degenerate, with no usable normal but still a centre.
-    # The object is then still moved to the centre, and keeps its own rotation.
+    # A picked face can be degenerate, with no usable normal but still a center.
+    # The object is then still moved to the center, and keeps its own rotation.
     def _resolve_rotation(self) -> Quaternion | None:
         plane = self._picked_plane()
 
