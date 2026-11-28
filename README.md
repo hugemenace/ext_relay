@@ -1,6 +1,6 @@
 # Relay
 
-A modifier & data-first modeling toolkit
+Non-destructive hard-surface and game asset modeling toolkit
 
 ## Requirements
 

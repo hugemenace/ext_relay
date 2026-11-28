@@ -3,7 +3,7 @@ schema_version = "1.0.0"
 id = "relay"
 version = "1.1.0"
 name = "Relay"
-tagline = "A modifier & data-first modeling toolkit"
+tagline = "Non-destructive hard-surface and game asset modeling toolkit"
 maintainer = "Huge Menace <hello@hugemenace.co>"
 type = "add-on"
 

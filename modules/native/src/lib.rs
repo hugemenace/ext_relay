@@ -12,7 +12,7 @@
 //  ▝▏    ▜█▖
 //        ▝█▏
 //
-// Relay: A modifier & data-first modeling toolkit
+// Relay: Non-destructive hard-surface and game asset modeling toolkit
 // Copyright (C) 2026 Tristan S. & Ian J. (Huge Menace)
 // ~~~
 
